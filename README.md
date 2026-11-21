@@ -6,7 +6,7 @@ A fork of the abandoned project [Net Profiles](http://code.google.com/p/netprofi
 
 ![Alt text](/../meta/Screenshot.png?raw=true "Screenshot")
 
-Net Profiles <sup>mod</sup> saves your network settings in profiles and allows to apply these settings with a click of a button. The project is entirely developed with [SharpDevelop](http://www.icsharpcode.net/opensource/sd/). Net Profiles <sup>mod</sup> is free software and is licensed under the [GNU General Public License (GPL) 3.0](http://www.gnu.org/licenses/gpl-3.0).
+Net Profiles <sup>mod</sup> saves your network settings in profiles and allows to apply these settings with a click of a button. Net Profiles <sup>mod</sup> is free software and is licensed under the [GNU General Public License (GPL) 3.0](http://www.gnu.org/licenses/gpl-3.0).
 
 ## Features
 
@@ -27,5 +27,29 @@ Additional features:
 
 ## System Requirements
 
- * Windows XP, Vista, 7, 8 or 10 (corresponding server variants not tested very well, but should work as well)
- * .NET Framework 2.0 ([installing .NET 2.0 on Windows 8](http://helpdeskgeek.com/windows-8/install-net-framework-3-5-3-0-2-0-on-windows-8/))
+ * Windows 10 or Windows 11 (32 or 64 bit)
+ * .NET Framework 4.8 (included in Windows 11 and in Windows 10 since version 1903)
+
+Notes for Windows 11:
+ * Since Windows 11 24H2 the name (SSID) of the connected wireless network is only accessible if the location services
+   and the option *Let desktop apps access your location* are enabled (Settings > Privacy & security > Location).
+   Otherwise profiles can't be activated automatically by a wireless network, the program shows a hint in this case.
+ * Setting the default printer disables the Windows option *Let Windows manage my default printer*, otherwise Windows
+   would override the printer of the profile.
+
+## Building
+
+Run `build.cmd` (or open `Net Profiles mod.sln` in Visual Studio 2022). The program files are collected in the folder
+`dist`. Visual Studio or the Build Tools for Visual Studio are recommended; without them the MSBuild of the .NET
+Framework included in Windows is used. The WiX installer project requires the WiX Toolset 3.11 or newer and is not
+built by default.
+
+If the build reports error MSB3821, the source files are marked as downloaded from the internet. Unblock them or clone
+the repository to a local drive.
+
+## Installation
+
+Run `install.cmd` in the folder `dist` (administrator rights are required). It installs the program to the program
+files folder, creates the protected profiles folder, installs the service which applies the TCP/IP settings and adds
+a start menu entry. The program can be removed in *Settings > Apps > Installed apps* or with `uninstall.ps1`
+(profiles are kept unless `-RemoveProfiles` is specified).

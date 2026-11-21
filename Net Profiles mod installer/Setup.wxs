@@ -36,10 +36,10 @@ along with Net Profiles mod.  If not, see <http://www.gnu.org/licenses/>.
 			InstallerVersion="300"
 			Compressed="yes"/>
 
-		<!-- only install on Windows XP, Windows Vista, Windows 7 or Windows 8 -->
+		<!-- only install on Windows 10 or Windows 11 (Windows Installer reports both as VersionNT 603 or higher) -->
 
-		<Condition Message="This application is only supported on Windows XP, Windows Vista, Windows 7 or Windows 8.">
-    		<![CDATA[Installed OR (VersionNT >= 501)]]>
+		<Condition Message="This application requires Windows 10 or Windows 11.">
+    		<![CDATA[Installed OR (VersionNT >= 603)]]>
 		</Condition>
 
 		<!-- don't install a x86 build on a x64 system -->
@@ -51,12 +51,13 @@ along with Net Profiles mod.  If not, see <http://www.gnu.org/licenses/>.
 			</Condition>
 		<?endif?> 	
 
-		<!-- don't install if .NET Framework 2.0 is missing -->
+		<!-- don't install if .NET Framework 4.8 is missing (included in Windows 10 since version 1903 and in Windows 11),
+		     WIXNETFX4RELEASEINSTALLED requires WiX Toolset 3.11 or newer -->
 
-		<PropertyRef Id="NETFRAMEWORK20"/>
+		<PropertyRef Id="WIXNETFX4RELEASEINSTALLED"/>
 		
-		<Condition Message="This application requires .NET Framework 2.0. Please install the .NET Framework, then run this installer again.">
-    		<![CDATA[Installed OR NETFRAMEWORK20]]>
+		<Condition Message="This application requires .NET Framework 4.8. Please install the .NET Framework, then run this installer again.">
+    		<![CDATA[Installed OR (WIXNETFX4RELEASEINSTALLED >= "#528040")]]>
 		</Condition>
 		
 		<MajorUpgrade DowngradeErrorMessage="A later version of $(var.ProductName) is already installed. Setup will now exit."/>
@@ -82,26 +83,7 @@ along with Net Profiles mod.  If not, see <http://www.gnu.org/licenses/>.
 		         Level="1"
 				 ConfigurableDirectory="INSTALLDIR">
 
-				 <!-- merge modules which install assemblies to the GAC make a major upgrade virtually impossible.
-                      see also: http://support.microsoft.com/kb/905238
-			
-				 <MergeRef Id="CRT" />
-				-->
-
-				 <!-- the general recommendation is to not include policy MSMs when redistributing the VC runtime files
-
-				<MergeRef Id="POLICY_CRT" />
-				-->
-			
 		         <ComponentRef Id="COPYINGTxt"/>
-		         <ComponentRef Id="InteropIWshRuntimeLibraryDll"/>
-		         <ComponentRef Id="MessageBoxManagerLicenseTxt"/>
-		         <ComponentRef Id="MessageBoxManagerReadmeTxt"/>
-		         <ComponentRef Id="MicrosoftVC80CRTManifest"/>
-		         <ComponentRef Id="Msvcm80Dll"/>
-		         <ComponentRef Id="Msvcp80Dll"/>
-		         <ComponentRef Id="Msvcr80Dll"/>
-		         <ComponentRef Id="MessageBoxHookDll"/>
 		         <ComponentRef Id="AppModuleGlobalsDll"/>
 		         <ComponentRef Id="AppModuleGlobalsPdb"/>
 		         <ComponentRef Id="AppModuleInterProcessCommPdb"/>
@@ -109,6 +91,7 @@ along with Net Profiles mod.  If not, see <http://www.gnu.org/licenses/>.
 		         <ComponentRef Id="ManagedWifiDll"/>
 		         <ComponentRef Id="ManagedWifiPdb"/>
 		         <ComponentRef Id="Net_Profiles_modExe"/>
+		         <ComponentRef Id="Net_Profiles_modExeConfig"/>
 		         <ComponentRef Id="Net_Profiles_modPdb"/>
 		         <ComponentRef Id="Service"/>
 		         <ComponentRef Id="ServicePdb"/>

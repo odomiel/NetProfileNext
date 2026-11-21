@@ -210,6 +210,14 @@
 	<DisplaySettings-Resolution>Resolution:</DisplaySettings-Resolution>
 	<DisplaySettings-RevertPrompt-Title>Display Changed</DisplaySettings-RevertPrompt-Title>
 	<DisplaySettings-RevertPrompt-Message>Would you like to keep your current settings?</DisplaySettings-RevertPrompt-Message>
+	<FirefoxSettings-ConfirmPrompt-Title>Confirm Firefox Restart</FirefoxSettings-ConfirmPrompt-Title>
+	<FirefoxSettings-ConfirmPrompt-Message>Would you like to restart Firefox to apply the new proxy settings?</FirefoxSettings-ConfirmPrompt-Message>
+	<LocationAccess-Title>Net Profiles mod</LocationAccess-Title>
+	<LocationAccess-Message>Windows denies access to the name (SSID) of the connected wireless network. Profiles can't be activated automatically by a wireless network.
+
+Since Windows 11 24H2 the location services and the option "Let desktop apps access your location" have to be enabled in the privacy settings.
+
+Would you like to open the location settings now?</LocationAccess-Message>
   </Misc>
   <CopyProfile>
 	<WindowTitle>Copy Profile</WindowTitle>
@@ -218,7 +226,5 @@
 	<labelSelectNetworkCard>Select A Network Card:</labelSelectNetworkCard>
 	<buttonCopy>Copy</buttonCopy>
 	<buttonCancel>Cancel</buttonCancel>
-	<FirefoxSettings-ConfirmPrompt-Title>Confirm Firefox Restart</FirefoxSettings-ConfirmPrompt-Title>
-	<FirefoxSettings-ConfirmPrompt-Message>Would you like to restart Firefox to apply the new proxy settings</FirefoxSettings-ConfirmPrompt-Message>
   </CopyProfile>
 </Language>

@@ -422,6 +422,14 @@
 
 	<DisplaySettings-RevertPrompt-Message>Wollen Sie Ihre derzeitigen Anzeige-Einstellungen behalten?</DisplaySettings-RevertPrompt-Message>
 
+	<LocationAccess-Title>Net Profiles mod</LocationAccess-Title>
+
+	<LocationAccess-Message>Windows verweigert den Zugriff auf den Namen (SSID) des verbundenen WLANs. Profile können nicht automatisch anhand des WLANs aktiviert werden.
+
+Seit Windows 11 24H2 müssen dazu in den Datenschutzeinstellungen die Ortungsdienste und die Option "Desktop-Apps den Zugriff auf Ihren Standort erlauben" aktiviert sein.
+
+Möchten Sie die Standorteinstellungen jetzt öffnen?</LocationAccess-Message>
+
   </Misc>
 
   <CopyProfile>

@@ -1,14 +1,12 @@
-This project is entirely developed with SharpDevelop: http://www.icsharpcode.net/opensource/sd/
-To build the installer also the WiX Toolset is required: http://wix.codeplex.com/
-(the latest tested versions are SharpDevelop 4.4 and WiX Toolset 3.9)
+Net Profiles mod targets the .NET Framework 4.8 and can be built with Visual Studio 2022 (workload ".NET desktop
+development") or with build.cmd. To build the installer also the WiX Toolset 3.11 or newer is required:
+https://wixtoolset.org/ (alternatively install.ps1 installs the program without an MSI package)
 
 For successfully building and debugging Net Profiles mod please take care of the following:
 
-1. Set Net Profiles mod as startup project in SharpDevelop.
+1. Set Net Profiles mod as startup project.
 
-2. Select the x86 platform. SharpDevelop only supports debugging of x86 code, the x64 platform is only used for
-   building but not debugging. Building the AnyCPU release will fail, it is reserved for future use when MessageBoxHook
-   is removed.
+2. The solution only uses the platform "Any CPU", the program runs as 64 bit process on 64 bit Windows.
 
 3. If Net Profiles mod is not installed, the service for applying IP settings via named pipe will be missing. In this
    case run the PipeServerTester without the debugger (will trigger an UAC dialog). Otherwise applying IP setttings
@@ -17,3 +15,6 @@ For successfully building and debugging Net Profiles mod please take care of the
 4. If Net Profiles mod is not installed, it will create a the folder structure in the ProgramData folder with different
    permissions for the profiles folder than the installer. This will allow users to create and edit (but not delete)
    profile files.
+
+5. If the source files are marked as downloaded from the internet (Zone.Identifier), MSBuild refuses to process the
+   .resx files (error MSB3821). Unblock the files or clone the repository to a local drive.
