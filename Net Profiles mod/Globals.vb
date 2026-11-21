@@ -187,6 +187,30 @@ Public Module Globals
 	End Sub
 	'*** END DEFAULT HOMEPAGE ***
 	
+	'*** START MSIX PACKAGE ***
+	Private Declare Unicode Function GetCurrentPackageFullName Lib "kernel32.dll" (ByRef packageFullNameLength As Integer, ByVal packageFullName As System.Text.StringBuilder) As Integer
+	Private Const APPMODEL_ERROR_NO_PACKAGE As Integer = 15700
+	
+	' True if the program runs as MSIX package (Windows app)
+	Public Function IsPackaged() As Boolean
+		Try
+			Dim Length As Integer = 0
+			Return GetCurrentPackageFullName(Length, Nothing) <> APPMODEL_ERROR_NO_PACKAGE
+		Catch
+			Return False
+		End Try
+	End Function
+	
+	' Path for starting the program from autostart entries and shortcuts. The installation folder of a MSIX package
+	' changes with every update and can't be used directly, therefore the execution alias of the package is used.
+	Public Function LaunchPath() As String
+		If IsPackaged() Then
+			Return Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) & "\Microsoft\WindowsApps\netprofilesmod.exe"
+		End If
+		Return Application.ExecutablePath
+	End Function
+	'*** END MSIX PACKAGE ***
+	
 	'*** START CREATE SHORTCUT ***
 	Public Sub CreateShortcut(ByVal ShortcutName As String, ByVal ShortcutPath As String, Optional ByVal ShortcutArg As String = "", Optional ByVal ShortcutDesc As String = "", Optional ByVal ShortcutDir As String = "", Optional ByVal ShortcutIcon As String = "", Optional ByRef WinStyle As Integer = 4)
 		' Late binding of the Windows Script Host shell object, no interop assembly is required

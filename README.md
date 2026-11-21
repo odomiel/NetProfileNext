@@ -60,3 +60,32 @@ Run `install.cmd` in the folder `dist` (administrator rights are required). It i
 files folder, creates the protected profiles folder, installs the service which applies the TCP/IP settings and adds
 a start menu entry. The program can be removed in *Settings > Apps > Installed apps* or with `uninstall.ps1`
 (profiles are kept unless `-RemoveProfiles` is specified).
+
+## Windows App (MSIX)
+
+`Net Profiles mod msix\build-msix.ps1` packages the files of `dist` (run `build.cmd` first) as MSIX package in the
+folder `dist-msix`. It requires `MakeAppx.exe` and `SignTool.exe` of the Windows SDK (or of the NuGet package
+*Microsoft.Windows.SDK.BuildTools*, which is downloaded by the build of the WinUI version). The package is signed with a
+self-signed certificate (`CN=Net Profiles mod`, created in the certificate store of the current user).
+
+To install, run `install-msix.cmd` in the folder `dist-msix`. It adds the certificate to the *Trusted People* of the
+computer (UAC prompt) and installs the package; the app appears in the start menu and can be removed like any other
+app. The package doesn't install the service, so Windows asks for administrator rights when TCP/IP settings are applied
+and when profiles are saved. Profiles are shared with the other versions (`C:\ProgramData\Net Profiles mod`).
+
+## WinUI Version
+
+The folder `WinUI` contains a new version with a Windows 11 user interface (WinUI 3, Windows App SDK, .NET 10). It uses
+the same profiles and settings as the classic version, both can be used side by side.
+
+ * `NetProfilesMod.Core`: applying profiles (TCP/IP, network drives, printer, proxy, Firefox, programs, wallpaper,
+   screen resolution, wireless networks)
+ * `NetProfilesMod.Helper`: elevated helper (UAC) for TCP/IP settings and the protected profiles folder; if the service of
+   the classic version is installed, it is used instead
+ * `NetProfilesMod.App`: the user interface (English and German)
+
+Build it with `WinUI\build-winui.cmd` (requires the .NET 10 SDK, optionally `-Architecture x64,arm64`). The program
+files are collected in `dist-winui\x64`; `NetProfilesMod.exe` runs without installation, the .NET runtime and the
+Windows App SDK are included. The MSIX package is created in `dist-winui-msix` and installed with `install-msix.cmd`
+like the package of the classic version. The WinUI version requires 64-bit Windows 10 2004 or newer; it has no tray
+icon (with autostart it starts minimized) and no desktop shortcuts for profiles.

@@ -1,0 +1,66 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<!--
+	MSIX package manifest of Net Profiles mod (packaged desktop application, full trust).
+	The placeholders $VERSION$ and $PUBLISHER$ are replaced by build-msix.ps1.
+-->
+<Package
+	xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+	xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+	xmlns:uap5="http://schemas.microsoft.com/appx/manifest/uap/windows10/5"
+	xmlns:desktop="http://schemas.microsoft.com/appx/manifest/desktop/windows10"
+	xmlns:desktop6="http://schemas.microsoft.com/appx/manifest/desktop/windows10/6"
+	xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+	IgnorableNamespaces="uap uap5 desktop desktop6 rescap">
+
+	<Identity Name="NetProfilesMod" Publisher="$PUBLISHER$" Version="$VERSION$" ProcessorArchitecture="neutral" />
+
+	<Properties>
+		<DisplayName>Net Profiles mod</DisplayName>
+		<PublisherDisplayName>Net Profiles mod</PublisherDisplayName>
+		<Logo>Assets\StoreLogo.png</Logo>
+		<Description>Saves network settings in profiles and applies them with a click.</Description>
+		<!-- Settings of other programs (proxy, default printer, autostart) and the profiles in ProgramData have to be
+		     written to the real registry and file system instead of the private copies of the package -->
+		<desktop6:RegistryWriteVirtualization>disabled</desktop6:RegistryWriteVirtualization>
+		<desktop6:FileSystemWriteVirtualization>disabled</desktop6:FileSystemWriteVirtualization>
+	</Properties>
+
+	<Dependencies>
+		<!-- Windows 10 version 2004 is required for disabling the write virtualization -->
+		<TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.19041.0" MaxVersionTested="10.0.26100.0" />
+	</Dependencies>
+
+	<Resources>
+		<Resource Language="en-us" />
+	</Resources>
+
+	<Applications>
+		<Application Id="NetProfilesMod" Executable="Net Profiles mod.exe" EntryPoint="Windows.FullTrustApplication">
+			<uap:VisualElements
+				DisplayName="Net Profiles mod"
+				Description="Net Profiles mod"
+				BackgroundColor="transparent"
+				Square150x150Logo="Assets\Square150x150Logo.png"
+				Square44x44Logo="Assets\Square44x44Logo.png">
+				<uap:DefaultTile Wide310x150Logo="Assets\Wide310x150Logo.png" />
+			</uap:VisualElements>
+			<Extensions>
+				<!-- Command "netprofilesmod" used for autostart and desktop shortcuts of profiles -->
+				<uap5:Extension Category="windows.appExecutionAlias">
+					<uap5:AppExecutionAlias>
+						<uap5:ExecutionAlias Alias="netprofilesmod.exe" />
+					</uap5:AppExecutionAlias>
+				</uap5:Extension>
+			</Extensions>
+		</Application>
+	</Applications>
+
+	<Capabilities>
+		<rescap:Capability Name="runFullTrust" />
+		<!-- Saving profiles and applying TCP/IP settings starts an elevated copy of the program (UAC prompt) -->
+		<rescap:Capability Name="allowElevation" />
+		<rescap:Capability Name="unvirtualizedResources" />
+		<!-- Windows 11 only reveals the SSID of the connected wireless network with access to the location -->
+		<DeviceCapability Name="location" />
+	</Capabilities>
+</Package>

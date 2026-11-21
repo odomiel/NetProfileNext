@@ -1236,7 +1236,7 @@ Public Partial Class MainForm
 			ShortcutConfig = ShortcutConfig.Replace("%3", IPAddress)
 			ShortcutConfig = ShortcutConfig.Replace("%4", MACAddress)
 			
-			CreateShortcut(ShortcutConfig, Application.ExecutablePath, "auto|" & Me.listViewProfiles.SelectedItems.Item(0).Group.Name & "|" & Me.listViewProfiles.SelectedItems.Item(0).SubItems.Item(2).Text,,,)
+			CreateShortcut(ShortcutConfig, LaunchPath(), "auto|" & Me.listViewProfiles.SelectedItems.Item(0).Group.Name & "|" & Me.listViewProfiles.SelectedItems.Item(0).SubItems.Item(2).Text,,,)
 			MessageBox.Show(Me.CreateShortcutMessagebox, ProgramName, MessageBoxButtons.OK, MessageBoxIcon.Information)
 		End If
 	End Sub
@@ -1291,7 +1291,7 @@ Public Partial Class MainForm
     
     Sub RunWhenILogInToWindowsToolStripMenuItemClick(ByVal sender As Object, ByVal e As EventArgs) Handles runWhenILogInToWindowsToolStripMenuItem.Click
         If Me.runWhenILogInToWindowsToolStripMenuItem.Checked.Equals(True) Then
-            Call SetRegistryKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Run", ProgramName, Chr(34) & Application.ExecutablePath & Chr(34))
+            Call SetRegistryKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Run", ProgramName, Chr(34) & LaunchPath() & Chr(34))
         Else
             Call DeleteRegistryKey("SOFTWARE\Microsoft\Windows\CurrentVersion\Run", ProgramName)
         End If

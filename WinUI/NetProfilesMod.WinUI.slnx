@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="NetProfilesMod.App/NetProfilesMod.App.csproj" />
+  <Project Path="NetProfilesMod.Core/NetProfilesMod.Core.csproj" />
+  <Project Path="NetProfilesMod.Helper/NetProfilesMod.Helper.csproj" />
+</Solution>

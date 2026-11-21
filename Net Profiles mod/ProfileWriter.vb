@@ -77,7 +77,7 @@ Public Module ProfileWriter
 		' protected profiles folder
 		Dim FileOpsProcess As New Process()
 		' Path of current executable
-		FileOpsProcess.StartInfo.FileName = System.Reflection.Assembly.GetEntryAssembly().Location
+		FileOpsProcess.StartInfo.FileName = LaunchPath()
 		FileOpsProcess.StartInfo.Arguments = "profileops " & Arguments
 		' Start the process elevated
 		FileOpsProcess.StartInfo.Verb = "runas"
@@ -122,7 +122,7 @@ Public Module ProfileWriter
 	Function ElevatedApplyIp(Profile As String, MACAddress As String) As Boolean
 		' Applies the TCP/IP settings of a profile without the service by an elevated copy of the current process
 		Dim ApplyProcess As New Process()
-		ApplyProcess.StartInfo.FileName = System.Reflection.Assembly.GetEntryAssembly().Location
+		ApplyProcess.StartInfo.FileName = LaunchPath()
 		ApplyProcess.StartInfo.Arguments = "profileops applyip """ & Profile & """ """ & MACAddress & """"
 		ApplyProcess.StartInfo.Verb = "runas"
 		ApplyProcess.StartInfo.UseShellExecute = True

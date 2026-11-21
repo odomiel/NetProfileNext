@@ -7,3 +7,7 @@ obj
 *Zone.Identifier
 dist
 dist-portable
+dist-msix
+*.pfx
+dist-winui
+dist-winui-msix

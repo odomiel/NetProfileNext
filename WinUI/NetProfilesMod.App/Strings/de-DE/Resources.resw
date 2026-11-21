@@ -1,0 +1,122 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <resheader name="resmimetype"><value>text/microsoft-resx</value></resheader>
+  <resheader name="version"><value>2.0</value></resheader>
+  <resheader name="reader"><value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <resheader name="writer"><value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value></resheader>
+  <data name="ProfilesTitle.Text" xml:space="preserve"><value>Netzwerkprofile</value></data>
+  <data name="ActivateButton.Label" xml:space="preserve"><value>Aktivieren</value></data>
+  <data name="NewButton.Label" xml:space="preserve"><value>Neues Profil</value></data>
+  <data name="EditButton.Label" xml:space="preserve"><value>Bearbeiten</value></data>
+  <data name="CopyButton.Label" xml:space="preserve"><value>Kopieren</value></data>
+  <data name="DeleteButton.Label" xml:space="preserve"><value>Löschen</value></data>
+  <data name="RefreshButton.Label" xml:space="preserve"><value>Aktualisieren</value></data>
+  <data name="AskResolutionToggle.Label" xml:space="preserve"><value>Vor Änderung der Auflösung fragen</value></data>
+  <data name="ConfirmResolutionToggle.Label" xml:space="preserve"><value>Neue Auflösung bestätigen lassen</value></data>
+  <data name="AutoActivateToggle.Label" xml:space="preserve"><value>WLAN-Profile ohne Nachfrage aktivieren</value></data>
+  <data name="FirefoxToggle.Label" xml:space="preserve"><value>Firefox ohne Nachfrage neu starten</value></data>
+  <data name="StartWithWindowsToggle.Label" xml:space="preserve"><value>Mit Windows starten</value></data>
+  <data name="AboutButton.Label" xml:space="preserve"><value>Info</value></data>
+  <data name="EmptyStateText.Text" xml:space="preserve"><value>Es gibt noch keine Netzwerkprofile. Ein Profil speichert Netzwerkeinstellungen und wendet sie mit einem Klick an.</value></data>
+  <data name="EmptyStateButton.Content" xml:space="preserve"><value>Profil erstellen</value></data>
+  <data name="LocationInfoBar.Title" xml:space="preserve"><value>WLAN nicht erkennbar</value></data>
+  <data name="LocationInfoBar.Message" xml:space="preserve"><value>Windows gibt den Namen des verbundenen WLANs nur preis, wenn die Ortungsdienste und der Standortzugriff für Apps aktiviert sind. Sonst können Profile nicht automatisch aktiviert werden.</value></data>
+  <data name="LocationSettingsButton.Content" xml:space="preserve"><value>Standorteinstellungen öffnen</value></data>
+  <data name="BackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zurück</value></data>
+  <data name="SectionGeneral.Text" xml:space="preserve"><value>Allgemein</value></data>
+  <data name="NameBox.Header" xml:space="preserve"><value>Profilname</value></data>
+  <data name="AdapterBox.Header" xml:space="preserve"><value>Netzwerkadapter</value></data>
+  <data name="SsidBox.Header" xml:space="preserve"><value>Automatisch aktivieren bei Verbindung mit diesem WLAN (SSID)</value></data>
+  <data name="SsidBox.PlaceholderText" xml:space="preserve"><value>Optional</value></data>
+  <data name="CurrentSsidButton.Content" xml:space="preserve"><value>Aktuelles WLAN</value></data>
+  <data name="SectionTcpIp.Text" xml:space="preserve"><value>TCP/IP</value></data>
+  <data name="IpBox.Header" xml:space="preserve"><value>IP-Adresse</value></data>
+  <data name="MaskBox.Header" xml:space="preserve"><value>Subnetzmaske</value></data>
+  <data name="GatewayBox.Header" xml:space="preserve"><value>Standardgateway</value></data>
+  <data name="WinsBox.Header" xml:space="preserve"><value>WINS-Server</value></data>
+  <data name="DnsBox.Header" xml:space="preserve"><value>Bevorzugter DNS-Server</value></data>
+  <data name="AltDnsBox.Header" xml:space="preserve"><value>Alternativer DNS-Server</value></data>
+  <data name="SuffixBox.Header" xml:space="preserve"><value>DNS-Suffix</value></data>
+  <data name="CurrentIpButton.Content" xml:space="preserve"><value>Aktuelle Einstellungen des Adapters übernehmen</value></data>
+  <data name="SectionDrives.Text" xml:space="preserve"><value>Netzlaufwerke</value></data>
+  <data name="AddDriveButton.Content" xml:space="preserve"><value>Netzlaufwerk hinzufügen</value></data>
+  <data name="RemoveButton.Content" xml:space="preserve"><value>Entfernen</value></data>
+  <data name="SectionPrinter.Text" xml:space="preserve"><value>Standarddrucker</value></data>
+  <data name="PrinterBox.Header" xml:space="preserve"><value>Drucker</value></data>
+  <data name="CurrentPrinterButton.Content" xml:space="preserve"><value>Aktueller Standarddrucker</value></data>
+  <data name="SectionInternet.Text" xml:space="preserve"><value>Internet</value></data>
+  <data name="WindowsProxyBox.Content" xml:space="preserve"><value>Für Windows übernehmen</value></data>
+  <data name="FirefoxProxyBox.Content" xml:space="preserve"><value>Für Firefox übernehmen</value></data>
+  <data name="UseProxySwitch.Header" xml:space="preserve"><value>Proxyserver verwenden</value></data>
+  <data name="ProxyServerBox.Header" xml:space="preserve"><value>Proxyserver</value></data>
+  <data name="ProxyServerBox.PlaceholderText" xml:space="preserve"><value>proxy.example.com:8080 oder http=proxy:8080;https=proxy:8443</value></data>
+  <data name="ProxyExceptionsBox.Header" xml:space="preserve"><value>Ausnahmen</value></data>
+  <data name="ProxyExceptionsBox.PlaceholderText" xml:space="preserve"><value>*.example.com;192.168.*</value></data>
+  <data name="BypassLocalBox.Content" xml:space="preserve"><value>Proxyserver nicht für lokale Adressen verwenden</value></data>
+  <data name="AutoConfigBox.Header" xml:space="preserve"><value>Skript für automatische Konfiguration (URL)</value></data>
+  <data name="HomepageBox.Header" xml:space="preserve"><value>Startseite</value></data>
+  <data name="SectionPrograms.Text" xml:space="preserve"><value>Auszuführende Programme</value></data>
+  <data name="AddProgramButton.Content" xml:space="preserve"><value>Programm hinzufügen</value></data>
+  <data name="SectionDesktop.Text" xml:space="preserve"><value>Desktop</value></data>
+  <data name="WallpaperBox.Header" xml:space="preserve"><value>Hintergrundbild</value></data>
+  <data name="BrowseButton.Content" xml:space="preserve"><value>Durchsuchen...</value></data>
+  <data name="ResolutionBox.Header" xml:space="preserve"><value>Bildschirmauflösung</value></data>
+  <data name="SaveButton.Content" xml:space="preserve"><value>Speichern</value></data>
+  <data name="CancelButton.Content" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="DynamicIp" xml:space="preserve"><value>Dynamische IP-Adresse (DHCP)</value></data>
+  <data name="NoTcpIpSettings" xml:space="preserve"><value>TCP/IP unverändert</value></data>
+  <data name="AdapterNotPresent" xml:space="preserve"><value>{0} (nicht vorhanden)</value></data>
+  <data name="LoadError" xml:space="preserve"><value>Die Profile können nicht geladen werden.</value></data>
+  <data name="CopyOf" xml:space="preserve"><value>Kopie von {0}</value></data>
+  <data name="DeleteTitle" xml:space="preserve"><value>Profil löschen</value></data>
+  <data name="DeleteMessage" xml:space="preserve"><value>Möchten Sie das Profil &quot;{0}&quot; wirklich löschen?</value></data>
+  <data name="Cancel" xml:space="preserve"><value>Abbrechen</value></data>
+  <data name="DeleteError" xml:space="preserve"><value>Das Profil kann nicht gelöscht werden.</value></data>
+  <data name="AboutText" xml:space="preserve"><value>Speichert Netzwerkeinstellungen in Profilen und wendet sie mit einem Klick an.
+
+Freie Software unter der GNU General Public License 3.0.
+https://github.com/netprofilesmod/netprofilesmod</value></data>
+  <data name="Activating" xml:space="preserve"><value>&quot;{0}&quot; wird aktiviert...</value></data>
+  <data name="Activated" xml:space="preserve"><value>&quot;{0}&quot; wurde aktiviert.</value></data>
+  <data name="ActivatedWithWarnings" xml:space="preserve"><value>&quot;{0}&quot; wurde mit Problemen aktiviert.</value></data>
+  <data name="ActivationFailed" xml:space="preserve"><value>&quot;{0}&quot; konnte nicht aktiviert werden.</value></data>
+  <data name="StepTcpIp" xml:space="preserve"><value>TCP/IP-Einstellungen:</value></data>
+  <data name="StepDrives" xml:space="preserve"><value>Netzlaufwerke:</value></data>
+  <data name="StepPrinter" xml:space="preserve"><value>Standarddrucker:</value></data>
+  <data name="StepInternet" xml:space="preserve"><value>Interneteinstellungen:</value></data>
+  <data name="StepPrograms" xml:space="preserve"><value>Programme:</value></data>
+  <data name="StepWallpaper" xml:space="preserve"><value>Hintergrundbild:</value></data>
+  <data name="StepResolution" xml:space="preserve"><value>Bildschirmauflösung:</value></data>
+  <data name="FirefoxRestartTitle" xml:space="preserve"><value>Firefox neu starten</value></data>
+  <data name="FirefoxRestartMessage" xml:space="preserve"><value>Firefox muss neu gestartet werden, um die neuen Proxyeinstellungen zu übernehmen. Jetzt neu starten? Geöffnete Tabs werden wiederhergestellt.</value></data>
+  <data name="ResolutionChangeTitle" xml:space="preserve"><value>Auflösung ändern</value></data>
+  <data name="ResolutionChangeMessage" xml:space="preserve"><value>Möchten Sie die Bildschirmauflösung auf {0} ändern?</value></data>
+  <data name="ResolutionKeepTitle" xml:space="preserve"><value>Auflösung beibehalten</value></data>
+  <data name="ResolutionKeepMessage" xml:space="preserve"><value>Möchten Sie die Auflösung {0} beibehalten? Andernfalls wird die vorherige Auflösung wiederhergestellt.</value></data>
+  <data name="Yes" xml:space="preserve"><value>Ja</value></data>
+  <data name="No" xml:space="preserve"><value>Nein</value></data>
+  <data name="WirelessDetectedTitle" xml:space="preserve"><value>WLAN erkannt</value></data>
+  <data name="WirelessDetectedMessage" xml:space="preserve"><value>Sie sind mit &quot;{0}&quot; verbunden. Möchten Sie das Profil &quot;{1}&quot; aktivieren?</value></data>
+  <data name="IpModeUnchanged" xml:space="preserve"><value>Nicht ändern</value></data>
+  <data name="IpModeDhcp" xml:space="preserve"><value>Automatisch beziehen (DHCP)</value></data>
+  <data name="IpModeStatic" xml:space="preserve"><value>Folgende Einstellungen verwenden</value></data>
+  <data name="NewProfileTitle" xml:space="preserve"><value>Neues Profil</value></data>
+  <data name="EditProfileTitle" xml:space="preserve"><value>&quot;{0}&quot; bearbeiten</value></data>
+  <data name="NoChange" xml:space="preserve"><value>(Nicht ändern)</value></data>
+  <data name="DriveLetter" xml:space="preserve"><value>Laufwerksbuchstabe</value></data>
+  <data name="DrivePath" xml:space="preserve"><value>Netzwerkpfad</value></data>
+  <data name="UserNameOptional" xml:space="preserve"><value>Benutzername (optional)</value></data>
+  <data name="Password" xml:space="preserve"><value>Kennwort</value></data>
+  <data name="ProgramFile" xml:space="preserve"><value>Programm</value></data>
+  <data name="ProgramArguments" xml:space="preserve"><value>Argumente</value></data>
+  <data name="ProgramWindowStyle" xml:space="preserve"><value>Fenster</value></data>
+  <data name="WindowStyleNormal" xml:space="preserve"><value>Normal</value></data>
+  <data name="WindowStyleMinimized" xml:space="preserve"><value>Minimiert</value></data>
+  <data name="WindowStyleMaximized" xml:space="preserve"><value>Maximiert</value></data>
+  <data name="WindowStyleHidden" xml:space="preserve"><value>Ausgeblendet</value></data>
+  <data name="ErrorName" xml:space="preserve"><value>Bitte geben Sie einen Namen für das Profil ein.</value></data>
+  <data name="ErrorAdapter" xml:space="preserve"><value>Bitte wählen Sie einen Netzwerkadapter.</value></data>
+  <data name="ErrorIp" xml:space="preserve"><value>Bitte prüfen Sie die IP-Adressen (IP-Adresse und Subnetzmaske sind erforderlich).</value></data>
+  <data name="ErrorElevation" xml:space="preserve"><value>Das Profil wurde nicht gespeichert, dafür sind Administratorrechte erforderlich.</value></data>
+  <data name="ErrorSave" xml:space="preserve"><value>Das Profil kann nicht gespeichert werden.</value></data>
+</root>
