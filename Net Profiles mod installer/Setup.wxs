@@ -1,0 +1,284 @@
+﻿<?xml version="1.0"?>
+
+<!--
+Copyright 2004-2012 Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner
+
+
+This file is part of Net Profiles mod.
+
+Net Profiles mod is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+Net Profiles mod is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with Net Profiles mod.  If not, see <http://www.gnu.org/licenses/>.
+-->
+
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi" xmlns:netfx="http://schemas.microsoft.com/wix/NetFxExtension">
+
+	<?include Globals.wxi ?>
+	
+	<Product Id="*"
+		Name="$(var.ProductName)"
+		Language="1033"
+		Version="$(var.ProductVersion)"
+		UpgradeCode="72B60A10-9E82-4CBB-929B-3774C7F7617E"
+		Manufacturer="Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner">
+
+		<Package Description="#Description"
+			Comments="Comments"
+			InstallerVersion="300"
+			Compressed="yes"/>
+
+		<!-- only install on Windows XP, Windows Vista, Windows 7 or Windows 8 -->
+
+		<Condition Message="This application is only supported on Windows XP, Windows Vista, Windows 7 or Windows 8.">
+    		<![CDATA[Installed OR (VersionNT >= 501)]]>
+		</Condition>
+
+		<!-- don't install a x86 build on a x64 system -->
+	
+		<?if $(var.Platform) = "x86" ?>
+	
+			<Condition Message="This is a x86 package which should not be installed in x64 Windows. Please use the x64 package.">
+				Not VersionNT64
+			</Condition>
+		<?endif?> 	
+
+		<!-- don't install if .NET Framework 2.0 is missing -->
+
+		<PropertyRef Id="NETFRAMEWORK20"/>
+		
+		<Condition Message="This application requires .NET Framework 2.0. Please install the .NET Framework, then run this installer again.">
+    		<![CDATA[Installed OR NETFRAMEWORK20]]>
+		</Condition>
+		
+		<MajorUpgrade DowngradeErrorMessage="A later version of $(var.ProductName) is already installed. Setup will now exit."/>
+		
+		<!-- Icon -->
+
+		<Property Id="ARPPRODUCTICON" Value="icon.ico" />
+		
+		<!--
+			Source media for the installation. 
+ 			Specifies a single cab file to be embedded in the installer's .msi. 
+		-->
+		
+		<Media Id="1" Cabinet="contents.cab" EmbedCab="yes" CompressionLevel="high"/>
+		
+		<!-- Installation directory and files are defined in Files.wxs -->
+		
+		<Directory Id="TARGETDIR" Name="SourceDir"/>
+		
+		<Feature Id="Net_Profiles_mod"
+		         Title="$(var.ProductName)"
+		         Description="$(var.ProductName)"
+		         Level="1"
+				 ConfigurableDirectory="INSTALLDIR">
+
+				 <!-- merge modules which install assemblies to the GAC make a major upgrade virtually impossible.
+                      see also: http://support.microsoft.com/kb/905238
+			
+				 <MergeRef Id="CRT" />
+				-->
+
+				 <!-- the general recommendation is to not include policy MSMs when redistributing the VC runtime files
+
+				<MergeRef Id="POLICY_CRT" />
+				-->
+			
+		         <ComponentRef Id="COPYINGTxt"/>
+		         <ComponentRef Id="InteropIWshRuntimeLibraryDll"/>
+		         <ComponentRef Id="MessageBoxManagerLicenseTxt"/>
+		         <ComponentRef Id="MessageBoxManagerReadmeTxt"/>
+		         <ComponentRef Id="MicrosoftVC80CRTManifest"/>
+		         <ComponentRef Id="Msvcm80Dll"/>
+		         <ComponentRef Id="Msvcp80Dll"/>
+		         <ComponentRef Id="Msvcr80Dll"/>
+		         <ComponentRef Id="MessageBoxHookDll"/>
+		         <ComponentRef Id="AppModuleGlobalsDll"/>
+		         <ComponentRef Id="AppModuleGlobalsPdb"/>
+		         <ComponentRef Id="AppModuleInterProcessCommPdb"/>
+		         <ComponentRef Id="AppModuleNamedPipesPdb"/>
+		         <ComponentRef Id="ManagedWifiDll"/>
+		         <ComponentRef Id="ManagedWifiPdb"/>
+		         <ComponentRef Id="Net_Profiles_modExe"/>
+		         <ComponentRef Id="Net_Profiles_modPdb"/>
+		         <ComponentRef Id="Service"/>
+		         <ComponentRef Id="ServicePdb"/>
+		         <ComponentRef Id="ApplicationShortcut"/>
+		         <ComponentRef Id="ApplicationCommonAppDataFolderCreation"/>
+		         <ComponentRef Id="ProfilesFolderCreation"/>
+		
+			<Feature Id="Localization"
+			         Title="Localization"
+			         Description="Language files"
+			         Level="1">
+
+				<Feature Id="Ca_esXml"
+				         Title="Catalan"
+				         Description="Catalan language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Ca_esXml"/>
+				</Feature>
+
+				<Feature Id="Zh_cnXml"
+				         Title="Chinese - China"
+				         Description="Chinese - China language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Zh_cnXml"/>
+				</Feature>
+
+				<Feature Id="Zh_twXml"
+				         Title="Chinese - Taiwan"
+				         Description="Chinese - Taiwan language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Zh_twXml"/>
+				</Feature>
+
+				<Feature Id="Cs_czXml"
+				         Title="Czech"
+				         Description="Czech language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Cs_czXml"/>
+				</Feature>
+
+				<Feature Id="Nl_nlXml"
+				         Title="Dutch"
+				         Description="Dutch language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Nl_nlXml"/>
+				</Feature>
+
+				<Feature Id="En_usXml"
+				         Title="English"
+				         Description="English language file"
+				         Level="1">
+					
+				         <ComponentRef Id="En_usXml"/>
+				</Feature>
+
+				<Feature Id="Fr_frXml"
+				         Title="French"
+				         Description="French language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Fr_frXml"/>
+				</Feature>
+
+				<Feature Id="De_deXml"
+				         Title="German"
+				         Description="German language file"
+				         Level="1">
+					
+				         <ComponentRef Id="De_deXml"/>
+				</Feature>
+
+				<Feature Id="HeXml"
+				         Title="Hebrew"
+				         Description="Hebrew language file"
+				         Level="1">
+					
+				         <ComponentRef Id="HeXml"/>
+				</Feature>
+
+				<Feature Id="Hu_huXml"
+				         Title="Hungarian"
+				         Description="Hungarian language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Hu_huXml"/>
+				</Feature>
+
+				<Feature Id="It_itXml"
+				         Title="Italian"
+				         Description="Italian language file"
+				         Level="1">
+					
+				         <ComponentRef Id="It_itXml"/>
+				</Feature>
+
+				<Feature Id="Pl_plXml"
+				         Title="Polish"
+				         Description="Polish language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Pl_plXml"/>
+				</Feature>
+
+				<Feature Id="Pt_brXml"
+				         Title="Portuguese - Brazil"
+				         Description="Portuguese - Brazil language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Pt_brXml"/>
+				</Feature>
+
+				<Feature Id="Ru_ruXml"
+				         Title="Russian"
+				         Description="Russian language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Ru_ruXml"/>
+				</Feature>
+
+				<Feature Id="Es_arXml"
+				         Title="Spanish - Argentina"
+				         Description="Spanish - Argentina language file"
+				         Level="1">
+					
+				         <ComponentRef Id="Es_arXml"/>
+				</Feature>
+			</Feature>
+		</Feature>
+		
+		<!-- 
+			Using the Wix UI library
+ 
+			WixUI_InstallDir does not allow the user to choose 
+			features but adds a dialog to let the user choose a 
+			directory where the product will be installed
+		-->
+		
+		<!--Wix UI Entries-->
+		
+        <!-- 
+		<UI Id="Product_Mondo">
+            <UIRef Id="WixUI_Mondo" />
+            <UIRef Id="WixUI_ErrorProgressText" />
+		-->
+
+            <!--
+			<DialogRef Id="ProductRegistrationDlg"/>
+
+            <Publish Dialog="LicenseAgreementDlg" Control="Next" Event="NewDialog" Value="ProductRegistrationDlg" Order="3">LicenseAccepted = "1"</Publish>
+            <Publish Dialog="SetupTypeDlg" Control="Back" Event="NewDialog" Value="ProductRegistrationDlg ">1</Publish>
+		-->
+
+        <!-- 
+			<Publish Dialog="SetupTypeDlg" Control="CustomButton" Property="INSTALLLEVEL" Value="3">1</Publish>
+            <Publish Dialog="SetupTypeDlg" Control="CustomButton" Property="SetstallLevel" Value="3">1</Publish>
+        </UI>
+		-->
+
+		<!--Wix UI Entries-->
+
+		<Property Id="WIXUI_INSTALLDIR">INSTALLDIR</Property>
+		<UIRef Id="WixUI_InstallDir"/>
+		
+		<!-- 		
+		<UIRef Id="WixUI_FeatureTree"/>
+		-->
+	</Product>
+</Wix>

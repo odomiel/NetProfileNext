@@ -1,0 +1,7 @@
+bin
+obj
+.vs
+*.user
+*.suo
+# Windows "Mark of the Web" Alternate-Data-Stream-Reste (beim Kopieren als Dateien entstanden)
+*Zone.Identifier
