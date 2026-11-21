@@ -28,7 +28,6 @@
 Imports System.IO
 Imports System.Management
 Imports Microsoft.Win32
-Imports IWshRuntimeLibrary
 Imports System.Diagnostics.Process
 Imports System.Net
 Imports System.Net.NetworkInformation
@@ -60,12 +59,7 @@ Public Partial Class MainForm
 		Me.messageBoxManager1 = New MessageBoxManager
 		Me.messageBoxManager1.AutoClose = True
 		Me.messageBoxManager1.AutoCloseResult = System.Windows.Forms.DialogResult.No
-		Me.messageBoxManager1.CenterWindow = True
-		Me.messageBoxManager1.DisableButtons = False
-		Me.messageBoxManager1.DisableCancel = False
 		Me.messageBoxManager1.HookEnabled = False
-		Me.messageBoxManager1.LastCheckState = False
-		Me.messageBoxManager1.ShowNextTimeCheck = False
 		Me.messageBoxManager1.ShowTitleCountDown = True
 		Me.messageBoxManager1.TimeOut = 20
 	End Sub
@@ -895,6 +889,13 @@ Public Partial Class MainForm
 			Else
 				regKey.DeleteValue("AutoConfigURL", False)
 			End If
+			regKey.Close()
+			' Windows 10/11: apply the settings as active proxy configuration and notify running applications
+			Try
+				WinInetProxy.ApplyFromRegistry()
+			Catch ex As Exception
+				ShowException(ex.ToString(), "Internet Settings Exception")
+			End Try
 		End If
 		If boolProxyFirefox.Equals(True) Then
 			FFSettings.ChangeSetting("network.proxy.autoconfig_url", strAutoConfigAddress)

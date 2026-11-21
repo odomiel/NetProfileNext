@@ -75,21 +75,25 @@ Public Module Globals
 	' The old way, which did a WMI query, forced windows to try and contact EVERY
 	' installed printer, even non-connected network printers. The wait for timeouts
 	' made this a very slow function. This one is very speedy!
-    public Declare Function SetDefaultPrinter Lib "winspool.drv" Alias "SetDefaultPrinterA" (ByVal pszPrinter As String) As Long
+	Private Declare Unicode Function SetDefaultPrinterW Lib "winspool.drv" Alias "SetDefaultPrinterW" (ByVal pszPrinter As String) As Boolean
+
+	Public Function SetDefaultPrinter(ByVal PrinterName As String) As Boolean
+		' Windows 10 and 11 manage the default printer automatically ("Let Windows manage my default printer") and
+		' would override the printer set by the profile. Switch to the legacy mode where the default printer is
+		' only changed by the user.
+		Try
+			Dim WindowsKey As RegistryKey = Registry.CurrentUser.OpenSubKey("Software\Microsoft\Windows NT\CurrentVersion\Windows", True)
+			If Not IsNothing(WindowsKey) Then
+				WindowsKey.SetValue("LegacyDefaultPrinterMode", 1, RegistryValueKind.DWord)
+				WindowsKey.Close()
+			End If
+		Catch
+		End Try
+		Return SetDefaultPrinterW(PrinterName)
+	End Function
 
 	
 	'*** START NETWORK STUFF ***
-	Private Structure BROWSEINFO 'bi
-		Dim hOwner As Integer
-		Dim pidlRoot As Integer
-		Dim pszDisplayName As String 'return display name of item selected
-		Dim lpszTitle As String 'text to go in the banner over the tree
-		Dim ulFlags As Integer 'flags that control the return stuff
-		Dim lpfn As Integer
-		Dim lParam As Integer 'extra info passed back in callbacks
-		Dim iImage As Integer 'output var: where to return the Image index
-	End Structure
-	
 	Private Const NOERROR As Integer = 0
 	Private Const MAX_PATH As Integer = 260
 	Private Const CSIDL_NETWORK As Integer = &H12s
@@ -97,8 +101,6 @@ Public Module Globals
 	Private Const BIF_NEWDIALOGSTYLE As Integer = &H40s
 	Private Const BIF_NONEWFOLDERBUTTON As Integer = &H200s
 	
-	Private Declare Function lstrlenW Lib "kernel32" (ByVal lpString As Integer) As Integer
-	Private Declare Sub CoTaskMemFree Lib "ole32.dll" (ByVal pv_Renamed As Integer)
 	
 	
 	'Code snippet from http://www.codeproject.com/Articles/20547/How-to-Browse-Network-Folders-using-Folder-Dialog
@@ -117,30 +119,17 @@ Public Module Globals
 		End If
 	End Function
 	
-	Private Function TrimNull(ByRef startstr As String) As String
-		
-		'UPGRADE_ISSUE: StrPtr function is not supported. Click for more: 'ms-help://MS.VSExpressCC.v80/dv_commoner/local/redirect.htm?keyword="367764E5-F3F8-4E43-AC3E-7FE0B5E074E2"'
-		TrimNull = Left(startstr, lstrlenW(VarPtrAny(startstr)))
-		'TrimNull = startstr.Substring(0, startstr.Insert(0, Source)
-		
-	End Function
-	
-	Public Function VarPtrAny(ByVal o As String) As Integer
-		Dim GC As System.Runtime.InteropServices.GCHandle = System.Runtime.InteropServices.GCHandle.Alloc(o, System.Runtime.InteropServices.GCHandleType.Pinned )
-		Dim ret As Integer = GC.AddrOfPinnedObject.ToInt32
-		GC.Free()
-		Return ret
-	End Function
 	'*** END NETWORK STUFF ***
 	
 	'*** START MAPPED DRIVES ***
 	Public Const CONNECT_UPDATE_PROFILE As Short = &H1s
-	Private Declare Function WNetCancelConnection2 Lib "mpr.dll"  Alias "WNetCancelConnection2A"(ByVal lpName As String, ByVal dwFlags As Integer, ByVal fForce As Integer) As Integer
+	Private Declare Unicode Function WNetCancelConnection2 Lib "mpr.dll" Alias "WNetCancelConnection2W"(ByVal lpName As String, ByVal dwFlags As Integer, ByVal fForce As Integer) As Integer
 	
 	Public Function DisconnectNetworkDrive(ByRef sDrv As String, ByRef sForce As Boolean) As Boolean
         DisconnectNetworkDrive = CBool(WNetCancelConnection2(sDrv, CONNECT_UPDATE_PROFILE, CInt(sForce)))
 	End Function
 	
+	<System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Sequential, CharSet:=System.Runtime.InteropServices.CharSet.Unicode)> _
 	Public Structure NETRESOURCE
 		Dim dwScope As Integer
 		Dim dwType As Integer
@@ -158,7 +147,7 @@ Public Module Globals
 	Public Const RESOURCEUSAGE_CONNECTABLE As Short = &H1s
 	Public Const ERROR_SUCCESS As Short = 0
 	
-	Public Declare Function WNetAddConnection2 Lib "mpr"  Alias "WNetAddConnection2A"(ByRef lpNetResource As NETRESOURCE, ByVal lpPassword As String, ByVal lpUserName As String, ByVal dwFlags As Integer) As Integer
+	Public Declare Unicode Function WNetAddConnection2 Lib "mpr.dll" Alias "WNetAddConnection2W"(ByRef lpNetResource As NETRESOURCE, ByVal lpPassword As String, ByVal lpUserName As String, ByVal dwFlags As Integer) As Integer
 	
 	Public Function ConnectThisNetworkDrive(ByRef sServer As String, ByRef sDrv As String, ByRef sUsername As String, ByRef sPassword As String) As Boolean
 		
@@ -200,11 +189,10 @@ Public Module Globals
 	
 	'*** START CREATE SHORTCUT ***
 	Public Sub CreateShortcut(ByVal ShortcutName As String, ByVal ShortcutPath As String, Optional ByVal ShortcutArg As String = "", Optional ByVal ShortcutDesc As String = "", Optional ByVal ShortcutDir As String = "", Optional ByVal ShortcutIcon As String = "", Optional ByRef WinStyle As Integer = 4)
-		Dim Placement As String
-		Dim oShell As New IWshRuntimeLibrary.IWshShell_Class()
-		Dim oShortcut As IWshRuntimeLibrary.IWshShortcut_Class
-		Placement = CStr(oShell.SpecialFolders.Item("Desktop"))
-		oShortcut = DirectCast(oShell.CreateShortcut(Placement & "\" & ShortcutName & ".lnk"), IWshRuntimeLibrary.IWshShortcut_Class)
+		' Late binding of the Windows Script Host shell object, no interop assembly is required
+		Dim Placement As String = Environment.GetFolderPath(Environment.SpecialFolder.DesktopDirectory)
+		Dim oShell As Object = CreateObject("WScript.Shell")
+		Dim oShortcut As Object = oShell.CreateShortcut(Placement & "\" & ShortcutName & ".lnk")
 		oShortcut.TargetPath = ShortcutPath
 		oShortcut.Description = ShortcutDesc
 		oShortcut.Arguments = ShortcutArg
@@ -311,17 +299,26 @@ Public Module Globals
 	
 	'*** CHANGE WALLPAPER ***
 	'api to set the systems parameters for changing the wallpaper
-    Private Declare Function SystemParametersInfo Lib "user32" Alias "SystemParametersInfoA" (ByVal uAction As Integer, ByVal uParam As Integer, ByVal lpvParam As String, ByVal fuWinIni As Integer) As Integer
+    Private Declare Unicode Function SystemParametersInfo Lib "user32" Alias "SystemParametersInfoW" (ByVal uAction As Integer, ByVal uParam As Integer, ByVal lpvParam As String, ByVal fuWinIni As Integer) As Integer
 
     'constants to be used with the above api
     Private Const SPI_SETDESKWALLPAPER As Integer = 20
     Private Const SPIF_UPDATEINIFILE As Integer = &H1
+    Private Const SPIF_SENDWININICHANGE As Integer = &H2
     
     Public Sub SetWallpaper(ByVal WallpaperFile As String)
-		MainForm.pictureBoxWallpaper.Image = Image.FromFile(WallpaperFile)
-        'just some generic path and name for the image in the picturebox 
-        'to save to
-        Dim imagePath As String = CommonApplicationDataFolder & "\wallpaper.bmp"
+        ' The preview image is loaded from a copy to avoid locking the wallpaper file
+        Using SourceImage As Image = Image.FromFile(WallpaperFile)
+            MainForm.pictureBoxWallpaper.Image = New Bitmap(SourceImage)
+        End Using
+
+        ' The copy of the wallpaper is saved in the profile of the current user, the ProgramData folder is not
+        ' writable for all users
+        Dim imageFolder As String = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData) & "\" & ProgramName
+        If Not System.IO.Directory.Exists(imageFolder) Then
+            System.IO.Directory.CreateDirectory(imageFolder)
+        End If
+        Dim imagePath As String = imageFolder & "\wallpaper.bmp"
 
         'the image must be in bitmap format for it to work as a 
         'wallpaper, unless I am not doing something right
@@ -329,7 +326,7 @@ Public Module Globals
 
         'set the parameters to change the wallpaper to the image you 
         'selected
-        SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, imagePath, SPIF_UPDATEINIFILE)
+        SystemParametersInfo(SPI_SETDESKWALLPAPER, 0, imagePath, SPIF_UPDATEINIFILE Or SPIF_SENDWININICHANGE)
 
     End Sub
     '*** END CHANGE WALLPAPER ***
@@ -396,8 +393,18 @@ Public Module Globals
 				Try
 					For Each wlanInterface As WlanClient.WlanInterface In MainForm.Wlan.Interfaces
 						If wlanInterface.InterfaceState = NativeWifi.Wlan.WlanInterfaceState.Connected Then
-							Dim ssid As Wlan.Dot11Ssid  = wlanInterface.CurrentConnection.wlanAssociationAttributes.dot11Ssid
-							CurrentWirelessSSID = System.Text.Encoding.ASCII.GetChars(ssid.SSID, 0, Convert.ToInt32(ssid.SSIDLength))
+							Dim ssid As Wlan.Dot11Ssid
+							Try
+								ssid = wlanInterface.CurrentConnection.wlanAssociationAttributes.dot11Ssid
+							Catch ex As System.ComponentModel.Win32Exception
+								' Since Windows 11 24H2 the connected SSID is only accessible if desktop apps are
+								' allowed to access the location
+								If ex.NativeErrorCode = ERROR_ACCESS_DENIED Then
+									ShowLocationAccessHint()
+								End If
+								Throw
+							End Try
+							CurrentWirelessSSID = New String(System.Text.Encoding.UTF8.GetChars(ssid.SSID, 0, Convert.ToInt32(ssid.SSIDLength)))
 							CurrentWirelessName = wlanInterface.InterfaceDescription
 							If CurrentWirelessSSID.Length > 0 Then
 								Call CompareWirelessSSID()
@@ -453,6 +460,31 @@ Public Module Globals
 				CurrentWirelessName = ""
 				LastWirelessSSID = ""
 				LastWirelessName = ""
+			End Try
+		End If
+	End Sub
+	
+	Private Const ERROR_ACCESS_DENIED As Integer = 5
+	Private LocationAccessHintShown As Boolean = False
+	
+	Private Sub ShowLocationAccessHint()
+		' Only relevant if a profile is activated automatically by a wireless network, shown once per program run
+		If LocationAccessHintShown Or AutoConnectSSID.Count = 0 Then
+			Exit Sub
+		End If
+		LocationAccessHintShown = True
+		Dim lang As SetLanguage = New SetLanguage("/Language/Misc/")
+		Dim HintTitle As String = lang.GetText("LocationAccess-Title", ProgramName)
+		Dim HintMessage As String = lang.GetText("LocationAccess-Message", _
+			"Windows denies access to the name (SSID) of the connected wireless network. " & _
+			"Profiles can't be activated automatically by a wireless network." & vbCrLf & vbCrLf & _
+			"Since Windows 11 24H2 the location services and the option ""Let desktop apps access your location"" " & _
+			"have to be enabled in the privacy settings." & vbCrLf & vbCrLf & _
+			"Would you like to open the location settings now?")
+		If MessageBox.Show(HintMessage, HintTitle, MessageBoxButtons.YesNo, MessageBoxIcon.Information) = DialogResult.Yes Then
+			Try
+				System.Diagnostics.Process.Start("ms-settings:privacy-location")
+			Catch
 			End Try
 		End If
 	End Sub

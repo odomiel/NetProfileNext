@@ -46,17 +46,30 @@ Public Class FirefoxSettings
 		Me.PrefsPath = ""
 		Me.PrefsList = New List(Of String)
 		
-		' Iterate over profile sections in profiles.ini starting with [Profile0]
-		Do
-			' CurrentPath will be empty if reading a non-existent profile section
-			CurrentPath = INIRead(IniPath, "Profile" & i, "Path").Replace("/", "\")
-			If CurrentPath <> "" Then
-				ProfilePath = CurrentPath
-				IsDefault = INIRead(IniPath, "Profile" & i, "Default")
-				IsRelative = INIRead(IniPath, "Profile" & i, "IsRelative", "1")
-				i = i + 1
+		' Since Firefox 67 each installation uses its own default profile, which is stored in an [Install...] section
+		' of profiles.ini. The profile marked with Default=1 is only used by older versions of Firefox.
+		ProfilePath = GetInstallDefaultProfile(IniPath)
+		If ProfilePath <> "" Then
+			IsDefault = "1"
+			' Absolute paths contain a drive letter or start with \
+			If ProfilePath.Contains(":") Or ProfilePath.StartsWith("\\") Then
+				IsRelative = "0"
+			Else
+				IsRelative = "1"
 			End If
-		Loop While (IsDefault <> "1" And CurrentPath <> "")
+		Else
+			' Iterate over profile sections in profiles.ini starting with [Profile0]
+			Do
+				' CurrentPath will be empty if reading a non-existent profile section
+				CurrentPath = INIRead(IniPath, "Profile" & i, "Path").Replace("/", "\")
+				If CurrentPath <> "" Then
+					ProfilePath = CurrentPath
+					IsDefault = INIRead(IniPath, "Profile" & i, "Default")
+					IsRelative = INIRead(IniPath, "Profile" & i, "IsRelative", "1")
+					i = i + 1
+				End If
+			Loop While (IsDefault <> "1" And CurrentPath <> "")
+		End If
 		If (ProfilePath <> "" And (IsDefault = "1" Or i = 1)) Then
 			Try
 				Dim oRead As System.IO.StreamReader
@@ -76,6 +89,29 @@ Public Class FirefoxSettings
 			End Try
 		End If
 	End Sub
+	
+	Private Function GetInstallDefaultProfile(IniPath As String) As String
+		' Returns the default profile of the first [Install...] section of profiles.ini or an empty string
+		Try
+			If Not File.Exists(IniPath) Then
+				Return ""
+			End If
+			Dim InInstallSection As Boolean = False
+			For Each RawLine As String In File.ReadAllLines(IniPath)
+				Dim Line As String = RawLine.Trim()
+				If Line.StartsWith("[") Then
+					InInstallSection = Line.StartsWith("[Install", StringComparison.OrdinalIgnoreCase)
+				ElseIf InInstallSection And Line.StartsWith("Default=", StringComparison.OrdinalIgnoreCase) Then
+					Dim Value As String = Line.Substring("Default=".Length).Trim().Replace("/", "\")
+					If Value <> "" Then
+						Return Value
+					End If
+				End If
+			Next
+		Catch
+		End Try
+		Return ""
+	End Function
 	
 	Private Function ConvertPort(Port As String) As Object
 		Try
@@ -211,7 +247,7 @@ Public Class FirefoxSettings
 	Public Sub Apply(DontAskBeforeRestarting As Boolean)
 		Dim oRead As System.IO.StreamReader
 		Dim oWrite As System.IO.StreamWriter
-		Dim FFProcess As System.Diagnostics.Process = Nothing
+		Dim FFProcesses As New List(Of System.Diagnostics.Process)
 		Dim FFPath As String = ""
 		' List all Firefox processes from all users
 		Dim Processes As Process() = System.Diagnostics.Process.GetProcessesByName("firefox")
@@ -219,10 +255,12 @@ Public Class FirefoxSettings
 			' Firefox prevents starting itself more than once with the same user account, also if the user is logged
 			' in with multiple sessions. Only processes of the current user have to be killed, for simplicity the
 			' rare case where Firefox runs in an other session of the current user is ignored.
+			' Current versions of Firefox run several processes (main process and content processes), all of them
+			' have to be terminated.
 			If Process.SessionID = System.Diagnostics.Process.GetCurrentProcess().SessionId Then
 				Try
-					FFProcess = Process
 					FFPath = Process.MainModule.FileName
+					FFProcesses.Add(Process)
 				Catch
 					'Fails if Firefox runs as administrator
 				End Try
@@ -234,12 +272,7 @@ Public Class FirefoxSettings
 			MsgBoxManager = New MessageBoxManager
 			MsgBoxManager.AutoClose = True
 			MsgBoxManager.AutoCloseResult = System.Windows.Forms.DialogResult.Yes
-			MsgBoxManager.CenterWindow = True
-			MsgBoxManager.DisableButtons = False
-			MsgBoxManager.DisableCancel = False
 			MsgBoxManager.HookEnabled = False
-			MsgBoxManager.LastCheckState = False
-			MsgBoxManager.ShowNextTimeCheck = False
 			MsgBoxManager.ShowTitleCountDown = True
 			MsgBoxManager.TimeOut = 10
 			
@@ -264,9 +297,17 @@ Public Class FirefoxSettings
 				' Make sure Firefox restores the previous session after killing it (default setting is enabled but set it anyway)
 				Me.ChangeSetting("browser.sessionstore.resume_from_crash", True)
 				
-				FFProcess.Kill()
-				' Wait until process is killed or timeout occurs after 5 seconds
-				FFProcess.WaitForExit(5000)
+				For Each FFProcess As System.Diagnostics.Process In FFProcesses
+					Try
+						FFProcess.Kill()
+					Catch
+						' The content processes exit together with the main process
+					End Try
+				Next
+				For Each FFProcess As System.Diagnostics.Process In FFProcesses
+					' Wait until process is killed or timeout occurs after 5 seconds
+					FFProcess.WaitForExit(5000)
+				Next
 			Else
 				FFPath = ""
 			End If

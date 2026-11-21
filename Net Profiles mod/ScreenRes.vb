@@ -27,7 +27,7 @@ Public Class clsScreenRes
 	Private Const DM_PELSHEIGHT As Integer = &H100000
 	Private Const DM_DISPLAYFREQUENCY As Integer = &H400000
 	
-	Private Declare Function EnumDisplaySettings Lib "user32" Alias "EnumDisplaySettingsA" (ByVal lpszDeviceName As Integer, ByVal iModeNum As Integer, ByRef lpDevMode As DEVMODE) As Boolean
+	Private Declare Function EnumDisplaySettings Lib "user32" Alias "EnumDisplaySettingsA" (ByVal lpszDeviceName As String, ByVal iModeNum As Integer, ByRef lpDevMode As DEVMODE) As Boolean
 	Private Declare Function ChangeDisplaySettings Lib "user32" Alias "ChangeDisplaySettingsA" (ByRef lpDevMode As DEVMODE, ByVal dwflags As Integer) As Integer
 	
 	'Devmode Structure for EnumDisplay API
@@ -61,11 +61,20 @@ Public Class clsScreenRes
 	End Structure
 	
 	
-	Sub SetDisplay(Width As Integer, Height As Integer, BPP As Integer, RefreshRate As Integer)
+	' EnumDisplaySettings requires dmSize to be set to the size of the structure, otherwise the call may fail
+	Private Function NewDevMode() As DEVMODE
 		Dim DevM As New DEVMODE
+		DevM.dmSize = CShort(System.Runtime.InteropServices.Marshal.SizeOf(GetType(DEVMODE)))
+		DevM.dmDriverExtra = 0
+		Return DevM
+	End Function
+	
+	
+	Sub SetDisplay(Width As Integer, Height As Integer, BPP As Integer, RefreshRate As Integer)
+		Dim DevM As DEVMODE = NewDevMode()
 		
 		' Needed to set all fields of DevM
-		EnumDisplaySettings(0, ENUM_CURRENT_SETTINGS, DevM)
+		EnumDisplaySettings(Nothing, ENUM_CURRENT_SETTINGS, DevM)
 		
 		With DevM
 			.dmFields = DM_PELSWIDTH Or DM_PELSHEIGHT Or DM_BITSPERPEL Or DM_DISPLAYFREQUENCY
@@ -80,10 +89,10 @@ Public Class clsScreenRes
 	
 	
 	Sub SetDisplay(Width As Integer, Height As Integer)
-		Dim DevM As New DEVMODE
+		Dim DevM As DEVMODE = NewDevMode()
 		
 		' Needed to set all fields of DevM
-		EnumDisplaySettings(0, ENUM_CURRENT_SETTINGS, DevM)
+		EnumDisplaySettings(Nothing, ENUM_CURRENT_SETTINGS, DevM)
 		
 		With DevM
 			.dmFields = DM_PELSWIDTH Or DM_PELSHEIGHT
@@ -96,18 +105,18 @@ Public Class clsScreenRes
 	
 	
 	Public Function GetCurrentSettings() As Integer()
-		Dim DevM As New DEVMODE
-		EnumDisplaySettings(0, ENUM_CURRENT_SETTINGS, DevM)
+		Dim DevM As DEVMODE = NewDevMode()
+		EnumDisplaySettings(Nothing, ENUM_CURRENT_SETTINGS, DevM)
 		Return New Integer() {DevM.dmPelsWidth, DevM.dmPelsHeight, DevM.dmBitsPerPel, DevM.dmDisplayFrequency}
 	End Function
 	
 	
 	Public Function GetResolutions(ResFromProfile As Integer()) As List(Of Integer())
 		Dim l As Long
-		Dim DevM As New DEVMODE
+		Dim DevM As DEVMODE = NewDevMode()
 		Dim lnumModes As Integer = 0
 		
-		l = CLng(EnumDisplaySettings(0, -1, DevM))
+		l = CLng(EnumDisplaySettings(Nothing, -1, DevM))
 		
 		Dim sortedResolutions As New SortedDictionary(Of Integer, SortedDictionary(Of Integer, Boolean)) 
 		
@@ -146,7 +155,7 @@ Public Class clsScreenRes
 			End If
 			
 			lnumModes = lnumModes + 1
-			l = CLng(EnumDisplaySettings(0, lnumModes, DevM))
+			l = CLng(EnumDisplaySettings(Nothing, lnumModes, DevM))
 		Loop
 		
 		Dim resolutions As New List(Of Integer())

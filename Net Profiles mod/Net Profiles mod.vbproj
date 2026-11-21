@@ -1,5 +1,5 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
-<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="3.5">
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003" ToolsVersion="4.0">
   <PropertyGroup>
     <ProjectGuid>{03CDC339-A47B-4054-8D46-ECD8C162355D}</ProjectGuid>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
@@ -14,22 +14,7 @@
     <UpgradeBackupLocation>
     </UpgradeBackupLocation>
     <OldToolsVersion>2.0</OldToolsVersion>
-    <TargetFrameworkVersion>v2.0</TargetFrameworkVersion>
-    <PublishUrl>publish\</PublishUrl>
-    <Install>true</Install>
-    <InstallFrom>Disk</InstallFrom>
-    <UpdateEnabled>false</UpdateEnabled>
-    <UpdateMode>Foreground</UpdateMode>
-    <UpdateInterval>7</UpdateInterval>
-    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
-    <UpdatePeriodically>false</UpdatePeriodically>
-    <UpdateRequired>false</UpdateRequired>
-    <MapFileExtensions>true</MapFileExtensions>
-    <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
-    <IsWebBootstrapper>false</IsWebBootstrapper>
-    <UseApplicationTrust>false</UseApplicationTrust>
-    <BootstrapperEnabled>true</BootstrapperEnabled>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <RemoveIntegerChecks>False</RemoveIntegerChecks>
     <OptionExplicit>On</OptionExplicit>
     <OptionStrict>Off</OptionStrict>
@@ -65,7 +50,6 @@
     <BaseIntermediateOutputPath>obj\</BaseIntermediateOutputPath>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Platform)' == 'x86' ">
-    <ReferencePath>..\3rd Party\MessageBoxHook\bin\Win32\</ReferencePath>
     <RegisterForComInterop>False</RegisterForComInterop>
     <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
     <BaseAddress>4194304</BaseAddress>
@@ -73,7 +57,6 @@
     <FileAlignment>4096</FileAlignment>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Platform)' == 'x64' ">
-    <ReferencePath>..\3rd Party\MessageBoxHook\bin\x64\</ReferencePath>
     <RegisterForComInterop>False</RegisterForComInterop>
     <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
     <BaseAddress>4194304</BaseAddress>
@@ -84,6 +67,7 @@
     <GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
     <BaseAddress>4194304</BaseAddress>
     <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <OutputPath>bin\AnyCPU\Debug\</OutputPath>
@@ -104,7 +88,6 @@
     <OutputPath>bin\x86\Release\</OutputPath>
   </PropertyGroup>
   <ItemGroup>
-    <Reference Include="MessageBoxHook" />
     <Reference Include="System" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Management" />
@@ -113,7 +96,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="FirefoxSettings.vb" />
+    <Compile Include="MessageBoxManager.vb" />
     <Compile Include="ProfileWriter.vb" />
+    <Compile Include="WinInetProxy.vb" />
     <Compile Include="About.Designer.vb">
       <DependentUpon>About.vb</DependentUpon>
     </Compile>
@@ -178,9 +163,6 @@
     <EmbeddedResource Include="ActivateSelectNetworkCard.resx">
       <DependentUpon>ActivateSelectNetworkCard.vb</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="AutoActivate.af.resx">
-      <DependentUpon>AutoActivate.vb</DependentUpon>
-    </EmbeddedResource>
     <EmbeddedResource Include="AutoActivate.resx">
       <DependentUpon>AutoActivate.vb</DependentUpon>
     </EmbeddedResource>
@@ -202,14 +184,6 @@
     <EmbeddedResource Include="WirelessDetected.resx">
       <DependentUpon>WirelessDetected.vb</DependentUpon>
     </EmbeddedResource>
-    <COMReference Include="IWshRuntimeLibrary">
-      <Guid>{F935DC20-1CF0-11D0-ADB9-00C04FD58A0B}</Guid>
-      <VersionMajor>1</VersionMajor>
-      <VersionMinor>0</VersionMinor>
-      <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
-      <Isolated>False</Isolated>
-    </COMReference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AssemblyInfo.vb" />
@@ -225,38 +199,7 @@
     </EmbeddedResource>
   </ItemGroup>
   <ItemGroup>
-    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework Client Profile</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5</ProductName>
-      <Install>false</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
-      <Visible>False</Visible>
-      <ProductName>.NET Framework 3.5 SP1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
-      <Visible>False</Visible>
-      <ProductName>Windows Installer 3.1</ProductName>
-      <Install>true</Install>
-    </BootstrapperPackage>
-  </ItemGroup>
-  <ItemGroup>
+    <None Include="app.config" />
     <None Include="app.manifest" />
     <Icon Include="icons\netprofiles4.ico" />
     <Lang Include="lang\ca-es.xml" />
@@ -275,12 +218,6 @@
     <Lang Include="lang\zh-tw.xml" />
     <Lang Include="lang\he-il.xml" />
     <License Include="COPYING.txt" />
-    <MessageBoxManager Include="..\3rd Party\MessageBoxHook\bin\Common\License.txt" />
-    <MessageBoxManager Include="..\3rd Party\MessageBoxHook\bin\Common\Readme.txt" />
-    <Vc80Crt Include="..\3rd Party\Microsoft\VC80_CRT\bin\$(Platform)\Microsoft.VC80.CRT\Microsoft.VC80.CRT.manifest" />
-    <Vc80Crt Include="..\3rd Party\Microsoft\VC80_CRT\bin\$(Platform)\Microsoft.VC80.CRT\msvcm80.dll" />
-    <Vc80Crt Include="..\3rd Party\Microsoft\VC80_CRT\bin\$(Platform)\Microsoft.VC80.CRT\msvcp80.dll" />
-    <Vc80Crt Include="..\3rd Party\Microsoft\VC80_CRT\bin\$(Platform)\Microsoft.VC80.CRT\msvcr80.dll" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="lang" />
@@ -331,30 +268,14 @@
   <Target Name="DeployLicense">
     <Copy SourceFiles="@(License)" DestinationFolder="$(OutputPath)" />
   </Target>
-  <Target Name="CleanMessageBoxManager">
-    <RemoveDir Directories="$(OutputPath)\MessageBoxManager" />
-  </Target>
-  <Target Name="DeployMessageBoxManager">
-    <Copy SourceFiles="@(MessageBoxManager)" DestinationFolder="$(OutputPath)\MessageBoxManager" />
-  </Target>
-  <Target Name="CleanVc80Crt">
-    <RemoveDir Directories="$(OutputPath)\Microsoft.VC80.CRT" />
-  </Target>
-  <Target Name="DeployVc80Crt">
-    <Copy SourceFiles="@(Vc80Crt)" DestinationFolder="$(OutputPath)\Microsoft.VC80.CRT" />
-  </Target>
   <Target Name="BeforeBuild">
     <MSBuild Projects="$(MSBuildProjectFile)" Targets="DeployIcon" />
     <MSBuild Projects="$(MSBuildProjectFile)" Targets="DeployLang" />
     <MSBuild Projects="$(MSBuildProjectFile)" Targets="DeployLicense" />
-    <MSBuild Projects="$(MSBuildProjectFile)" Targets="DeployMessageBoxManager" />
-    <MSBuild Projects="$(MSBuildProjectFile)" Targets="DeployVc80Crt" />
   </Target>
   <Target Name="BeforeClean">
     <MSBuild Projects="$(MSBuildProjectFile)" Targets="CleanIcon" />
     <MSBuild Projects="$(MSBuildProjectFile)" Targets="CleanLang" />
     <MSBuild Projects="$(MSBuildProjectFile)" Targets="CleanLicense" />
-    <MSBuild Projects="$(MSBuildProjectFile)" Targets="CleanMessageBoxManager" />
-    <MSBuild Projects="$(MSBuildProjectFile)" Targets="CleanVc80Crt" />
   </Target>
 </Project>
