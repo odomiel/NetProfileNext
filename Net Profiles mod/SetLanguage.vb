@@ -35,8 +35,7 @@ Public Class SetLanguage
 	
 	Public Sub New(prefix As String)
 		Thread.CurrentThread.CurrentCulture = New CultureInfo(CurrentLang, False)
-		Dim xDoc As New XmlDocument
-		xDoc.Load(CurrentLangPath)
+		Dim xDoc As XmlDocument = LoadLanguageFile(System.IO.Path.GetFileName(CurrentLangPath))
 		
 		Me.prefix = prefix
 		Me.root = xDoc.DocumentElement

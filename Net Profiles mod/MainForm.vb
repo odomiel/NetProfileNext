@@ -182,29 +182,26 @@ Public Partial Class MainForm
     End Sub
 	
 	Public Sub GetLanguages()
-		Dim LanguagePath As New DirectoryInfo(My.Application.Info.DirectoryPath & "\lang")
-        Dim Files As FileInfo() = LanguagePath.GetFiles("*.xml")
-        Dim Filename As FileInfo
-        Dim LanguageMenuItem As ToolStripMenuItem
+		' The language files are read from the lang folder or from the files embedded in the executable
+		Dim LanguageMenuItem As ToolStripMenuItem
 
-        For Each Filename In Files
-            Try
-                Dim xDoc As New XmlDocument
-				xDoc.Load(Filename.FullName)
+		For Each FileName As String In GetLanguageFileNames()
+			Try
+				Dim xDoc As XmlDocument = LoadLanguageFile(FileName)
 				Dim root As XmlElement = xDoc.DocumentElement
 				
 				LanguageMenuItem = DirectCast(Me.languageToolStripMenuItem.DropDownItems.Add(root.SelectSingleNode( _
 					"/Language").Attributes("display_name").Value), ToolStripMenuItem)
-                LanguageMenuItem.Tag = Filename.Name
-                LanguageMenuItem.CheckOnClick = True
-                AddHandler LanguageMenuItem.Click, AddressOf LanguageMenuClick
-                If Filename.FullName.ToLower = CurrentLangPath.ToLower Then
-                	LanguageMenuItem.Checked = True
-                End If
-            Catch E As Exception
-                
-            End Try
-        Next
+				LanguageMenuItem.Tag = FileName
+				LanguageMenuItem.CheckOnClick = True
+				AddHandler LanguageMenuItem.Click, AddressOf LanguageMenuClick
+				If FileName.ToLower = Path.GetFileName(CurrentLangPath).ToLower Then
+					LanguageMenuItem.Checked = True
+				End If
+			Catch E As Exception
+				
+			End Try
+		Next
 	End Sub
 	
 	Private Sub LanguageMenuClick(sender as Object, e as System.EventArgs)
@@ -635,19 +632,25 @@ Public Partial Class MainForm
 			End If
 			Dim Profile As String = ThisProfile.Substring(ProfilesFolder.Length)
 			Dim clientConnection As IInterProcessConnection = Nothing
-			Try
-				clientConnection = New ClientPipeConnection("NetProfilesMod", ".")
-				clientConnection.Connect()
-				clientConnection.Write(Profile + "|" + MACAddress)
-				Dim status As String = clientConnection.Read()
-				clientConnection.Close()
-				If Not status.Equals("OK") Then
-					ShowException(status, "Service Exception")
-				End If
-			Catch ex As Exception
-				ShowException(ex.ToString(), "Named Pipe Client Exception")
-				clientConnection.Dispose()
-			End Try
+			If Not ServicePipeAvailable() Then
+				' The service isn't installed (portable version): apply the settings with an elevated copy of the
+				' program, Windows asks for administrator rights
+				ElevatedApplyIp(Profile, MACAddress)
+			Else
+				Try
+					clientConnection = New ClientPipeConnection("NetProfilesMod", ".")
+					clientConnection.Connect()
+					clientConnection.Write(Profile + "|" + MACAddress)
+					Dim status As String = clientConnection.Read()
+					clientConnection.Close()
+					If Not status.Equals("OK") Then
+						ShowException(status, "Service Exception")
+					End If
+				Catch ex As Exception
+					ShowException(ex.ToString(), "Named Pipe Client Exception")
+					clientConnection.Dispose()
+				End Try
+			End If
 		End If
 		
 		If worker.CancellationPending Then
@@ -1233,7 +1236,7 @@ Public Partial Class MainForm
 			ShortcutConfig = ShortcutConfig.Replace("%3", IPAddress)
 			ShortcutConfig = ShortcutConfig.Replace("%4", MACAddress)
 			
-			CreateShortcut(ShortcutConfig, My.Application.Info.DirectoryPath & "\" & My.Application.Info.AssemblyName & ".exe", "auto|" & Me.listViewProfiles.SelectedItems.Item(0).Group.Name & "|" & Me.listViewProfiles.SelectedItems.Item(0).SubItems.Item(2).Text,,,)
+			CreateShortcut(ShortcutConfig, Application.ExecutablePath, "auto|" & Me.listViewProfiles.SelectedItems.Item(0).Group.Name & "|" & Me.listViewProfiles.SelectedItems.Item(0).SubItems.Item(2).Text,,,)
 			MessageBox.Show(Me.CreateShortcutMessagebox, ProgramName, MessageBoxButtons.OK, MessageBoxIcon.Information)
 		End If
 	End Sub

@@ -47,6 +47,9 @@ Namespace My
 		' For using Sub Main, Windows Forms entry points has to be marked with StaThread
 		<STAThread()> _
 		Sub Main()
+			' Load the embedded assemblies if they are missing in the program folder (portable version)
+			RegisterAssemblyResolver()
+			
 			' Only in Main() it's early enough to set the unhandled exception mode to catch all exceptions.
 			' Main() is only used if NetProfilesMod.My.Program is set as startup object in project options.
 			
@@ -77,6 +80,8 @@ Namespace My
 						FileopSaveProfile(CommandLineArgs(2), CommandLineArgs(3), CommandLineArgs(4))
 					ElseIf CommandLineArgs(1) = "delete" Then
 						FileopDelete(CommandLineArgs(2))
+					ElseIf CommandLineArgs(1) = "applyip" Then
+						Environment.ExitCode = FileopApplyIp(CommandLineArgs(2), CommandLineArgs(3))
 					End If
 					'TODO: Return an exit code
 					Exit Sub

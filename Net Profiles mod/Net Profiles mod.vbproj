@@ -95,6 +95,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="EmbeddedResources.vb" />
     <Compile Include="FirefoxSettings.vb" />
     <Compile Include="MessageBoxManager.vb" />
     <Compile Include="ProfileWriter.vb" />
@@ -217,6 +218,11 @@
     <Lang Include="lang\zh-cn.xml" />
     <Lang Include="lang\zh-tw.xml" />
     <Lang Include="lang\he-il.xml" />
+    <!-- The language files are also embedded, see EmbeddedResources.vb -->
+    <EmbeddedResource Include="@(Lang)">
+      <LogicalName>lang.%(Filename)%(Extension)</LogicalName>
+      <WithCulture>false</WithCulture>
+    </EmbeddedResource>
     <License Include="COPYING.txt" />
   </ItemGroup>
   <ItemGroup>
@@ -267,6 +273,16 @@
   </Target>
   <Target Name="DeployLicense">
     <Copy SourceFiles="@(License)" DestinationFolder="$(OutputPath)" />
+  </Target>
+  <!-- Embed the referenced assemblies in the executable, they are loaded by EmbeddedResources.vb if they are missing in
+       the program folder (portable version consisting only of the executable) -->
+  <Target Name="EmbedReferencedAssemblies" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <EmbeddedResource Include="@(ReferenceCopyLocalPaths)" Condition=" '%(ReferenceCopyLocalPaths.Extension)' == '.dll' ">
+        <LogicalName>assembly.%(ReferenceCopyLocalPaths.Filename)%(ReferenceCopyLocalPaths.Extension)</LogicalName>
+        <WithCulture>false</WithCulture>
+      </EmbeddedResource>
+    </ItemGroup>
   </Target>
   <Target Name="BeforeBuild">
     <MSBuild Projects="$(MSBuildProjectFile)" Targets="DeployIcon" />

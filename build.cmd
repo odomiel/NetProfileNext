@@ -10,6 +10,7 @@ set CONFIG=%~1
 if "%CONFIG%"=="" set CONFIG=Release
 set ROOT=%~dp0
 set DIST=%ROOT%dist
+set PORTABLE=%ROOT%dist-portable
 
 set MSBUILD=
 set VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe
@@ -35,6 +36,12 @@ copy /y "%ROOT%install.ps1" "%DIST%\" >nul || exit /b 1
 copy /y "%ROOT%uninstall.ps1" "%DIST%\" >nul || exit /b 1
 copy /y "%ROOT%install.cmd" "%DIST%\" >nul || exit /b 1
 
+rem Portable version: the executable contains the DLLs and language files and runs without installation
+if exist "%PORTABLE%" rmdir /s /q "%PORTABLE%"
+mkdir "%PORTABLE%" || exit /b 1
+copy /y "%DIST%\Net Profiles mod.exe" "%PORTABLE%\" >nul || exit /b 1
+
 echo.
 echo Program files collected in %DIST%
 echo To install run install.cmd in this folder.
+echo Portable version (single executable, no installation): %PORTABLE%\Net Profiles mod.exe

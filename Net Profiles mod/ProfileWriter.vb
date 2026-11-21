@@ -105,4 +105,53 @@ Public Module ProfileWriter
 	Sub FileopDelete(TargetFile As String)
 		System.IO.File.Delete(TargetFile)
 	End Sub	
+	
+	Private Declare Unicode Function WaitNamedPipe Lib "kernel32.dll" Alias "WaitNamedPipeW" (ByVal lpNamedPipeName As String, ByVal nTimeOut As Integer) As Boolean
+	Private Const ERROR_FILE_NOT_FOUND As Integer = 2
+	Private Const ERROR_CANCELLED As Integer = 1223
+	
+	Function ServicePipeAvailable() As Boolean
+		' Checks whether the service "Net Profiles mod" listens on its named pipe. If no instance of the pipe exists,
+		' WaitNamedPipe fails with ERROR_FILE_NOT_FOUND (otherwise it succeeds or fails because all instances are busy).
+		If WaitNamedPipe("\\.\pipe\NetProfilesMod", 1) Then
+			Return True
+		End If
+		Return System.Runtime.InteropServices.Marshal.GetLastWin32Error() <> ERROR_FILE_NOT_FOUND
+	End Function
+	
+	Function ElevatedApplyIp(Profile As String, MACAddress As String) As Boolean
+		' Applies the TCP/IP settings of a profile without the service by an elevated copy of the current process
+		Dim ApplyProcess As New Process()
+		ApplyProcess.StartInfo.FileName = System.Reflection.Assembly.GetEntryAssembly().Location
+		ApplyProcess.StartInfo.Arguments = "profileops applyip """ & Profile & """ """ & MACAddress & """"
+		ApplyProcess.StartInfo.Verb = "runas"
+		ApplyProcess.StartInfo.UseShellExecute = True
+		Try
+			ApplyProcess.Start()
+		Catch ex As System.ComponentModel.Win32Exception
+			If ex.NativeErrorCode = ERROR_CANCELLED Then
+				' The user denied administrator rights
+				MessageBox.Show("The TCP/IP settings have not been applied, administrator rights are required.", _
+					ProgramName, MessageBoxButtons.OK, MessageBoxIcon.Warning)
+				Return False
+			End If
+			Throw
+		End Try
+		' Renewing a DHCP lease may take some time
+		If Not ApplyProcess.WaitForExit(120000) Then
+			Return False
+		End If
+		Return ApplyProcess.ExitCode = 0
+	End Function
+	
+	Function FileopApplyIp(Profile As String, MACAddress As String) As Integer
+		' Runs in the elevated process started by ElevatedApplyIp()
+		Try
+			TcpIp.ApplyIp(Profile, MACAddress)
+			Return 0
+		Catch ex As Exception
+			ShowException(ex.ToString(), "TCP/IP Settings Exception")
+			Return 1
+		End Try
+	End Function
 End Module

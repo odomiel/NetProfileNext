@@ -47,6 +47,13 @@ built by default.
 If the build reports error MSB3821, the source files are marked as downloaded from the internet. Unblock them or clone
 the repository to a local drive.
 
+## Portable Version
+
+`build.cmd` also creates `dist-portable\Net Profiles mod.exe`. This single executable contains all libraries and
+language files and runs without installation (for example from a USB stick). As the service isn't installed, Windows
+asks for administrator rights (UAC) when a profile changes TCP/IP settings and when a profile is saved or deleted.
+Profiles and settings are stored in `C:\ProgramData\Net Profiles mod` like in the installed version.
+
 ## Installation
 
 Run `install.cmd` in the folder `dist` (administrator rights are required). It installs the program to the program
