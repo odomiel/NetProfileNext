@@ -45,3 +45,11 @@ Notes for Windows 11:
 Install the .NET 10 SDK and run `build.cmd`. The executable is created as `dist\NetProfileNext.exe`; with
 `build.cmd -Architecture x64,arm64` additionally `dist\arm64\NetProfileNext.exe`. The solution `NetProfileNext.slnx`
 can be opened in Visual Studio 2022 or newer (workload *WinUI application development*).
+
+## Releasing
+
+Build both architectures with `build.cmd -Architecture x64,arm64` (creates `dist\release` with the versioned executables
+and `SHA256SUMS.txt`), add a section `## <version>` to `CHANGELOG.md`, commit and push. Then run `bash release.sh`: it
+tags the version, creates the Forgejo release with the changelog section as text, uploads the files and verifies them.
+It needs the Forgejo credentials (`FORGEJO_CRED` or `~/.git-credentials`) and the instance certificate (see
+`release.sh --help`); `--dry-run` only checks.
