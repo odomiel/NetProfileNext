@@ -6,6 +6,7 @@
 
 **Neu**
 - Die Gruppen der Profilliste (Favoriten und Netzwerkadapter) lassen sich per Klick auf die Überschrift ein- und ausklappen; die Überschrift zeigt die Anzahl der Profile. Der Zustand bleibt nach einem Neustart erhalten.
+- Neben jedem Netzwerkadapter stehen seine aktuellen Einstellungen, direkt vom Adapter gelesen: IP-Adresse mit Präfix, Gateway, DNS-Server und ob DHCP oder statisch – bzw. „nicht verbunden“. Die Anzeige aktualisiert sich, sobald sich eine Adresse ändert.
 
 ## 0.4.0
 

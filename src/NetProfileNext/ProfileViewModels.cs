@@ -1,4 +1,6 @@
-﻿using Microsoft.UI.Text;
+﻿using System.Net;
+using System.Numerics;
+using Microsoft.UI.Text;
 using Microsoft.UI.Xaml;
 using NetProfileNext.Core;
 using Windows.UI.Text;
@@ -50,7 +52,36 @@ public sealed class ProfileGroupView : List<ProfileItem>
     // Segoe Fluent Icons: Wi-Fi, Ethernet
     public static ProfileGroupView ForAdapter(ProfileGroup group, IReadOnlyCollection<ProfileItem> items, bool isCollapsed)
         => new(group.Mac, group.Adapter == null ? Loc.Format("AdapterNotPresent", group.Name) : group.Name,
-            group.Adapter?.IsWireless == true ? "\uE701" : "\uE839", items, isCollapsed);
+            group.Adapter?.IsWireless == true ? "\uE701" : "\uE839", items, isCollapsed)
+        {
+            Status = DescribeAdapter(group.Adapter),
+        };
+
+    /// <summary>Settings read from the network adapter now (not from a profile): IP address, gateway, DNS, DHCP.</summary>
+    private static string DescribeAdapter(NetworkAdapterInfo? adapter)
+    {
+        if (adapter == null)
+            return "";
+        if (!adapter.IsConnected)
+            return Loc.Get("AdapterDisconnected");
+        var current = NetworkAdapters.GetCurrentSettings(adapter.Mac);
+        if (current == null)
+            return "";
+        var parts = new List<string>
+        {
+            current.IpAddress.Length > 0 ? current.IpAddress + "/" + PrefixLength(current.SubnetMask) : Loc.Get("AdapterNoIp"),
+        };
+        if (current.Gateway.Length > 0)
+            parts.Add(Loc.Format("AdapterGateway", current.Gateway));
+        var dns = new[] { current.DnsServer, current.AlternateDnsServer }.Where(s => s.Length > 0).ToList();
+        if (dns.Count > 0)
+            parts.Add(Loc.Format("AdapterDns", string.Join(", ", dns)));
+        parts.Add(Loc.Get(current.Dhcp ? "AdapterDhcp" : "AdapterStatic"));
+        return string.Join(" \u00b7 ", parts);
+    }
+
+    private static int PrefixLength(string mask)
+        => IPAddress.TryParse(mask, out var address) ? address.GetAddressBytes().Sum(b => BitOperations.PopCount(b)) : 0;
 
     /// <summary>Identifies the group in the settings (<see cref="FavoritesKey"/> or the MAC address).</summary>
     public string Key { get; }
@@ -62,5 +93,8 @@ public sealed class ProfileGroupView : List<ProfileItem>
     public string CountText => "(" + ProfileCount + ")";
     // Segoe Fluent Icons: chevron right (collapsed), chevron down (expanded)
     public string ChevronGlyph => IsCollapsed ? "\uE76C" : "\uE70D";
-    public string AutomationName => Name + ", " + ProfileCount + ", " + Loc.Get(IsCollapsed ? "GroupCollapsed" : "GroupExpanded");
+    /// <summary>Current settings of the adapter, empty for the favorites.</summary>
+    public string Status { get; init; } = "";
+    public string AutomationName => Name + ", " + ProfileCount + ", " + Loc.Get(IsCollapsed ? "GroupCollapsed" : "GroupExpanded")
+        + (Status.Length > 0 ? ", " + Status : "");
 }

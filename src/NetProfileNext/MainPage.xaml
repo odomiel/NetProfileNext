@@ -79,6 +79,10 @@
                                     <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" />
                                     <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
                                     <TextBlock Text="{x:Bind CountText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                    <!-- Settings read from the adapter now -->
+                                    <TextBlock Text="{x:Bind Status}" Margin="12,0,0,0" VerticalAlignment="Center"
+                                               Style="{StaticResource CaptionTextBlockStyle}"
+                                               Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
                                 </StackPanel>
                             </Button>
                         </DataTemplate>

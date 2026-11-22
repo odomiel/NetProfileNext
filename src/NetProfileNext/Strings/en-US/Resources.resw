@@ -136,4 +136,10 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="TrayNoFavorites" xml:space="preserve"><value>No favorites</value></data>
   <data name="GroupCollapsed" xml:space="preserve"><value>collapsed</value></data>
   <data name="GroupExpanded" xml:space="preserve"><value>expanded</value></data>
+  <data name="AdapterDisconnected" xml:space="preserve"><value>not connected</value></data>
+  <data name="AdapterNoIp" xml:space="preserve"><value>no IPv4 address</value></data>
+  <data name="AdapterGateway" xml:space="preserve"><value>gateway {0}</value></data>
+  <data name="AdapterDns" xml:space="preserve"><value>DNS {0}</value></data>
+  <data name="AdapterDhcp" xml:space="preserve"><value>DHCP</value></data>
+  <data name="AdapterStatic" xml:space="preserve"><value>static</value></data>
 </root>

@@ -32,8 +32,12 @@ public sealed partial class MainPage : Page, IApplyInteraction
         networkTimer = dispatcher.CreateTimer();
         networkTimer.Interval = TimeSpan.FromSeconds(2);
         networkTimer.IsRepeating = false;
-        networkTimer.Tick += (_, _) => CheckWirelessNetworks();
-        // Detects new wireless connections for the automatic activation of profiles
+        networkTimer.Tick += (_, _) =>
+        {
+            LoadProfiles(); // the headers show the current settings of the adapters
+            CheckWirelessNetworks();
+        };
+        // Detects changed addresses and new wireless connections (automatic activation of profiles)
         NetworkChange.NetworkAddressChanged += (_, _) => dispatcher.TryEnqueue(() => networkTimer.Start());
         LocationInfoBar.Closed += (_, _) => locationHintClosed = true;
         Loaded += (_, _) => CheckWirelessNetworks();
