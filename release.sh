@@ -131,7 +131,7 @@ else
 	NOTES=$(awk -v v="## ${VERSION}" '
 		$0 == v || index($0, v " ") == 1 { on = 1; next }
 		on && /^## / { exit }
-		on { print }' CHANGELOG.md | sed -e '/./,$!d')
+		on { print }' CHANGELOG.md | tr -d '\r' | sed -e '/./,$!d')
 	[ -n "$NOTES" ] || fail "kein Abschnitt \"## ${VERSION}\" in CHANGELOG.md (oder --notes-file angeben)"
 fi
 
