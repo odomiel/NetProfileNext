@@ -36,7 +36,14 @@
                 <Border Style="{StaticResource SectionBorderStyle}">
                     <StackPanel Spacing="12">
                         <TextBox x:Name="NameBox" x:Uid="NameBox" />
-                        <ComboBox x:Name="AdapterBox" x:Uid="AdapterBox" HorizontalAlignment="Stretch" DisplayMemberPath="DisplayName" />
+                        <ComboBox x:Name="AdapterBox" x:Uid="AdapterBox" HorizontalAlignment="Stretch">
+                            <!-- x:Bind instead of DisplayMemberPath: reflection bindings don't survive trimming -->
+                            <ComboBox.ItemTemplate>
+                                <DataTemplate x:DataType="core:NetworkAdapterInfo">
+                                    <TextBlock Text="{x:Bind DisplayName}" />
+                                </DataTemplate>
+                            </ComboBox.ItemTemplate>
+                        </ComboBox>
                         <Grid ColumnSpacing="8">
                             <Grid.ColumnDefinitions>
                                 <ColumnDefinition Width="*" />
