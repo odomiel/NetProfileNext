@@ -43,6 +43,8 @@ can be opened in Visual Studio 2022 or newer (workload *WinUI application develo
 
 ## Releasing
 
+Version numbers: the first number changes only for major steps decided by the maintainer, the second one when new
+functions are added, the third one for bug fixes.
 Build with `build.cmd` (creates `dist\release` with the versioned x64 executable and `SHA256SUMS.txt`; releases
 contain only the x64 version), add a section `## <version>` to `CHANGELOG.md`, commit and push. Then run `bash release.sh`: it
 tags the version, creates the Forgejo release with the changelog section as text, uploads the files and verifies them.
