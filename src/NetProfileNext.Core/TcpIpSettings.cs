@@ -1,4 +1,5 @@
 ﻿using System.Management;
+using System.Runtime.InteropServices;
 
 namespace NetProfileNext.Core;
 
@@ -36,11 +37,11 @@ public static class TcpIpSettings
                 Invoke(adapter, "SetDNSServerSearchOrder", ("DNSServerSearchOrder", null));
                 Invoke(adapter, "SetDynamicDNSRegistration", ("FullDNSRegistrationEnabled", true));
                 Invoke(adapter, "EnableDHCP");
+                // EnableDHCP() keeps the default gateway of the previous static configuration as a manual route
+                // (SetGateways() can't remove it, it fails with error 71 while DHCP is enabled)
+                if (adapter["InterfaceIndex"] is uint interfaceIndex)
+                    RemoveManualDefaultRoutes(interfaceIndex);
                 Invoke(adapter, "RenewDHCPLease", ignoreResult: true);
-                // EnableDHCP() sometimes leaves two default gateways, only the one assigned by DHCP is kept
-                adapter.Get();
-                if (adapter["DefaultIPGateway"] is string[] gateways && gateways.Length > 1)
-                    Invoke(adapter, "SetGateways", ("DefaultIPGateway", new[] { gateways[1] }), ("GatewayCostMetric", new ushort[] { 1 }));
             }
             else
             {
@@ -55,6 +56,50 @@ public static class TcpIpSettings
                 Invoke(adapter, "SetWINSServer", ("WINSPrimaryServer", profile.WinsServer), ("WINSSecondaryServer", ""));
             }
         }
+    }
+
+    private const ushort AF_INET = 2;
+    private const int NlroManual = 0;
+    // Offsets in MIB_IPFORWARD_ROW2 (netioapi.h)
+    private const int RowSize = 104, RowInterfaceIndex = 8, RowDestinationFamily = 12, RowPrefixLength = 40, RowOrigin = 100;
+
+    [DllImport("iphlpapi.dll")]
+    private static extern int GetIpForwardTable2(ushort family, out IntPtr table);
+
+    [DllImport("iphlpapi.dll")]
+    private static extern int DeleteIpForwardEntry2(IntPtr row);
+
+    [DllImport("iphlpapi.dll")]
+    private static extern void FreeMibTable(IntPtr memory);
+
+    /// <summary>Deletes the manually configured IPv4 default routes (static gateways) of an interface.</summary>
+    internal static int RemoveManualDefaultRoutes(uint interfaceIndex, bool dryRun = false)
+    {
+        int error = GetIpForwardTable2(AF_INET, out IntPtr table);
+        if (error != 0)
+            throw new InvalidOperationException("GetIpForwardTable2 failed with error " + error + ".");
+        int found = 0;
+        try
+        {
+            int count = Marshal.ReadInt32(table);
+            for (int i = 0; i < count; i++)
+            {
+                IntPtr row = table + 8 + i * RowSize;
+                if ((uint)Marshal.ReadInt32(row, RowInterfaceIndex) != interfaceIndex
+                    || (ushort)Marshal.ReadInt16(row, RowDestinationFamily) != AF_INET
+                    || Marshal.ReadByte(row, RowPrefixLength) != 0
+                    || Marshal.ReadInt32(row, RowOrigin) != NlroManual)
+                    continue;
+                found++;
+                if (!dryRun && (error = DeleteIpForwardEntry2(row)) != 0)
+                    throw new InvalidOperationException("The previous default gateway couldn't be removed (error " + error + ").");
+            }
+        }
+        finally
+        {
+            FreeMibTable(table);
+        }
+        return found;
     }
 
     private static void Invoke(ManagementObject adapter, string method, params (string Name, object? Value)[] parameters)
