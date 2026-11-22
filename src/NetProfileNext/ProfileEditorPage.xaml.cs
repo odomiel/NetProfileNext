@@ -149,6 +149,7 @@ public sealed partial class ProfileEditorPage : Page
     private ContentDialog CreateDialog(string title, UIElement content) => new()
     {
         XamlRoot = XamlRoot,
+        RequestedTheme = ActualTheme, // dialogs don't inherit the theme of the page
         Title = title,
         Content = content,
         PrimaryButtonText = "OK",

@@ -14,6 +14,7 @@
   <data name="AutoActivateToggle.Label" xml:space="preserve"><value>Activate wireless profiles without asking</value></data>
   <data name="FirefoxToggle.Label" xml:space="preserve"><value>Restart Firefox without asking</value></data>
   <data name="StartWithWindowsToggle.Label" xml:space="preserve"><value>Start with Windows</value></data>
+  <data name="DarkThemeToggle.Label" xml:space="preserve"><value>Dark theme</value></data>
   <data name="AboutButton.Label" xml:space="preserve"><value>About</value></data>
   <data name="EmptyStateText.Text" xml:space="preserve"><value>There are no network profiles yet. A profile saves network settings and applies them with a click.</value></data>
   <data name="EmptyStateButton.Content" xml:space="preserve"><value>Create profile</value></data>
@@ -65,7 +66,7 @@
   <data name="AboutText" xml:space="preserve"><value>Saves network settings in profiles and applies them with a click.
 
 Free software under the GNU General Public License 3.0.
-https://github.com/netprofilesmod/netprofilesmod</value></data>
+https://github.com/odomiel/NetProfileNext</value></data>
   <data name="Activating" xml:space="preserve"><value>Activating &quot;{0}&quot;...</value></data>
   <data name="Activated" xml:space="preserve"><value>&quot;{0}&quot; has been activated.</value></data>
   <data name="ActivatedWithWarnings" xml:space="preserve"><value>&quot;{0}&quot; has been activated with problems.</value></data>

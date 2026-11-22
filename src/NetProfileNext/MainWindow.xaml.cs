@@ -19,7 +19,23 @@ public sealed partial class MainWindow : Window
             if (minimized)
                 presenter.Minimize();
         }
+        ApplyTheme(Core.AppSettings.Theme switch { "Light" => ElementTheme.Light, "Dark" => ElementTheme.Dark, _ => ElementTheme.Default });
         RootFrame.Navigate(typeof(MainPage));
+    }
+
+    /// <summary>Theme actually shown (light or dark, also when the Windows setting is followed).</summary>
+    public ElementTheme ActualTheme => RootFrame.ActualTheme;
+
+    /// <summary>Applies a theme to the content and the title bar (Default follows the Windows setting).</summary>
+    public void ApplyTheme(ElementTheme theme)
+    {
+        RootFrame.RequestedTheme = theme;
+        AppWindow.TitleBar.PreferredTheme = theme switch
+        {
+            ElementTheme.Light => TitleBarTheme.Light,
+            ElementTheme.Dark => TitleBarTheme.Dark,
+            _ => TitleBarTheme.UseDefaultAppMode,
+        };
     }
 
     public IntPtr Handle => WinRT.Interop.WindowNative.GetWindowHandle(this);

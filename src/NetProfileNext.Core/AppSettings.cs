@@ -24,6 +24,12 @@ public static class AppSettings
         set { AppPaths.EnsureDataFolders(); Ini.Write(File, "Program", "Last Activated Profile", value); }
     }
 
+    /// <summary>Theme of the program: "Light", "Dark" or empty for the Windows setting.</summary>
+    public static string Theme
+    {
+        get => Ini.Read(File, "Program", "Theme");
+        set { AppPaths.EnsureDataFolders(); Ini.Write(File, "Program", "Theme", value); }
+    }
 
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunValue = "NetProfileNext";

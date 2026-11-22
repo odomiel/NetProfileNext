@@ -34,6 +34,9 @@
                 <AppBarToggleButton x:Name="AutoActivateToggle" x:Uid="AutoActivateToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="FirefoxToggle" x:Uid="FirefoxToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="StartWithWindowsToggle" x:Uid="StartWithWindowsToggle" Click="Setting_Click" />
+                <AppBarToggleButton x:Name="DarkThemeToggle" x:Uid="DarkThemeToggle" Click="DarkTheme_Click">
+                    <AppBarToggleButton.Icon><FontIcon Glyph="&#xE793;" /></AppBarToggleButton.Icon>
+                </AppBarToggleButton>
                 <AppBarSeparator />
                 <AppBarButton x:Uid="AboutButton" Click="About_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE946;" /></AppBarButton.Icon>

@@ -1,14 +1,19 @@
 # Changelog
 
-## 0.3.2
+## 0.4.0
+
+**Neu**
+- Umschalter „Dunkles Design“ im Menü „…“: wechselt zwischen hellem und dunklem Design, die Titelleiste passt sich an. Ohne Auswahl folgt das Programm der Windows-Einstellung.
 
 **Behoben**
 - Wechsel von einem statischen Profil zu DHCP meldete „SetGateways failed with error 71“, und das alte Gateway blieb aktiv. Jetzt wird das statische Gateway beim Umschalten auf DHCP entfernt, ebenso bei statischen Profilen ohne Gateway.
 - „Proxyserver verwenden“ aus schaltet einen vorher aktivierten Windows-Proxy jetzt ab.
+- Der Info-Dialog verweist auf das Forgejo-Repository statt auf das alte GitHub-Projekt.
 
 **Geändert**
 - Die Startseite gilt nur noch für Firefox (Internet Explorer gibt es unter Windows 11 nicht mehr, Edge ignoriert die Einstellung).
 - Entfernt: Netzlaufwerke, Standarddrucker, Hintergrundbild und Bildschirmauflösung. Diese Einträge bestehender Profile werden ignoriert.
+
 ## 0.3.1
 
 Deutlich kleinere Programmdatei: 37 MB statt 92 MB, bei unverändertem Funktionsumfang.

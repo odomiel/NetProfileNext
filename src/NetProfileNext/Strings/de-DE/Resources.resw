@@ -14,6 +14,7 @@
   <data name="AutoActivateToggle.Label" xml:space="preserve"><value>WLAN-Profile ohne Nachfrage aktivieren</value></data>
   <data name="FirefoxToggle.Label" xml:space="preserve"><value>Firefox ohne Nachfrage neu starten</value></data>
   <data name="StartWithWindowsToggle.Label" xml:space="preserve"><value>Mit Windows starten</value></data>
+  <data name="DarkThemeToggle.Label" xml:space="preserve"><value>Dunkles Design</value></data>
   <data name="AboutButton.Label" xml:space="preserve"><value>Info</value></data>
   <data name="EmptyStateText.Text" xml:space="preserve"><value>Es gibt noch keine Netzwerkprofile. Ein Profil speichert Netzwerkeinstellungen und wendet sie mit einem Klick an.</value></data>
   <data name="EmptyStateButton.Content" xml:space="preserve"><value>Profil erstellen</value></data>
@@ -65,7 +66,7 @@
   <data name="AboutText" xml:space="preserve"><value>Speichert Netzwerkeinstellungen in Profilen und wendet sie mit einem Klick an.
 
 Freie Software unter der GNU General Public License 3.0.
-https://github.com/netprofilesmod/netprofilesmod</value></data>
+https://github.com/odomiel/NetProfileNext</value></data>
   <data name="Activating" xml:space="preserve"><value>&quot;{0}&quot; wird aktiviert...</value></data>
   <data name="Activated" xml:space="preserve"><value>&quot;{0}&quot; wurde aktiviert.</value></data>
   <data name="ActivatedWithWarnings" xml:space="preserve"><value>&quot;{0}&quot; wurde mit Problemen aktiviert.</value></data>

@@ -33,6 +33,7 @@ public sealed partial class MainPage : Page, IApplyInteraction
         AutoActivateToggle.IsChecked = AppSettings.DoNotConfirmAutoActivate;
         FirefoxToggle.IsChecked = AppSettings.DoNotConfirmFirefoxRestart;
         StartWithWindowsToggle.IsChecked = AppSettings.StartWithWindows;
+        Loaded += (_, _) => DarkThemeToggle.IsChecked = App.Window?.ActualTheme == ElementTheme.Dark;
     }
 
     private ProfileItem? Selected => ProfileList.SelectedItem as ProfileItem;
@@ -134,6 +135,13 @@ public sealed partial class MainPage : Page, IApplyInteraction
         AppSettings.DoNotConfirmFirefoxRestart = FirefoxToggle.IsChecked == true;
         if (ReferenceEquals(sender, StartWithWindowsToggle))
             AppSettings.StartWithWindows = StartWithWindowsToggle.IsChecked == true;
+    }
+
+    private void DarkTheme_Click(object sender, RoutedEventArgs e)
+    {
+        var theme = DarkThemeToggle.IsChecked == true ? ElementTheme.Dark : ElementTheme.Light;
+        AppSettings.Theme = theme.ToString();
+        App.Window?.ApplyTheme(theme);
     }
 
     private async void About_Click(object sender, RoutedEventArgs e)
@@ -272,6 +280,7 @@ public sealed partial class MainPage : Page, IApplyInteraction
     private ContentDialog CreateDialog(string title, string message) => new()
     {
         XamlRoot = XamlRoot,
+        RequestedTheme = ActualTheme, // dialogs don't inherit the theme of the page
         Title = title,
         Content = new TextBlock { Text = message, TextWrapping = TextWrapping.Wrap },
     };
