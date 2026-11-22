@@ -103,12 +103,4 @@ public static partial class WindowsSettings
         }
         Process.Start(start)?.Dispose();
     }
-
-    // ---------------------------------------------------------------- homepage
-
-    public static void SetHomepage(string url)
-    {
-        using var key = Registry.CurrentUser.CreateSubKey(@"Software\Microsoft\Internet Explorer\Main");
-        key.SetValue("Start Page", url);
-    }
 }

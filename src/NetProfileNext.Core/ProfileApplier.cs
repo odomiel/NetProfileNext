@@ -57,12 +57,8 @@ public static class ProfileApplier
             ui.ReportStep(ApplyStep.Internet);
             if (profile.ApplyToWindows)
             {
-                await Step(ApplyStep.Internet, ui, () => Task.Run(() =>
-                {
-                    ProxySettings.Apply(profile);
-                    if (profile.Homepage.Trim().Length > 0)
-                        WindowsSettings.SetHomepage(profile.Homepage.Trim());
-                }));
+                // The homepage only applies to Firefox: Windows 11 has no Internet Explorer and Edge ignores its setting
+                await Step(ApplyStep.Internet, ui, () => Task.Run(() => ProxySettings.Apply(profile)));
             }
             if (profile.ApplyToFirefox)
             {

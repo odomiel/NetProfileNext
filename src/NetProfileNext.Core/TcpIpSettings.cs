@@ -49,8 +49,8 @@ public static class TcpIpSettings
                 Invoke(adapter, "EnableStatic", ("IPAddress", new[] { profile.IpAddress }), ("SubnetMask", new[] { profile.SubnetMask }));
                 if (profile.Gateway.Length > 0)
                     Invoke(adapter, "SetGateways", ("DefaultIPGateway", new[] { profile.Gateway }), ("GatewayCostMetric", new ushort[] { 1 }));
-                else
-                    Invoke(adapter, "SetGateways", ("DefaultIPGateway", Array.Empty<string>()), ("GatewayCostMetric", Array.Empty<ushort>()));
+                else if (adapter["InterfaceIndex"] is uint interfaceIndex)
+                    RemoveManualDefaultRoutes(interfaceIndex); // SetGateways() can't remove a gateway
                 var dns = new[] { profile.DnsServer, profile.AlternateDnsServer }.Where(s => s.Trim().Length > 0).ToArray();
                 Invoke(adapter, "SetDNSServerSearchOrder", ("DNSServerSearchOrder", dns.Length > 0 ? dns : null));
                 Invoke(adapter, "SetWINSServer", ("WINSPrimaryServer", profile.WinsServer), ("WINSSecondaryServer", ""));

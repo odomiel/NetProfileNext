@@ -1,5 +1,4 @@
 ﻿using System.Runtime.InteropServices;
-using Microsoft.Win32;
 
 namespace NetProfileNext.Core;
 
@@ -56,50 +55,30 @@ public sealed class ProxyConfiguration
 }
 
 /// <summary>
-/// Proxy settings of Windows. Since Windows 10 the active configuration is stored in "DefaultConnectionSettings",
-/// therefore the settings are written to the registry and additionally applied with the WinINet API.
+/// Proxy settings of Windows, applied with the WinINet API (it stores them in "DefaultConnectionSettings", which
+/// Windows 11 uses, and in the classic registry values).
 /// </summary>
 public static class ProxySettings
 {
-    private const string KeyPath = @"Software\Microsoft\Windows\CurrentVersion\Internet Settings";
-
+    /// <summary>Applies the proxy of the profile; without "use proxy server" the proxy is turned off.</summary>
     public static void Apply(Profile profile)
     {
-        using var key = Registry.CurrentUser.CreateSubKey(KeyPath);
+        bool enable = false;
+        string server = "", bypass = "";
         if (profile.UseProxy)
         {
             var proxy = ProxyConfiguration.Parse(profile.ProxyServer);
             if (!proxy.IsEmpty)
             {
-                key.SetValue("ProxyEnable", 1, RegistryValueKind.DWord);
-                key.SetValue("ProxyServer", proxy.ToWindowsFormat());
-                string exceptions = profile.ProxyExceptions;
+                enable = true;
+                server = proxy.ToWindowsFormat();
+                bypass = profile.ProxyExceptions;
                 if (profile.ProxyBypassLocal)
-                    exceptions = exceptions.Length > 0 ? exceptions + ";<local>" : "<local>";
-                if (exceptions.Length > 0)
-                    key.SetValue("ProxyOverride", exceptions);
-                else
-                    key.DeleteValue("ProxyOverride", false);
-            }
-            else
-            {
-                key.SetValue("ProxyEnable", 0, RegistryValueKind.DWord);
-                key.DeleteValue("ProxyServer", false);
-                key.DeleteValue("ProxyOverride", false);
+                    bypass = bypass.Length > 0 ? bypass + ";<local>" : "<local>";
             }
         }
-        if (profile.AutoConfigUrl.Length > 0)
-            key.SetValue("AutoConfigURL", profile.AutoConfigUrl);
-        else
-            key.DeleteValue("AutoConfigURL", false);
-
-        ApplyFromRegistry(
-            Convert.ToInt32(key.GetValue("ProxyEnable", 0)) != 0,
-            key.GetValue("ProxyServer", "")?.ToString() ?? "",
-            key.GetValue("ProxyOverride", "")?.ToString() ?? "",
-            key.GetValue("AutoConfigURL", "")?.ToString() ?? "");
+        SetOptions(enable, server, bypass, profile.AutoConfigUrl.Trim());
     }
-
     [DllImport("wininet.dll", CharSet = CharSet.Unicode, SetLastError = true)]
     private static extern bool InternetSetOption(IntPtr internet, int option, IntPtr buffer, int length);
 
@@ -150,7 +129,7 @@ public static class ProxySettings
         }
     }
 
-    private static void ApplyFromRegistry(bool proxyEnable, string proxyServer, string proxyOverride, string autoConfigUrl)
+    private static void SetOptions(bool proxyEnable, string proxyServer, string proxyOverride, string autoConfigUrl)
     {
         int flags = ProxyTypeDirect | (QueryFlags() & ProxyTypeAutoDetect);
         if (proxyEnable) flags |= ProxyTypeProxy;
@@ -168,7 +147,8 @@ public static class ProxySettings
                 Marshal.StructureToPtr(new PerConnOption { Option = ids[i], StringValue = strings[i] }, options + optionSize * (i + 1), false);
             var l = new PerConnOptionList { Size = Marshal.SizeOf<PerConnOptionList>(), OptionCount = 4, Options = options };
             Marshal.StructureToPtr(l, list, false);
-            InternetSetOption(IntPtr.Zero, OptionPerConnection, list, l.Size);
+            if (!InternetSetOption(IntPtr.Zero, OptionPerConnection, list, l.Size))
+                throw new System.ComponentModel.Win32Exception(Marshal.GetLastWin32Error(), "The proxy settings can't be applied.");
             InternetSetOption(IntPtr.Zero, OptionProxySettingsChanged, IntPtr.Zero, 0);
             InternetSetOption(IntPtr.Zero, OptionSettingsChanged, IntPtr.Zero, 0);
             InternetSetOption(IntPtr.Zero, OptionRefresh, IntPtr.Zero, 0);

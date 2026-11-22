@@ -54,7 +54,7 @@
   <data name="ProxyExceptionsBox.PlaceholderText" xml:space="preserve"><value>*.example.com;192.168.*</value></data>
   <data name="BypassLocalBox.Content" xml:space="preserve"><value>Proxyserver nicht für lokale Adressen verwenden</value></data>
   <data name="AutoConfigBox.Header" xml:space="preserve"><value>Skript für automatische Konfiguration (URL)</value></data>
-  <data name="HomepageBox.Header" xml:space="preserve"><value>Startseite</value></data>
+  <data name="HomepageBox.Header" xml:space="preserve"><value>Startseite (Firefox)</value></data>
   <data name="SectionPrograms.Text" xml:space="preserve"><value>Auszuführende Programme</value></data>
   <data name="AddProgramButton.Content" xml:space="preserve"><value>Programm hinzufügen</value></data>
   <data name="SectionDesktop.Text" xml:space="preserve"><value>Desktop</value></data>

@@ -60,7 +60,7 @@ public sealed class Profile
     public bool ProxyBypassLocal { get; set; }
     public string AutoConfigUrl { get; set; } = "";
     public string Homepage { get; set; } = "";
-    /// <summary>Apply the settings to Windows (Internet Explorer settings).</summary>
+    /// <summary>Apply the proxy settings to Windows (stored with the INI key of Net Profiles mod).</summary>
     public bool ApplyToWindows { get; set; }
     public bool ApplyToFirefox { get; set; }
 
