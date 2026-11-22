@@ -15,8 +15,6 @@ public static class AppSettings
         Ini.Write(File, "Program", key, value);
     }
 
-    public static bool AskBeforeChangingResolution { get => Get("AskBeforeChangingResolution", true); set => Set("AskBeforeChangingResolution", value); }
-    public static bool ConfirmAfterChangingResolution { get => Get("AskAfterChangingResolution", true); set => Set("AskAfterChangingResolution", value); }
     public static bool DoNotConfirmAutoActivate { get => Get("DoNotConfirmAutoActivate", false); set => Set("DoNotConfirmAutoActivate", value); }
     public static bool DoNotConfirmFirefoxRestart { get => Get("DoNotConfirmAutoRestartFirefox", false); set => Set("DoNotConfirmAutoRestartFirefox", value); }
 
@@ -26,12 +24,6 @@ public static class AppSettings
         set { AppPaths.EnsureDataFolders(); Ini.Write(File, "Program", "Last Activated Profile", value); }
     }
 
-    /// <summary>Drive letters mapped by the last activated profile (disconnected on the next activation).</summary>
-    public static List<string> MappedDrives
-    {
-        get => Ini.Read(File, "Options", "Mapped Drives").Split('|', StringSplitOptions.RemoveEmptyEntries).ToList();
-        set { AppPaths.EnsureDataFolders(); Ini.Write(File, "Options", "Mapped Drives", string.Join("|", value)); }
-    }
 
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunValue = "NetProfileNext";

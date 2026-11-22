@@ -2,16 +2,6 @@
 
 public enum ProgramWindowStyle { Normal, Minimized, Maximized, Hidden }
 
-public sealed class MappedDrive
-{
-    /// <summary>Drive letter with colon, for example "Z:".</summary>
-    public string Letter { get; set; } = "";
-    public string RemotePath { get; set; } = "";
-    public string UserName { get; set; } = "";
-    public string Password { get; set; } = "";
-
-    public MappedDrive Clone() => (MappedDrive)MemberwiseClone();
-}
 
 public sealed class ProgramToRun
 {
@@ -28,8 +18,6 @@ public sealed class ProgramToRun
 /// <summary>A network profile, stored as INI file in a subfolder of the profiles folder named after the adapter.</summary>
 public sealed class Profile
 {
-    public const string ResolutionSeparator = " x ";
-
     /// <summary>Full path of the profile file, empty for a new profile.</summary>
     public string FilePath { get; set; } = "";
 
@@ -48,9 +36,6 @@ public sealed class Profile
     public string WinsServer { get; set; } = "";
     public string DnsSuffix { get; set; } = "";
 
-    public List<MappedDrive> MappedDrives { get; set; } = new();
-
-    public string DefaultPrinter { get; set; } = "";
 
     // Internet
     public bool UseProxy { get; set; }
@@ -66,9 +51,6 @@ public sealed class Profile
 
     public List<ProgramToRun> Programs { get; set; } = new();
 
-    public string Wallpaper { get; set; } = "";
-    /// <summary>Screen resolution as "width x height", empty for no change.</summary>
-    public string ScreenResolution { get; set; } = "";
 
     /// <summary>The profile is activated automatically if this wireless network is connected.</summary>
     public string AutoActivateSsid { get; set; } = "";
@@ -92,7 +74,6 @@ public sealed class Profile
             AlternateDnsServer = Ini.Read(file, "TCP/IP Settings", "Alternate DNS Server"),
             WinsServer = Ini.Read(file, "TCP/IP Settings", "WINS Server"),
             DnsSuffix = Ini.Read(file, "TCP/IP Settings", "DNS Suffix"),
-            DefaultPrinter = Ini.Read(file, "Printer", "Default"),
             UseProxy = Ini.Read(file, "Internet Settings", "UseProxySettings", "0") == "1",
             ProxyServer = Ini.Read(file, "Internet Settings", "ProxyServerAddress"),
             ProxyExceptions = Ini.Read(file, "Internet Settings", "ProxyExceptions"),
@@ -101,22 +82,9 @@ public sealed class Profile
             Homepage = Ini.Read(file, "Internet Settings", "DefaultHomepage"),
             ApplyToWindows = Ini.ReadBool(file, "Internet Settings", "InternetExplorer"),
             ApplyToFirefox = Ini.ReadBool(file, "Internet Settings", "Firefox"),
-            Wallpaper = Ini.Read(file, "Desktop", "Wallpaper"),
-            ScreenResolution = Ini.Read(file, "Desktop", "ScreenResolution"),
             AutoActivateSsid = Ini.Read(file, "Wireless", "AutoActivateSSID"),
         };
 
-        foreach (string letter in Ini.ReadKeys(file, "Mapped Drives"))
-        {
-            string[] parts = Ini.Read(file, "Mapped Drives", letter).Split('|');
-            p.MappedDrives.Add(new MappedDrive
-            {
-                Letter = letter,
-                RemotePath = parts[0],
-                UserName = parts.Length > 1 ? Obfuscation.Decode(parts[1]) : "",
-                Password = parts.Length > 2 ? Obfuscation.Decode(parts[2]) : "",
-            });
-        }
 
         foreach (string key in Ini.ReadKeys(file, "Run"))
         {
@@ -148,12 +116,6 @@ public sealed class Profile
         Ini.Write(file, "TCP/IP Settings", "DNS Suffix", DnsSuffix.Replace(" ", ""));
         Ini.Write(file, "TCP/IP Settings", "DHCP", Dhcp ? "1" : "0");
 
-        Ini.DeleteSection(file, "Mapped Drives");
-        foreach (var drive in MappedDrives)
-            Ini.Write(file, "Mapped Drives", drive.Letter,
-                drive.RemotePath + "|" + Obfuscation.Encode(drive.UserName) + "|" + Obfuscation.Encode(drive.Password));
-
-        Ini.Write(file, "Printer", "Default", DefaultPrinter);
 
         Ini.Write(file, "Internet Settings", "UseProxySettings", UseProxy ? "1" : "0");
         Ini.Write(file, "Internet Settings", "ProxyServerAddress", ProxyServer.Replace(" ", "").Replace(',', ';'));
@@ -172,22 +134,13 @@ public sealed class Profile
                 Obfuscation.Encode(run.UserName), Obfuscation.Encode(run.Password), Obfuscation.Encode(run.Domain)));
         }
 
-        Ini.Write(file, "Desktop", "Wallpaper", Wallpaper.Trim());
-        Ini.Write(file, "Desktop", "ScreenResolution", ScreenResolution);
         Ini.Write(file, "Wireless", "AutoActivateSSID", AutoActivateSsid.Trim());
     }
 
-    public bool TryGetResolution(out int width, out int height)
-    {
-        width = height = 0;
-        string[] parts = ScreenResolution.Split(ResolutionSeparator);
-        return parts.Length == 2 && int.TryParse(parts[0], out width) && int.TryParse(parts[1], out height);
-    }
 
     public Profile Clone()
     {
         var copy = (Profile)MemberwiseClone();
-        copy.MappedDrives = MappedDrives.Select(d => d.Clone()).ToList();
         copy.Programs = Programs.Select(p => p.Clone()).ToList();
         return copy;
     }

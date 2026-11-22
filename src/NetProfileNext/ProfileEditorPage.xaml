@@ -84,41 +84,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Network drives -->
-                <TextBlock x:Uid="SectionDrives" Style="{StaticResource SectionHeaderStyle}" />
-                <Border Style="{StaticResource SectionBorderStyle}">
-                    <StackPanel Spacing="8">
-                        <ListView x:Name="DrivesList" SelectionMode="Single" MaxHeight="220">
-                            <ListView.ItemTemplate>
-                                <DataTemplate x:DataType="core:MappedDrive">
-                                    <StackPanel Orientation="Horizontal" Spacing="12" Padding="0,6">
-                                        <TextBlock Text="{x:Bind Letter}" FontWeight="SemiBold" />
-                                        <TextBlock Text="{x:Bind RemotePath}" />
-                                        <TextBlock Text="{x:Bind UserName}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-                                    </StackPanel>
-                                </DataTemplate>
-                            </ListView.ItemTemplate>
-                        </ListView>
-                        <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button x:Uid="AddDriveButton" Click="AddDrive_Click" />
-                            <Button x:Uid="RemoveButton" Click="RemoveDrive_Click" />
-                        </StackPanel>
-                    </StackPanel>
-                </Border>
-
-                <!-- Printer -->
-                <TextBlock x:Uid="SectionPrinter" Style="{StaticResource SectionHeaderStyle}" />
-                <Border Style="{StaticResource SectionBorderStyle}">
-                    <Grid ColumnSpacing="8">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <ComboBox x:Name="PrinterBox" x:Uid="PrinterBox" HorizontalAlignment="Stretch" />
-                        <Button Grid.Column="1" x:Uid="CurrentPrinterButton" VerticalAlignment="Bottom" Click="CurrentPrinter_Click" />
-                    </Grid>
-                </Border>
-
                 <!-- Internet -->
                 <TextBlock x:Uid="SectionInternet" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource SectionBorderStyle}">
@@ -159,21 +124,6 @@
                     </StackPanel>
                 </Border>
 
-                <!-- Desktop -->
-                <TextBlock x:Uid="SectionDesktop" Style="{StaticResource SectionHeaderStyle}" />
-                <Border Style="{StaticResource SectionBorderStyle}">
-                    <StackPanel Spacing="12">
-                        <Grid ColumnSpacing="8">
-                            <Grid.ColumnDefinitions>
-                                <ColumnDefinition Width="*" />
-                                <ColumnDefinition Width="Auto" />
-                            </Grid.ColumnDefinitions>
-                            <TextBox x:Name="WallpaperBox" x:Uid="WallpaperBox" />
-                            <Button Grid.Column="1" x:Uid="BrowseButton" VerticalAlignment="Bottom" Click="BrowseWallpaper_Click" />
-                        </Grid>
-                        <ComboBox x:Name="ResolutionBox" x:Uid="ResolutionBox" HorizontalAlignment="Stretch" />
-                    </StackPanel>
-                </Border>
             </StackPanel>
             </Grid>
         </ScrollViewer>

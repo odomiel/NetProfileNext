@@ -30,8 +30,6 @@ public sealed partial class MainPage : Page, IApplyInteraction
         LocationInfoBar.Closed += (_, _) => locationHintClosed = true;
         Loaded += (_, _) => CheckWirelessNetworks();
 
-        AskResolutionToggle.IsChecked = AppSettings.AskBeforeChangingResolution;
-        ConfirmResolutionToggle.IsChecked = AppSettings.ConfirmAfterChangingResolution;
         AutoActivateToggle.IsChecked = AppSettings.DoNotConfirmAutoActivate;
         FirefoxToggle.IsChecked = AppSettings.DoNotConfirmFirefoxRestart;
         StartWithWindowsToggle.IsChecked = AppSettings.StartWithWindows;
@@ -132,8 +130,6 @@ public sealed partial class MainPage : Page, IApplyInteraction
 
     private void Setting_Click(object sender, RoutedEventArgs e)
     {
-        AppSettings.AskBeforeChangingResolution = AskResolutionToggle.IsChecked == true;
-        AppSettings.ConfirmAfterChangingResolution = ConfirmResolutionToggle.IsChecked == true;
         AppSettings.DoNotConfirmAutoActivate = AutoActivateToggle.IsChecked == true;
         AppSettings.DoNotConfirmFirefoxRestart = FirefoxToggle.IsChecked == true;
         if (ReferenceEquals(sender, StartWithWindowsToggle))
@@ -191,11 +187,6 @@ public sealed partial class MainPage : Page, IApplyInteraction
     public Task<bool> ConfirmFirefoxRestartAsync()
         => ConfirmAsync(Loc.Get("FirefoxRestartTitle"), Loc.Get("FirefoxRestartMessage"), 10, true);
 
-    public Task<bool> ConfirmResolutionChangeAsync(DisplayMode mode)
-        => ConfirmAsync(Loc.Get("ResolutionChangeTitle"), Loc.Format("ResolutionChangeMessage", mode), 20, false);
-
-    public Task<bool> KeepResolutionAsync(DisplayMode mode)
-        => ConfirmAsync(Loc.Get("ResolutionKeepTitle"), Loc.Format("ResolutionKeepMessage", mode), 15, false);
 
     /// <summary>Yes/No dialog which is answered automatically with <paramref name="defaultAnswer"/> after a timeout.</summary>
     private async Task<bool> ConfirmAsync(string title, string message, int timeoutSeconds, bool defaultAnswer)

@@ -11,10 +11,7 @@ A profile can contain:
  * DHCP or static network configuration, including WINS server and DNS suffix.
  * Proxy settings for Windows and Firefox, with separate proxy servers per protocol (http, https, ftp, socks) and
    proxy exceptions. To apply new proxy settings, Firefox is restarted with the last session restored.
- * Network drives to be connected on activation.
- * The default printer.
  * Programs to be started on activation.
- * The desktop wallpaper and the screen resolution.
  * A wireless network (SSID) that activates the profile automatically when it is connected.
 
 The user interface is available in English and German. The program can start with Windows (minimized).
@@ -37,8 +34,6 @@ Notes for Windows 11:
  * Since Windows 11 24H2 the name (SSID) of the connected wireless network is only accessible if the location services
    and the option *Let desktop apps access your location* are enabled (Settings > Privacy & security > Location).
    Otherwise profiles can't be activated automatically by a wireless network, the program shows a hint in this case.
- * Setting the default printer disables the Windows option *Let Windows manage my default printer*, otherwise Windows
-   would override the printer of the profile.
 
 ## Building
 

@@ -13,7 +13,6 @@ public sealed partial class ProfileEditorPage : Page
     private const int ModeUnchanged = 0, ModeDhcp = 1, ModeStatic = 2;
 
     private Profile profile = new();
-    private readonly ObservableCollection<MappedDrive> drives = new();
     private readonly ObservableCollection<ProgramToRun> programs = new();
     private List<NetworkAdapterInfo> adapters = new();
 
@@ -24,11 +23,10 @@ public sealed partial class ProfileEditorPage : Page
         IpModeButtons.Items.Add(Loc.Get("IpModeUnchanged"));
         IpModeButtons.Items.Add(Loc.Get("IpModeDhcp"));
         IpModeButtons.Items.Add(Loc.Get("IpModeStatic"));
-        DrivesList.ItemsSource = drives;
         ProgramsList.ItemsSource = programs;
     }
 
-    protected override async void OnNavigatedTo(NavigationEventArgs e)
+    protected override void OnNavigatedTo(NavigationEventArgs e)
     {
         base.OnNavigatedTo(e);
         profile = (e.Parameter as Profile)?.Clone() ?? new Profile();
@@ -52,8 +50,6 @@ public sealed partial class ProfileEditorPage : Page
         AltDnsBox.Text = profile.AlternateDnsServer;
         WinsBox.Text = profile.WinsServer;
         SuffixBox.Text = profile.DnsSuffix;
-        drives.Clear();
-        profile.MappedDrives.ForEach(drives.Add);
         programs.Clear();
         profile.Programs.ForEach(programs.Add);
         WindowsProxyBox.IsChecked = profile.ApplyToWindows;
@@ -64,32 +60,8 @@ public sealed partial class ProfileEditorPage : Page
         BypassLocalBox.IsChecked = profile.ProxyBypassLocal;
         AutoConfigBox.Text = profile.AutoConfigUrl;
         HomepageBox.Text = profile.Homepage;
-        WallpaperBox.Text = profile.Wallpaper;
         UseProxy_Toggled(this, new RoutedEventArgs());
 
-        var resolutions = new List<string> { Loc.Get("NoChange") };
-        resolutions.AddRange(DisplaySettings.GetResolutions().Select(r => r.ToString()));
-        if (profile.ScreenResolution.Length > 0 && !resolutions.Contains(profile.ScreenResolution))
-            resolutions.Add(profile.ScreenResolution);
-        ResolutionBox.ItemsSource = resolutions;
-        ResolutionBox.SelectedItem = profile.ScreenResolution.Length > 0 ? profile.ScreenResolution : resolutions[0];
-
-        // Reading the printers may take a moment (network printers)
-        var printers = new List<string> { Loc.Get("NoChange") };
-        PrinterBox.ItemsSource = printers;
-        PrinterBox.SelectedIndex = 0;
-        try
-        {
-            printers.AddRange(await Task.Run(WindowsSettings.GetPrinters));
-        }
-        catch (Exception)
-        {
-        }
-        if (profile.DefaultPrinter.Length > 0 && !printers.Contains(profile.DefaultPrinter))
-            printers.Add(profile.DefaultPrinter);
-        PrinterBox.ItemsSource = null;
-        PrinterBox.ItemsSource = printers;
-        PrinterBox.SelectedItem = profile.DefaultPrinter.Length > 0 ? profile.DefaultPrinter : printers[0];
     }
 
     private void IpMode_Changed(object sender, SelectionChangedEventArgs e)
@@ -133,33 +105,7 @@ public sealed partial class ProfileEditorPage : Page
             ValidationText.Text = Loc.Get("LocationInfoBar/Message");
     }
 
-    private void CurrentPrinter_Click(object sender, RoutedEventArgs e)
-    {
-        string printer = WindowsSettings.GetDefaultPrinter();
-        if (PrinterBox.ItemsSource is List<string> printers && printers.Contains(printer))
-            PrinterBox.SelectedItem = printer;
-    }
-
-    // ------------------------------------------------------------------ network drives and programs
-
-    private async void AddDrive_Click(object sender, RoutedEventArgs e)
-    {
-        var used = drives.Select(d => d.Letter).ToHashSet(StringComparer.OrdinalIgnoreCase);
-        var letters = Enumerable.Range('D', 'Z' - 'D' + 1).Select(c => (char)c + ":").Where(l => !used.Contains(l)).Reverse().ToList();
-        var letterBox = new ComboBox { Header = Loc.Get("DriveLetter"), ItemsSource = letters, SelectedIndex = 0 };
-        var pathBox = new TextBox { Header = Loc.Get("DrivePath"), PlaceholderText = @"\\server\share" };
-        var userBox = new TextBox { Header = Loc.Get("UserNameOptional") };
-        var passwordBox = new PasswordBox { Header = Loc.Get("Password") };
-        var dialog = CreateDialog(Loc.Get("AddDriveButton/Content"), new StackPanel { Spacing = 12, Children = { letterBox, pathBox, userBox, passwordBox } });
-        if (await dialog.ShowAsync() == ContentDialogResult.Primary && pathBox.Text.Trim().StartsWith(@"\\") && letterBox.SelectedItem is string letter)
-            drives.Add(new MappedDrive { Letter = letter, RemotePath = pathBox.Text.Trim(), UserName = userBox.Text.Trim(), Password = passwordBox.Password });
-    }
-
-    private void RemoveDrive_Click(object sender, RoutedEventArgs e)
-    {
-        if (DrivesList.SelectedItem is MappedDrive drive)
-            drives.Remove(drive);
-    }
+    // ------------------------------------------------------------------ programs
 
     private async void AddProgram_Click(object sender, RoutedEventArgs e)
     {
@@ -188,13 +134,6 @@ public sealed partial class ProfileEditorPage : Page
     {
         if (ProgramsList.SelectedItem is ProgramToRun program)
             programs.Remove(program);
-    }
-
-    private async void BrowseWallpaper_Click(object sender, RoutedEventArgs e)
-    {
-        string? file = await PickFileAsync(".jpg", ".jpeg", ".png", ".bmp");
-        if (file != null)
-            WallpaperBox.Text = file;
     }
 
     private static async Task<string?> PickFileAsync(params string[] types)
@@ -256,8 +195,6 @@ public sealed partial class ProfileEditorPage : Page
         profile.AlternateDnsServer = isStatic ? AltDnsBox.Text.Trim() : "";
         profile.WinsServer = isStatic ? WinsBox.Text.Trim() : "";
         profile.DnsSuffix = isStatic ? SuffixBox.Text.Trim() : "";
-        profile.MappedDrives = drives.ToList();
-        profile.DefaultPrinter = PrinterBox.SelectedIndex > 0 ? (string)PrinterBox.SelectedItem : "";
         profile.ApplyToWindows = WindowsProxyBox.IsChecked == true;
         profile.ApplyToFirefox = FirefoxProxyBox.IsChecked == true;
         profile.UseProxy = UseProxySwitch.IsOn;
@@ -267,8 +204,6 @@ public sealed partial class ProfileEditorPage : Page
         profile.AutoConfigUrl = AutoConfigBox.Text.Trim();
         profile.Homepage = HomepageBox.Text.Trim();
         profile.Programs = programs.ToList();
-        profile.Wallpaper = WallpaperBox.Text.Trim();
-        profile.ScreenResolution = ResolutionBox.SelectedIndex > 0 ? (string)ResolutionBox.SelectedItem : "";
 
         SaveButton.IsEnabled = false;
         try

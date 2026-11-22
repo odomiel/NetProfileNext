@@ -1,7 +1,7 @@
 namespace NetProfileNext.Core;
 
 /// <summary>
-/// Simple substitution cipher of Net Profiles mod, used for user names and passwords of mapped drives and programs.
+/// Simple substitution cipher of Net Profiles mod, used for user names and passwords of programs.
 /// It only prevents reading the values at a glance, it is no encryption.
 /// </summary>
 public static class Obfuscation

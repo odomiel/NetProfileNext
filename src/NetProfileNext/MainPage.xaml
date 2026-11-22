@@ -31,8 +31,6 @@
             <AppBarSeparator />
             <AppBarButton x:Uid="RefreshButton" Icon="Refresh" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
-                <AppBarToggleButton x:Name="AskResolutionToggle" x:Uid="AskResolutionToggle" Click="Setting_Click" />
-                <AppBarToggleButton x:Name="ConfirmResolutionToggle" x:Uid="ConfirmResolutionToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="AutoActivateToggle" x:Uid="AutoActivateToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="FirefoxToggle" x:Uid="FirefoxToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="StartWithWindowsToggle" x:Uid="StartWithWindowsToggle" Click="Setting_Click" />
