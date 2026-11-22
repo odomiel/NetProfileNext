@@ -2,6 +2,8 @@
 
 ## 0.4.0
 
+**Download:** `NetProfileNext-0.4.0-x64.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
 **Neu**
 - Favoriten: Profile lassen sich mit „Favorit“ markieren und stehen dann oben in der Liste (mit dem Namen ihres Netzwerkadapters).
 - Infobereich (optional, Menü „…“ → „Beim Schließen in den Infobereich“): Schließen versteckt das Fenster, ein Klick auf das Symbol im Infobereich zeigt die Favoriten zum Aktivieren sowie „Öffnen“ und „Beenden“. Aktivierungen bei verstecktem Fenster werden als Windows-Benachrichtigung gemeldet; mit Autostart startet das Programm direkt im Infobereich.
