@@ -43,4 +43,12 @@
     <Content Include="Assets\NetProfileNext.ico" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <!-- MRT Core looks for "<executable name>.pri" or "resources.pri". The extra copy keeps the program working when the
+       executable is renamed (e.g. by a download as "NetProfileNext (1).exe") -->
+  <Target Name="PublishResourcesPri" AfterTargets="ComputeResolvedFilesToPublishList">
+    <ItemGroup>
+      <ResolvedFileToPublish Include="$(OutDir)$(TargetName).pri" RelativePath="resources.pri" CopyToPublishDirectory="PreserveNewest" Condition="Exists('$(OutDir)$(TargetName).pri')" />
+    </ItemGroup>
+  </Target>
+
 </Project>
