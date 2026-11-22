@@ -3,7 +3,7 @@
 #              auf die "git remote origin" zeigt.
 #
 # Vorher unter Windows bauen (legt dist/release/ an):
-#   build.cmd -Architecture x64,arm64
+#   build.cmd
 #
 # Die Schritte:
 #   1. Pruefen: sauberer Arbeitsbaum, HEAD auf origin gepusht, die Dateien in
@@ -106,12 +106,11 @@ fi
 TAG="v${VERSION}"
 DIST="dist/release"
 ASSETS=("$DIST/NetProfileNext-${VERSION}-x64.exe")
-[ -f "$DIST/NetProfileNext-${VERSION}-arm64.exe" ] && ASSETS+=("$DIST/NetProfileNext-${VERSION}-arm64.exe")
 ASSETS+=("$DIST/SHA256SUMS.txt")
 
 step "1. Pruefungen (Version ${VERSION}, Tag ${TAG}, ${REPO_OWNER}/${REPO_NAME} auf ${FORGEJO_HOST})"
 for a in "${ASSETS[@]}"; do
-	[ -f "$a" ] || fail "$a fehlt - erst unter Windows bauen: build.cmd -Architecture x64,arm64"
+	[ -f "$a" ] || fail "$a fehlt - erst unter Windows bauen: build.cmd"
 done
 ( cd "$DIST" && sha256sum --quiet -c SHA256SUMS.txt ) || fail "Pruefsummen in $DIST/SHA256SUMS.txt stimmen nicht"
 for a in "${ASSETS[@]}"; do

@@ -4,8 +4,8 @@
 .DESCRIPTION
 	Requires the .NET 10 SDK. The .NET runtime and the Windows App SDK are included in the executable.
 	Result: dist\NetProfileNext.exe (x64) and, with -Architecture arm64 or x64,arm64, dist\arm64\NetProfileNext.exe.
-	The files for a release (see release.sh) are collected in dist\release: NetProfileNext-<version>-<arch>.exe and
-	SHA256SUMS.txt.
+	The files for a release (see release.sh, x64 only) are collected in dist\release: NetProfileNext-<version>-x64.exe
+	and SHA256SUMS.txt.
 #>
 param(
 	# x64, arm64 or both separated by a comma
@@ -31,12 +31,14 @@ foreach ($Arch in ($Architecture -split ',' | ForEach-Object { $_.Trim().ToLower
 	Copy-Item -LiteralPath (Join-Path $Publish 'NetProfileNext.exe') -Destination $Dist -Force
 	Write-Host "Program: $(Join-Path $Dist 'NetProfileNext.exe')" -ForegroundColor Green
 
+	# Releases contain only the x64 version
+	if ($Arch -ne 'x64') { continue }
 	$Release = Join-Path $PSScriptRoot 'dist\release'
 	New-Item -ItemType Directory -Force -Path $Release | Out-Null
 	Copy-Item -LiteralPath (Join-Path $Dist 'NetProfileNext.exe') -Destination (Join-Path $Release "NetProfileNext-$Version-$Arch.exe") -Force
 }
 
 # Checksums of the release files of this version (LF line endings, format of sha256sum)
-$Sums = Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'dist\release') -Filter "NetProfileNext-$Version-*.exe" | Sort-Object Name |
+$Sums = Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot 'dist\release') -Filter "NetProfileNext-$Version-x64.exe" | Sort-Object Name |
 	ForEach-Object { '{0}  {1}' -f (Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash.ToLowerInvariant(), $_.Name }
 [IO.File]::WriteAllText((Join-Path $PSScriptRoot 'dist\release\SHA256SUMS.txt'), (($Sums -join "`n") + "`n"))

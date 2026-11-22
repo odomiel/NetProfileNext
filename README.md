@@ -31,7 +31,7 @@ deleted in a folder that the current user may not write to.
 
 ## System Requirements
 
- * Windows 10 version 2004 or newer, or Windows 11, 64 bit (x64 or ARM64)
+ * Windows 10 version 2004 or newer, or Windows 11, 64 bit (x64)
 
 Notes for Windows 11:
  * Since Windows 11 24H2 the name (SSID) of the connected wireless network is only accessible if the location services
@@ -48,8 +48,8 @@ can be opened in Visual Studio 2022 or newer (workload *WinUI application develo
 
 ## Releasing
 
-Build both architectures with `build.cmd -Architecture x64,arm64` (creates `dist\release` with the versioned executables
-and `SHA256SUMS.txt`), add a section `## <version>` to `CHANGELOG.md`, commit and push. Then run `bash release.sh`: it
+Build with `build.cmd` (creates `dist\release` with the versioned x64 executable and `SHA256SUMS.txt`; releases
+contain only the x64 version), add a section `## <version>` to `CHANGELOG.md`, commit and push. Then run `bash release.sh`: it
 tags the version, creates the Forgejo release with the changelog section as text, uploads the files and verifies them.
 It needs the Forgejo credentials (`FORGEJO_CRED` or `~/.git-credentials`) and the instance certificate (see
 `release.sh --help`); `--dry-run` only checks.
