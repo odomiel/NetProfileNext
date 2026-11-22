@@ -150,13 +150,28 @@ public sealed partial class MainPage : Page, IApplyInteraction
         var picker = new FileOpenPicker();
         WinRT.Interop.InitializeWithWindow.Initialize(picker, App.Window!.Handle);
         picker.FileTypeFilter.Add(".cfg");
-        var file = await picker.PickSingleFileAsync();
-        if (file == null)
-            return;
+        string? path = (await picker.PickSingleFileAsync())?.Path;
+        if (path != null)
+            await ImportAsync(() => TcpIpManagerImport.Read(path), path);
+    }
+
+    private async void ImportNetProfiles_Click(object sender, RoutedEventArgs e)
+    {
+        string? path = await FolderDialog.PickAsync(App.Window!.Handle, Loc.Get("ImportFolderTitle"));
+        if (path != null)
+            await ImportAsync(() => NetProfilesImport.Read(path), path);
+    }
+
+    /// <summary>
+    /// Imports the profiles of another program: the user assigns the profiles of each source (connection name or
+    /// MAC address) to an adapter, profiles that already exist for that adapter are skipped.
+    /// </summary>
+    private async Task ImportAsync(Func<List<ImportedProfile>> read, string location)
+    {
         List<ImportedProfile> imported;
         try
         {
-            imported = TcpIpManagerImport.Read(file.Path);
+            imported = await Task.Run(read);
         }
         catch (Exception ex)
         {
@@ -165,28 +180,31 @@ public sealed partial class MainPage : Page, IApplyInteraction
         }
         if (imported.Count == 0)
         {
-            ShowStatus(InfoBarSeverity.Warning, Loc.Get("ImportEmpty"), file.Path);
+            ShowStatus(InfoBarSeverity.Warning, Loc.Get("ImportEmpty"), location);
             return;
         }
 
-        // The profiles of each connection (Ethernet, WLAN, ...) are assigned to an adapter chosen by the user
         var adapters = NetworkAdapters.GetAdapters();
         var panel = new StackPanel { Spacing = 12 };
         panel.Children.Add(new TextBlock { Text = Loc.Format("ImportIntro", imported.Count), TextWrapping = TextWrapping.Wrap });
         var choices = new Dictionary<string, ComboBox>();
-        foreach (var connection in imported.GroupBy(i => i.ConnectionName))
+        foreach (var source in imported.GroupBy(i => i.Source))
         {
             var items = new List<string> { Loc.Get("ImportSkip") };
             items.AddRange(adapters.Select(a => a.DisplayName));
-            int match = adapters.FindIndex(a => a.Name.Equals(connection.Key, StringComparison.OrdinalIgnoreCase));
+            int match = adapters.FindIndex(a => a.Name.Equals(source.Key, StringComparison.OrdinalIgnoreCase)
+                || a.Mac.Equals(source.Key, StringComparison.OrdinalIgnoreCase));
+            string header = source.Key.Length == 0 ? Loc.Format("ImportConnection", Loc.Get("ImportNoConnection"), source.Count())
+                : source.Key.Contains(':') ? Loc.Format("ImportAdapter", match >= 0 ? adapters[match].DisplayName + " (" + source.Key + ")" : source.Key, source.Count())
+                : Loc.Format("ImportConnection", source.Key, source.Count());
             var box = new ComboBox
             {
-                Header = Loc.Format("ImportConnection", connection.Key.Length > 0 ? connection.Key : Loc.Get("ImportNoConnection"), connection.Count()),
+                Header = header,
                 ItemsSource = items,
                 SelectedIndex = match + 1,
                 HorizontalAlignment = HorizontalAlignment.Stretch,
             };
-            choices[connection.Key] = box;
+            choices[source.Key] = box;
             panel.Children.Add(box);
         }
         var dialog = CreateDialog(Loc.Get("ImportTitle"), "");
@@ -207,7 +225,7 @@ public sealed partial class MainPage : Page, IApplyInteraction
         {
             foreach (var item in imported)
             {
-                int index = choices[item.ConnectionName].SelectedIndex;
+                int index = choices[item.Source].SelectedIndex;
                 if (index < 1)
                 {
                     unassigned.Add(item.Profile.Name);

@@ -115,4 +115,11 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="ImportNoteIncompleteIp" xml:space="preserve"><value>no IP address given, TCP/IP stays unchanged</value></data>
   <data name="ImportError" xml:space="preserve"><value>The file couldn't be imported.</value></data>
   <data name="ImportEmpty" xml:space="preserve"><value>The file contains no profiles.</value></data>
+  <data name="ImportNetProfilesButton.Label" xml:space="preserve"><value>Import from Net Profiles / Net Profiles mod …</value></data>
+  <data name="ImportAdapter" xml:space="preserve"><value>Network adapter “{0}” ({1} profiles)</value></data>
+  <data name="ImportNoteMappedDrives" xml:space="preserve"><value>network drives</value></data>
+  <data name="ImportNotePrinter" xml:space="preserve"><value>default printer</value></data>
+  <data name="ImportNoteWallpaper" xml:space="preserve"><value>wallpaper</value></data>
+  <data name="ImportNoteResolution" xml:space="preserve"><value>screen resolution</value></data>
+  <data name="ImportFolderTitle" xml:space="preserve"><value>Choose a folder with profiles of Net Profiles or Net Profiles mod</value></data>
 </root>

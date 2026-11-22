@@ -2,22 +2,6 @@ using System.Text;
 
 namespace NetProfileNext.Core;
 
-/// <summary>Settings of a TCP/IP Manager profile that NetProfileNext doesn't support or couldn't take over.</summary>
-[Flags]
-public enum ImportNotes
-{
-    None = 0,
-    ComputerName = 1,
-    Workgroup = 2,
-    MacSpoofing = 4,
-    Hotkey = 8,
-    /// <summary>Static configuration without IP address or subnet mask: TCP/IP is left unchanged.</summary>
-    IncompleteIp = 16,
-}
-
-/// <summary>A profile read from TCP/IP Manager; its adapter is chosen by the connection name when importing.</summary>
-public sealed record ImportedProfile(Profile Profile, string ConnectionName, ImportNotes Notes);
-
 /// <summary>
 /// Reads the network profiles of TCP/IP Manager (file netprfs.cfg in its program folder): blocks of "key=value"
 /// lines, each starting with the line "// NetworkProfile".
