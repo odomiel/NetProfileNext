@@ -18,6 +18,15 @@ if (-not $DotNet) { $DotNet = Join-Path $env:ProgramFiles 'dotnet\dotnet.exe' }
 if (-not (Test-Path -LiteralPath $DotNet)) { throw '.NET SDK not found, please install the .NET 10 SDK.' }
 $Version = ([xml](Get-Content -LiteralPath (Join-Path $PSScriptRoot 'src\NetProfileNext\NetProfileNext.csproj') -Raw)).Project.PropertyGroup.Version | Where-Object { $_ } | Select-Object -First 1
 
+# Always a clean build: an incremental publish can reuse the trimmed assemblies of a previous build and miss
+# libraries that were referenced since then (FileNotFoundException at run time)
+foreach ($Project in 'NetProfileNext', 'NetProfileNext.Core') {
+	foreach ($Folder in 'bin', 'obj') {
+		$Path = Join-Path $PSScriptRoot "src\$Project\$Folder"
+		if (Test-Path -LiteralPath $Path) { Remove-Item -LiteralPath $Path -Recurse -Force }
+	}
+}
+
 foreach ($Arch in ($Architecture -split ',' | ForEach-Object { $_.Trim().ToLowerInvariant() })) {
 	if ($Arch -notin @('x64', 'arm64')) { throw "Unsupported architecture '$Arch'." }
 	$Dist = Join-Path $PSScriptRoot 'dist'

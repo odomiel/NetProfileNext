@@ -3,6 +3,7 @@
 ## 0.4.0
 
 **Neu**
+- Profile exportieren und importieren (Menü „…“): alle Profile als ZIP-Datei sichern bzw. auf einen anderen PC übertragen. Beim Import werden die Profile je Netzwerkadapter einem Adapter dieses PCs zugeordnet, vorhandene Profile werden übersprungen. Benutzernamen und Passwörter von Programmen sind in der Datei nur verschleiert, nicht verschlüsselt.
 - Umschalter „Dunkles Design“ im Menü „…“: wechselt zwischen hellem und dunklem Design, die Titelleiste passt sich an. Ohne Auswahl folgt das Programm der Windows-Einstellung.
 - Import der Netzwerkprofile von TCP/IP Manager (Menü „…“ → „Aus TCP/IP Manager importieren“, Datei netprfs.cfg): IP-Adresse, Subnetzmaske, Gateway, DNS-Server und Proxy werden übernommen, die Profile jeder Verbindung einem wählbaren Netzwerkadapter zugeordnet. Bereits vorhandene Profile werden übersprungen; Computername, Arbeitsgruppe, MAC-Adresse und Tastenkürzel werden nicht übernommen.
 - Import der Profile von Net Profiles und Net Profiles mod (Menü „…“ → „Aus Net Profiles / Net Profiles mod importieren“): Ordner wählen (Datenordner, Ordner „profiles“ oder eine Sicherung), die Profile werden je Netzwerkadapter einem Adapter dieses PCs zugeordnet. Netzlaufwerke, Standarddrucker, Hintergrundbild und Bildschirmauflösung werden nicht übernommen.

@@ -122,4 +122,10 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="ImportNoteWallpaper" xml:space="preserve"><value>Hintergrundbild</value></data>
   <data name="ImportNoteResolution" xml:space="preserve"><value>Bildschirmauflösung</value></data>
   <data name="ImportFolderTitle" xml:space="preserve"><value>Ordner mit Profilen von Net Profiles oder Net Profiles mod auswählen</value></data>
+  <data name="ExportButton.Label" xml:space="preserve"><value>Profile exportieren …</value></data>
+  <data name="ImportArchiveButton.Label" xml:space="preserve"><value>Profile importieren …</value></data>
+  <data name="ExportFileType" xml:space="preserve"><value>NetProfileNext-Profile (ZIP)</value></data>
+  <data name="ExportDone" xml:space="preserve"><value>{0} Profile exportiert</value></data>
+  <data name="ExportEmpty" xml:space="preserve"><value>Es gibt keine Profile zum Exportieren.</value></data>
+  <data name="ExportError" xml:space="preserve"><value>Die Profile konnten nicht exportiert werden.</value></data>
 </root>

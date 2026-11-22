@@ -14,7 +14,8 @@ A profile can contain:
  * Programs to be started on activation.
  * A wireless network (SSID) that activates the profile automatically when it is connected.
 
-Profiles of TCP/IP Manager (file `netprfs.cfg` from its program folder) and of Net Profiles / Net Profiles mod (a
+All profiles can be exported to a ZIP file and imported on another computer (menu "..."); user names and passwords
+of programs are only obfuscated in it, not encrypted. Profiles of TCP/IP Manager (file `netprfs.cfg` from its program folder) and of Net Profiles / Net Profiles mod (a
 folder with their profiles, for example `C:\ProgramData\Net Profiles mod`) can be imported (menu "...").
 
 The user interface is available in English and German. The program can start with Windows (minimized).

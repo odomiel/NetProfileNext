@@ -31,6 +31,12 @@
             <AppBarSeparator />
             <AppBarButton x:Uid="RefreshButton" Icon="Refresh" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
+                <AppBarButton x:Uid="ExportButton" Click="Export_Click">
+                    <AppBarButton.Icon><FontIcon Glyph="&#xEDE1;" /></AppBarButton.Icon>
+                </AppBarButton>
+                <AppBarButton x:Uid="ImportArchiveButton" Click="ImportArchive_Click">
+                    <AppBarButton.Icon><FontIcon Glyph="&#xE8B5;" /></AppBarButton.Icon>
+                </AppBarButton>
                 <AppBarButton x:Uid="ImportButton" Click="Import_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE8B5;" /></AppBarButton.Icon>
                 </AppBarButton>

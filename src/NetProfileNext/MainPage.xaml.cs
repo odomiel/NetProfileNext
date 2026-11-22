@@ -145,6 +145,50 @@ public sealed partial class MainPage : Page, IApplyInteraction
         App.Window?.ApplyTheme(theme);
     }
 
+    private async void Export_Click(object sender, RoutedEventArgs e)
+    {
+        List<Profile> profiles;
+        try
+        {
+            profiles = ProfileStore.LoadAll();
+        }
+        catch (Exception ex)
+        {
+            ShowStatus(InfoBarSeverity.Error, Loc.Get("ExportError"), Describe(ex));
+            return;
+        }
+        if (profiles.Count == 0)
+        {
+            ShowStatus(InfoBarSeverity.Warning, Loc.Get("ExportEmpty"), "");
+            return;
+        }
+        var picker = new FileSavePicker { SuggestedFileName = "NetProfileNext-" + DateTime.Now.ToString("yyyy-MM-dd") };
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, App.Window!.Handle);
+        picker.FileTypeChoices.Add(Loc.Get("ExportFileType"), new List<string> { ".zip" });
+        string? path = (await picker.PickSaveFileAsync())?.Path;
+        if (path == null)
+            return;
+        try
+        {
+            int count = await Task.Run(() => ProfileArchive.Export(profiles, path));
+            ShowStatus(InfoBarSeverity.Success, Loc.Format("ExportDone", count), path);
+        }
+        catch (Exception ex)
+        {
+            ShowStatus(InfoBarSeverity.Error, Loc.Get("ExportError"), Describe(ex));
+        }
+    }
+
+    private async void ImportArchive_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new FileOpenPicker();
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, App.Window!.Handle);
+        picker.FileTypeFilter.Add(".zip");
+        string? path = (await picker.PickSingleFileAsync())?.Path;
+        if (path != null)
+            await ImportAsync(() => ProfileArchive.Read(path), path);
+    }
+
     private async void Import_Click(object sender, RoutedEventArgs e)
     {
         var picker = new FileOpenPicker();
@@ -409,6 +453,9 @@ public sealed partial class MainPage : Page, IApplyInteraction
     }
 
     // ------------------------------------------------------------------ helpers
+
+    /// <summary>Error text for the user; the trimmed program has no messages for some framework exceptions.</summary>
+    private static string Describe(Exception ex) => ex.Message.Length > 0 ? ex.Message : ex.GetType().Name;
 
     private ContentDialog CreateDialog(string title, string message) => new()
     {
