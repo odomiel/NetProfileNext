@@ -128,4 +128,10 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="ExportDone" xml:space="preserve"><value>{0} Profile exportiert</value></data>
   <data name="ExportEmpty" xml:space="preserve"><value>Es gibt keine Profile zum Exportieren.</value></data>
   <data name="ExportError" xml:space="preserve"><value>Die Profile konnten nicht exportiert werden.</value></data>
+  <data name="FavoriteButton.Label" xml:space="preserve"><value>Favorit</value></data>
+  <data name="FavoritesGroup" xml:space="preserve"><value>Favoriten</value></data>
+  <data name="CloseToTrayToggle.Label" xml:space="preserve"><value>Beim Schließen in den Infobereich</value></data>
+  <data name="TrayOpen" xml:space="preserve"><value>Öffnen</value></data>
+  <data name="TrayExit" xml:space="preserve"><value>Beenden</value></data>
+  <data name="TrayNoFavorites" xml:space="preserve"><value>Keine Favoriten</value></data>
 </root>

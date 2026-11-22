@@ -26,7 +26,10 @@ public partial class App : Application
 
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        Window = new MainWindow(Environment.GetCommandLineArgs().Contains("--minimized"));
+        bool minimized = Environment.GetCommandLineArgs().Contains("--minimized");
+        Window = new MainWindow(minimized);
         Window.Activate();
+        if (minimized)
+            Window.HideToTray();
     }
 }

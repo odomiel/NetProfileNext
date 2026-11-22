@@ -11,6 +11,12 @@ namespace NetProfileNext;
 
 public sealed partial class MainPage : Page, IApplyInteraction
 {
+    /// <summary>Result of an activation, also shown as notification of the tray icon.</summary>
+    public sealed record ActivationResult(InfoBarSeverity Severity, string Title, string Message);
+
+    /// <summary>The page is cached, the tray icon activates favorites through it.</summary>
+    public static MainPage? Current { get; private set; }
+
     private readonly DispatcherQueue dispatcher;
     private readonly List<string> warnings = new();
     private readonly Dictionary<Guid, string> lastSsids = new();
@@ -21,6 +27,7 @@ public sealed partial class MainPage : Page, IApplyInteraction
     public MainPage()
     {
         InitializeComponent();
+        Current = this;
         dispatcher = DispatcherQueue.GetForCurrentThread();
         networkTimer = dispatcher.CreateTimer();
         networkTimer.Interval = TimeSpan.FromSeconds(2);
@@ -34,6 +41,7 @@ public sealed partial class MainPage : Page, IApplyInteraction
         AutoActivateToggle.IsChecked = AppSettings.DoNotConfirmAutoActivate;
         FirefoxToggle.IsChecked = AppSettings.DoNotConfirmFirefoxRestart;
         StartWithWindowsToggle.IsChecked = AppSettings.StartWithWindows;
+        CloseToTrayToggle.IsChecked = AppSettings.CloseToTray;
         Loaded += (_, _) => DarkThemeToggle.IsChecked = App.Window?.ActualTheme == ElementTheme.Dark;
     }
 
@@ -59,8 +67,19 @@ public sealed partial class MainPage : Page, IApplyInteraction
             ShowStatus(InfoBarSeverity.Error, Loc.Get("LoadError"), ex.Message);
             groups = new();
         }
-        var views = groups.Select(g => new ProfileGroupView(g, g.Profiles.Select(p =>
-            new ProfileItem(p, p.FilePath.Equals(active, StringComparison.OrdinalIgnoreCase))))).ToList();
+        bool IsActive(Profile p) => p.FilePath.Equals(active, StringComparison.OrdinalIgnoreCase);
+        // Favorites first (with the name of their adapter), then the other profiles grouped by adapter
+        var views = new List<ProfileGroupView>();
+        var favorites = groups.SelectMany(g => g.Profiles.Where(p => p.IsFavorite).Select(p => new ProfileItem(p, IsActive(p), g.Name)))
+            .OrderBy(i => i.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
+        if (favorites.Count > 0)
+            views.Add(new ProfileGroupView(Loc.Get("FavoritesGroup"), "\uE735", favorites));
+        foreach (var group in groups)
+        {
+            var items = group.Profiles.Where(p => !p.IsFavorite).Select(p => new ProfileItem(p, IsActive(p))).ToList();
+            if (items.Count > 0)
+                views.Add(ProfileGroupView.ForAdapter(group, items));
+        }
         ProfilesSource.Source = views;
         EmptyState.Visibility = views.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
         ProfileList.Visibility = views.Count == 0 ? Visibility.Collapsed : Visibility.Visible;
@@ -72,6 +91,8 @@ public sealed partial class MainPage : Page, IApplyInteraction
     {
         bool hasSelection = Selected != null && !applying;
         ActivateButton.IsEnabled = EditButton.IsEnabled = CopyButton.IsEnabled = DeleteButton.IsEnabled = hasSelection;
+        FavoriteButton.IsEnabled = hasSelection;
+        FavoriteButton.IsChecked = Selected?.Profile.IsFavorite == true;
     }
 
     private void ProfileList_SelectionChanged(object sender, SelectionChangedEventArgs e) => UpdateButtons();
@@ -128,6 +149,24 @@ public sealed partial class MainPage : Page, IApplyInteraction
         }
     }
 
+    private async void Favorite_Click(object sender, RoutedEventArgs e)
+    {
+        if (Selected == null)
+            return;
+        var profile = Selected.Profile.Clone();
+        profile.IsFavorite = FavoriteButton.IsChecked == true;
+        try
+        {
+            if (!await ProfileStore.SaveAsync(profile))
+                ShowStatus(InfoBarSeverity.Error, Loc.Get("ErrorElevation"), "");
+        }
+        catch (Exception ex)
+        {
+            ShowStatus(InfoBarSeverity.Error, Loc.Get("ErrorSave"), Describe(ex));
+        }
+        LoadProfiles();
+    }
+
     private void Refresh_Click(object sender, RoutedEventArgs e) => LoadProfiles();
 
     private void Setting_Click(object sender, RoutedEventArgs e)
@@ -136,6 +175,11 @@ public sealed partial class MainPage : Page, IApplyInteraction
         AppSettings.DoNotConfirmFirefoxRestart = FirefoxToggle.IsChecked == true;
         if (ReferenceEquals(sender, StartWithWindowsToggle))
             AppSettings.StartWithWindows = StartWithWindowsToggle.IsChecked == true;
+        if (ReferenceEquals(sender, CloseToTrayToggle))
+        {
+            AppSettings.CloseToTray = CloseToTrayToggle.IsChecked == true;
+            App.Window?.UpdateTray();
+        }
     }
 
     private void DarkTheme_Click(object sender, RoutedEventArgs e)
@@ -334,26 +378,26 @@ public sealed partial class MainPage : Page, IApplyInteraction
 
     // ------------------------------------------------------------------ activation
 
-    public async Task ActivateAsync(Profile profile, string mac = "")
+    public async Task<ActivationResult?> ActivateAsync(Profile profile, string mac = "")
     {
         if (applying)
-            return;
+            return null;
         applying = true;
         warnings.Clear();
         UpdateButtons();
         ApplyProgress.Visibility = Visibility.Visible;
         ShowStatus(InfoBarSeverity.Informational, Loc.Format("Activating", profile.Name), "");
+        ActivationResult result;
         try
         {
             await ProfileApplier.ApplyAsync(profile, mac, this);
-            if (warnings.Count == 0)
-                ShowStatus(InfoBarSeverity.Success, Loc.Format("Activated", profile.Name), "");
-            else
-                ShowStatus(InfoBarSeverity.Warning, Loc.Format("ActivatedWithWarnings", profile.Name), string.Join(Environment.NewLine, warnings));
+            result = warnings.Count == 0
+                ? new(InfoBarSeverity.Success, Loc.Format("Activated", profile.Name), "")
+                : new(InfoBarSeverity.Warning, Loc.Format("ActivatedWithWarnings", profile.Name), string.Join(Environment.NewLine, warnings));
         }
         catch (Exception ex)
         {
-            ShowStatus(InfoBarSeverity.Error, Loc.Format("ActivationFailed", profile.Name), ex.Message);
+            result = new(InfoBarSeverity.Error, Loc.Format("ActivationFailed", profile.Name), Describe(ex));
         }
         finally
         {
@@ -361,6 +405,9 @@ public sealed partial class MainPage : Page, IApplyInteraction
             ApplyProgress.Visibility = Visibility.Collapsed;
             LoadProfiles();
         }
+        ShowStatus(result.Severity, result.Title, result.Message);
+        App.Window?.NotifyIfHidden(result);
+        return result;
     }
 
     public void ReportStep(ApplyStep step)

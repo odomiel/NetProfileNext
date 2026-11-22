@@ -26,6 +26,9 @@ public sealed class Profile
 
     public string Name { get; set; } = "";
 
+    /// <summary>Favorites are listed first and in the menu of the tray icon.</summary>
+    public bool IsFavorite { get; set; }
+
     // TCP/IP
     public bool Dhcp { get; set; }
     public string IpAddress { get; set; } = "";
@@ -66,6 +69,7 @@ public sealed class Profile
             FilePath = file,
             AdapterMac = (Path.GetFileName(Path.GetDirectoryName(file)) ?? "").Replace('-', ':'),
             Name = Ini.Read(file, "General", "Name", "[No Name]"),
+            IsFavorite = Ini.Read(file, "General", "Favorite", "0") == "1",
             Dhcp = Ini.Read(file, "TCP/IP Settings", "DHCP", "0") == "1",
             IpAddress = Ini.Read(file, "TCP/IP Settings", "IP Address"),
             SubnetMask = Ini.Read(file, "TCP/IP Settings", "Subnet Mask"),
@@ -107,6 +111,7 @@ public sealed class Profile
     public void WriteTo(string file)
     {
         Ini.Write(file, "General", "Name", Name.Trim());
+        Ini.Write(file, "General", "Favorite", IsFavorite ? "1" : "0");
         Ini.Write(file, "TCP/IP Settings", "IP Address", IpAddress.Trim());
         Ini.Write(file, "TCP/IP Settings", "Subnet Mask", SubnetMask.Trim());
         Ini.Write(file, "TCP/IP Settings", "Default Gateway", Gateway.Trim());

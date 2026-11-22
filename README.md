@@ -18,6 +18,9 @@ All profiles can be exported to a ZIP file and imported on another computer (men
 of programs are only obfuscated in it, not encrypted. Profiles of TCP/IP Manager (file `netprfs.cfg` from its program folder) and of Net Profiles / Net Profiles mod (a
 folder with their profiles, for example `C:\ProgramData\Net Profiles mod`) can be imported (menu "...").
 
+Profiles can be marked as favorites, they are listed first. Optionally the program stays in the notification area when
+its window is closed; a click on its icon shows the favorites for activation, "Open" and "Exit".
+
 The user interface is available in English and German. The program can start with Windows (minimized).
 
 ## Usage

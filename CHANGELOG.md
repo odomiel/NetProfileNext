@@ -3,6 +3,8 @@
 ## 0.4.0
 
 **Neu**
+- Favoriten: Profile lassen sich mit „Favorit“ markieren und stehen dann oben in der Liste (mit dem Namen ihres Netzwerkadapters).
+- Infobereich (optional, Menü „…“ → „Beim Schließen in den Infobereich“): Schließen versteckt das Fenster, ein Klick auf das Symbol im Infobereich zeigt die Favoriten zum Aktivieren sowie „Öffnen“ und „Beenden“. Aktivierungen bei verstecktem Fenster werden als Windows-Benachrichtigung gemeldet; mit Autostart startet das Programm direkt im Infobereich.
 - Profile exportieren und importieren (Menü „…“): alle Profile als ZIP-Datei sichern bzw. auf einen anderen PC übertragen. Beim Import werden die Profile je Netzwerkadapter einem Adapter dieses PCs zugeordnet, vorhandene Profile werden übersprungen. Benutzernamen und Passwörter von Programmen sind in der Datei nur verschleiert, nicht verschlüsselt.
 - Umschalter „Dunkles Design“ im Menü „…“: wechselt zwischen hellem und dunklem Design, die Titelleiste passt sich an. Ohne Auswahl folgt das Programm der Windows-Einstellung.
 - Import der Netzwerkprofile von TCP/IP Manager (Menü „…“ → „Aus TCP/IP Manager importieren“, Datei netprfs.cfg): IP-Adresse, Subnetzmaske, Gateway, DNS-Server und Proxy werden übernommen, die Profile jeder Verbindung einem wählbaren Netzwerkadapter zugeordnet. Bereits vorhandene Profile werden übersprungen; Computername, Arbeitsgruppe, MAC-Adresse und Tastenkürzel werden nicht übernommen.

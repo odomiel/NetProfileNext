@@ -17,6 +17,8 @@ public static class AppSettings
 
     public static bool DoNotConfirmAutoActivate { get => Get("DoNotConfirmAutoActivate", false); set => Set("DoNotConfirmAutoActivate", value); }
     public static bool DoNotConfirmFirefoxRestart { get => Get("DoNotConfirmAutoRestartFirefox", false); set => Set("DoNotConfirmAutoRestartFirefox", value); }
+    /// <summary>Closing the window hides it, the program stays in the notification area (tray icon).</summary>
+    public static bool CloseToTray { get => Get("CloseToTray", false); set => Set("CloseToTray", value); }
 
     public static string LastActivatedProfile
     {

@@ -28,6 +28,9 @@
             <AppBarButton x:Name="EditButton" x:Uid="EditButton" Icon="Edit" Click="Edit_Click" IsEnabled="False" />
             <AppBarButton x:Name="CopyButton" x:Uid="CopyButton" Icon="Copy" Click="Copy_Click" IsEnabled="False" />
             <AppBarButton x:Name="DeleteButton" x:Uid="DeleteButton" Icon="Delete" Click="Delete_Click" IsEnabled="False" />
+            <AppBarToggleButton x:Name="FavoriteButton" x:Uid="FavoriteButton" Click="Favorite_Click" IsEnabled="False">
+                <AppBarToggleButton.Icon><FontIcon Glyph="&#xE734;" /></AppBarToggleButton.Icon>
+            </AppBarToggleButton>
             <AppBarSeparator />
             <AppBarButton x:Uid="RefreshButton" Icon="Refresh" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
@@ -47,6 +50,7 @@
                 <AppBarToggleButton x:Name="AutoActivateToggle" x:Uid="AutoActivateToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="FirefoxToggle" x:Uid="FirefoxToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="StartWithWindowsToggle" x:Uid="StartWithWindowsToggle" Click="Setting_Click" />
+                <AppBarToggleButton x:Name="CloseToTrayToggle" x:Uid="CloseToTrayToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="DarkThemeToggle" x:Uid="DarkThemeToggle" Click="DarkTheme_Click">
                     <AppBarToggleButton.Icon><FontIcon Glyph="&#xE793;" /></AppBarToggleButton.Icon>
                 </AppBarToggleButton>
