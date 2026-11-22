@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.1
+
+Deutlich kleinere Programmdatei: 37 MB statt 92 MB, bei unverändertem Funktionsumfang.
+
+**Download:** `NetProfileNext-0.3.1-x64.exe` (für die meisten PCs) oder `NetProfileNext-0.3.1-arm64.exe` (ARM-Geräte). Eine einzelne Datei ohne Installation.
+
+**Änderungen**
+- Nicht benötigte Komponenten des Windows App SDK (KI/ML, Suche, Widgets) sind nicht mehr enthalten, ungenutzter Code wird beim Erstellen entfernt.
+- Unbehandelte Fehler werden in `%TEMP%\NetProfileNext-crash.log` protokolliert – bitte bei Fehlermeldungen mitschicken.
+
+Hinweise zu Voraussetzungen, Datenordner und SmartScreen: siehe Version 0.3.0.
 ## 0.3.0
 
 Erste Version von NetProfileNext, dem Nachfolger von Net Profiles mod, mit neuer Windows-11-Oberfläche (WinUI 3).
