@@ -23,7 +23,9 @@
 #                          (Vorgabe: der Abschnitt "## VERSION" aus CHANGELOG.md)
 #       --prerelease       als Vorabversion kennzeichnen
 #       --draft            als Entwurf anlegen
-#       --force            vorhandene Anhaenge gleichen Namens ersetzen
+#       --force            bei einem vorhandenen Release: Release-Text aktualisieren, Anhaenge
+#                          gleichen Namens ersetzen und Anhaenge entfernen, die nicht mehr zu den
+#                          Dateien gehoeren (z. B. nach einer Umbenennung)
 #       --dry-run          alle Pruefungen, aber kein Schreibzugriff
 #       --insecure         TLS-Zertifikat der Instanz nicht pruefen
 #   -h, --help             diese Hilfe
@@ -105,7 +107,7 @@ fi
 [ -n "$VERSION" ] || fail "Version nicht ermittelbar"
 TAG="v${VERSION}"
 DIST="dist/release"
-ASSETS=("$DIST/NetProfileNext-${VERSION}-x64.exe")
+ASSETS=("$DIST/NetProfileNext-${VERSION}.exe")
 ASSETS+=("$DIST/SHA256SUMS.txt")
 
 step "1. Pruefungen (Version ${VERSION}, Tag ${TAG}, ${REPO_OWNER}/${REPO_NAME} auf ${FORGEJO_HOST})"
@@ -182,6 +184,14 @@ step "3. Release"
 REL_ID=$(api "$API/releases/tags/${TAG}" | json 'print(d.get("id", "") if isinstance(d, dict) else "")')
 if [ -n "$REL_ID" ]; then
 	echo "Release existiert bereits (ID ${REL_ID})."
+	if [ "$FORCE" = true ]; then
+		body=$(VER="$VERSION" NOTES="$NOTES" python3 -c 'import json, os
+print(json.dumps({"name": "NetProfileNext " + os.environ["VER"], "body": os.environ["NOTES"]}))')
+		resp=$(api -H "Content-Type: application/json" -X PATCH -d "$body" "$API/releases/${REL_ID}")
+		[ -n "$(printf '%s' "$resp" | json 'print(d.get("id", "") if isinstance(d, dict) else "")')" ] || \
+			fail "Release-Text nicht aktualisierbar. Antwort: $resp"
+		echo "Release-Text aktualisiert."
+	fi
 else
 	body=$(TAG="$TAG" VER="$VERSION" NOTES="$NOTES" PRE="$PRERELEASE" DRAFT="$DRAFT" python3 -c 'import json, os
 print(json.dumps({"tag_name": os.environ["TAG"], "name": "NetProfileNext " + os.environ["VER"],
@@ -195,6 +205,18 @@ fi
 
 # --- 4. Anhaenge -------------------------------------------------------------
 step "4. Anhaenge"
+if [ "$FORCE" = true ]; then
+	names=$(for a in "${ASSETS[@]}"; do basename "$a"; done)
+	api "$API/releases/${REL_ID}/assets" | NAMES="$names" json '
+import os
+keep = set(os.environ["NAMES"].split("\n"))
+for x in d or []:
+    if x.get("name") not in keep: print(str(x["id"]) + "\t" + x["name"])' |
+	while IFS=$'\t' read -r id name; do
+		api -X DELETE "$API/releases/${REL_ID}/assets/${id}" >/dev/null
+		echo "$name entfernt (gehoert nicht mehr zu den Dateien)."
+	done
+fi
 for a in "${ASSETS[@]}"; do
 	name=$(basename "$a")
 	existing=$(api "$API/releases/${REL_ID}/assets" | NAME="$name" json '

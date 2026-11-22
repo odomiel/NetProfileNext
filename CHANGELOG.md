@@ -2,7 +2,7 @@
 
 ## 0.4.0
 
-**Download:** `NetProfileNext-0.4.0-x64.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+**Download:** `NetProfileNext-0.4.0.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
 
 **Neu**
 - Favoriten: Profile lassen sich mit „Favorit“ markieren und stehen dann oben in der Liste (mit dem Namen ihres Netzwerkadapters).
