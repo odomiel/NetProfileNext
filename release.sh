@@ -45,7 +45,7 @@
 #   Geheimnis fuer die REST-API: $FORGEJO_CRED ("benutzer:geheim"), sonst die
 #   Zeile fuer den Eigentuemer aus ~/.git-credentials. Das Geheimnis wird nie
 #   ausgegeben und nie als Befehlszeilenargument uebergeben (curl liest es ueber
-#   --config von einer Pipe).
+#   --config von der Standardeingabe).
 
 set -euo pipefail
 
@@ -152,7 +152,7 @@ if [ -z "$CRED" ] && [ -f "$HOME/.git-credentials" ]; then
 fi
 [ -n "$CRED" ] || fail "keine Zugangsdaten fuer ${REPO_OWNER} (\$FORGEJO_CRED oder ~/.git-credentials)"
 
-api() { curl "${CURL_OPTS[@]}" --config <(printf 'user = "%s"\n' "$CRED") "$@"; }
+api() { printf 'user = "%s"\n' "$CRED" | curl "${CURL_OPTS[@]}" --config - "$@"; }
 json() { python3 -c "import json,sys
 try: d = json.load(sys.stdin)
 except Exception: d = None
