@@ -156,7 +156,7 @@ api() { printf 'user = "%s"\n' "$CRED" | curl "${CURL_OPTS[@]}" --config - "$@";
 json() { python3 -c "import json,sys
 try: d = json.load(sys.stdin)
 except Exception: d = None
-$1"; }
+$1" | tr -d '\r'; }  # python under Windows writes CRLF
 
 if [ "$DRY_RUN" = true ]; then
 	code=$(api -o /dev/null -w '%{http_code}' "$API")
@@ -218,7 +218,8 @@ trap 'rm -rf "$tmp"' EXIT
 api "$API/releases/${REL_ID}/assets" | json 'for x in d or []: print(x["name"] + "\t" + x["browser_download_url"])' |
 while IFS=$'\t' read -r name url; do
 	[ -f "$DIST/$name" ] || continue
-	curl "${CURL_OPTS[@]}" -L -o "$tmp/$name" "$url"
+	# Download over the API host (its certificate is the one checked) instead of the public address
+	api -L -o "$tmp/$name" "https://${FORGEJO_HOST}:${FORGEJO_PORT}/${url#*://*/}"
 	want=$(sha256sum "$DIST/$name" | cut -d' ' -f1); got=$(sha256sum "$tmp/$name" | cut -d' ' -f1)
 	[ "$want" = "$got" ] || fail "Pruefsumme von $name weicht ab (lokal $want, Forgejo $got)"
 	echo "$name: Pruefsumme stimmt."
