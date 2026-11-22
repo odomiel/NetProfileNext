@@ -31,6 +31,10 @@
             <AppBarSeparator />
             <AppBarButton x:Uid="RefreshButton" Icon="Refresh" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
+                <AppBarButton x:Uid="ImportButton" Click="Import_Click">
+                    <AppBarButton.Icon><FontIcon Glyph="&#xE8B5;" /></AppBarButton.Icon>
+                </AppBarButton>
+                <AppBarSeparator />
                 <AppBarToggleButton x:Name="AutoActivateToggle" x:Uid="AutoActivateToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="FirefoxToggle" x:Uid="FirefoxToggle" Click="Setting_Click" />
                 <AppBarToggleButton x:Name="StartWithWindowsToggle" x:Uid="StartWithWindowsToggle" Click="Setting_Click" />

@@ -5,6 +5,7 @@ using Microsoft.UI.Xaml;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using NetProfileNext.Core;
+using Windows.Storage.Pickers;
 
 namespace NetProfileNext;
 
@@ -142,6 +143,120 @@ public sealed partial class MainPage : Page, IApplyInteraction
         var theme = DarkThemeToggle.IsChecked == true ? ElementTheme.Dark : ElementTheme.Light;
         AppSettings.Theme = theme.ToString();
         App.Window?.ApplyTheme(theme);
+    }
+
+    private async void Import_Click(object sender, RoutedEventArgs e)
+    {
+        var picker = new FileOpenPicker();
+        WinRT.Interop.InitializeWithWindow.Initialize(picker, App.Window!.Handle);
+        picker.FileTypeFilter.Add(".cfg");
+        var file = await picker.PickSingleFileAsync();
+        if (file == null)
+            return;
+        List<ImportedProfile> imported;
+        try
+        {
+            imported = TcpIpManagerImport.Read(file.Path);
+        }
+        catch (Exception ex)
+        {
+            ShowStatus(InfoBarSeverity.Error, Loc.Get("ImportError"), ex.Message);
+            return;
+        }
+        if (imported.Count == 0)
+        {
+            ShowStatus(InfoBarSeverity.Warning, Loc.Get("ImportEmpty"), file.Path);
+            return;
+        }
+
+        // The profiles of each connection (Ethernet, WLAN, ...) are assigned to an adapter chosen by the user
+        var adapters = NetworkAdapters.GetAdapters();
+        var panel = new StackPanel { Spacing = 12 };
+        panel.Children.Add(new TextBlock { Text = Loc.Format("ImportIntro", imported.Count), TextWrapping = TextWrapping.Wrap });
+        var choices = new Dictionary<string, ComboBox>();
+        foreach (var connection in imported.GroupBy(i => i.ConnectionName))
+        {
+            var items = new List<string> { Loc.Get("ImportSkip") };
+            items.AddRange(adapters.Select(a => a.DisplayName));
+            int match = adapters.FindIndex(a => a.Name.Equals(connection.Key, StringComparison.OrdinalIgnoreCase));
+            var box = new ComboBox
+            {
+                Header = Loc.Format("ImportConnection", connection.Key.Length > 0 ? connection.Key : Loc.Get("ImportNoConnection"), connection.Count()),
+                ItemsSource = items,
+                SelectedIndex = match + 1,
+                HorizontalAlignment = HorizontalAlignment.Stretch,
+            };
+            choices[connection.Key] = box;
+            panel.Children.Add(box);
+        }
+        var dialog = CreateDialog(Loc.Get("ImportTitle"), "");
+        dialog.Content = new ScrollViewer { Content = panel };
+        dialog.PrimaryButtonText = Loc.Get("ImportConfirm");
+        dialog.CloseButtonText = Loc.Get("Cancel");
+        dialog.DefaultButton = ContentDialogButton.Primary;
+        if (await dialog.ShowAsync() != ContentDialogResult.Primary)
+            return;
+
+        var existing = ProfileStore.LoadAll().Select(p => p.AdapterMac.ToUpperInvariant() + "|" + p.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        int count = 0;
+        var skipped = new List<string>();
+        var unassigned = new List<string>();
+        var notes = new List<string>();
+        try
+        {
+            foreach (var item in imported)
+            {
+                int index = choices[item.ConnectionName].SelectedIndex;
+                if (index < 1)
+                {
+                    unassigned.Add(item.Profile.Name);
+                    continue;
+                }
+                item.Profile.AdapterMac = adapters[index - 1].Mac;
+                if (!existing.Add(item.Profile.AdapterMac.ToUpperInvariant() + "|" + item.Profile.Name))
+                {
+                    skipped.Add(item.Profile.Name);
+                    continue;
+                }
+                if (!await ProfileStore.SaveAsync(item.Profile))
+                {
+                    ShowStatus(InfoBarSeverity.Error, Loc.Get("ErrorElevation"), "");
+                    LoadProfiles();
+                    return;
+                }
+                count++;
+                if (item.Notes != ImportNotes.None)
+                    notes.Add(item.Profile.Name + ": " + DescribeNotes(item.Notes));
+            }
+        }
+        catch (Exception ex)
+        {
+            ShowStatus(InfoBarSeverity.Error, Loc.Get("ImportError"), ex.Message);
+            LoadProfiles();
+            return;
+        }
+        LoadProfiles();
+
+        var details = new List<string>();
+        if (skipped.Count > 0) details.Add(Loc.Format("ImportExisting", string.Join(", ", skipped)));
+        if (unassigned.Count > 0) details.Add(Loc.Format("ImportUnassigned", string.Join(", ", unassigned)));
+        details.AddRange(notes);
+        ShowStatus(details.Count == 0 ? InfoBarSeverity.Success : InfoBarSeverity.Informational,
+            Loc.Format("ImportDone", count), string.Join(Environment.NewLine, details));
+    }
+
+    private static string DescribeNotes(ImportNotes notes)
+    {
+        var parts = new List<string>();
+        var unsupported = Enum.GetValues<ImportNotes>()
+            .Where(n => n is not ImportNotes.None and not ImportNotes.IncompleteIp && notes.HasFlag(n))
+            .Select(n => Loc.Get("ImportNote" + n)).ToList();
+        if (unsupported.Count > 0)
+            parts.Add(Loc.Format("ImportUnsupported", string.Join(", ", unsupported)));
+        if (notes.HasFlag(ImportNotes.IncompleteIp))
+            parts.Add(Loc.Get("ImportNoteIncompleteIp"));
+        return string.Join("; ", parts);
     }
 
     private async void About_Click(object sender, RoutedEventArgs e)

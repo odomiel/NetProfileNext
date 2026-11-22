@@ -4,6 +4,7 @@
 
 **Neu**
 - Umschalter „Dunkles Design“ im Menü „…“: wechselt zwischen hellem und dunklem Design, die Titelleiste passt sich an. Ohne Auswahl folgt das Programm der Windows-Einstellung.
+- Import der Netzwerkprofile von TCP/IP Manager (Menü „…“ → „Aus TCP/IP Manager importieren“, Datei netprfs.cfg): IP-Adresse, Subnetzmaske, Gateway, DNS-Server und Proxy werden übernommen, die Profile jeder Verbindung einem wählbaren Netzwerkadapter zugeordnet. Bereits vorhandene Profile werden übersprungen; Computername, Arbeitsgruppe, MAC-Adresse und Tastenkürzel werden nicht übernommen.
 
 **Behoben**
 - Wechsel von einem statischen Profil zu DHCP meldete „SetGateways failed with error 71“, und das alte Gateway blieb aktiv. Jetzt wird das statische Gateway beim Umschalten auf DHCP entfernt, ebenso bei statischen Profilen ohne Gateway.

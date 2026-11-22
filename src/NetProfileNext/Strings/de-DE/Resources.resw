@@ -97,4 +97,22 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="ErrorIp" xml:space="preserve"><value>Bitte prüfen Sie die IP-Adressen (IP-Adresse und Subnetzmaske sind erforderlich).</value></data>
   <data name="ErrorElevation" xml:space="preserve"><value>Das Profil wurde nicht gespeichert, dafür sind Administratorrechte erforderlich.</value></data>
   <data name="ErrorSave" xml:space="preserve"><value>Das Profil kann nicht gespeichert werden.</value></data>
+  <data name="ImportButton.Label" xml:space="preserve"><value>Aus TCP/IP Manager importieren …</value></data>
+  <data name="ImportTitle" xml:space="preserve"><value>Profile aus TCP/IP Manager importieren</value></data>
+  <data name="ImportIntro" xml:space="preserve"><value>{0} Profile gefunden. Wähle für jede Verbindung den Netzwerkadapter, dem ihre Profile zugeordnet werden. Profile, die es am gewählten Adapter schon gibt, werden übersprungen.</value></data>
+  <data name="ImportConnection" xml:space="preserve"><value>Verbindung „{0}“ ({1} Profile)</value></data>
+  <data name="ImportNoConnection" xml:space="preserve"><value>ohne Angabe</value></data>
+  <data name="ImportSkip" xml:space="preserve"><value>(nicht importieren)</value></data>
+  <data name="ImportConfirm" xml:space="preserve"><value>Importieren</value></data>
+  <data name="ImportDone" xml:space="preserve"><value>{0} Profile importiert</value></data>
+  <data name="ImportExisting" xml:space="preserve"><value>Übersprungen, da bereits vorhanden: {0}</value></data>
+  <data name="ImportUnassigned" xml:space="preserve"><value>Nicht importiert (kein Adapter gewählt): {0}</value></data>
+  <data name="ImportUnsupported" xml:space="preserve"><value>nicht übernommen: {0}</value></data>
+  <data name="ImportNoteComputerName" xml:space="preserve"><value>Computername</value></data>
+  <data name="ImportNoteWorkgroup" xml:space="preserve"><value>Arbeitsgruppe</value></data>
+  <data name="ImportNoteMacSpoofing" xml:space="preserve"><value>MAC-Adresse</value></data>
+  <data name="ImportNoteHotkey" xml:space="preserve"><value>Tastenkürzel</value></data>
+  <data name="ImportNoteIncompleteIp" xml:space="preserve"><value>keine IP-Adresse angegeben, TCP/IP bleibt unverändert</value></data>
+  <data name="ImportError" xml:space="preserve"><value>Die Datei konnte nicht importiert werden.</value></data>
+  <data name="ImportEmpty" xml:space="preserve"><value>Die Datei enthält keine Profile.</value></data>
 </root>

@@ -97,4 +97,22 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="ErrorIp" xml:space="preserve"><value>Please check the IP addresses (IP address and subnet mask are required).</value></data>
   <data name="ErrorElevation" xml:space="preserve"><value>The profile has not been saved, administrator rights are required.</value></data>
   <data name="ErrorSave" xml:space="preserve"><value>The profile can&apos;t be saved.</value></data>
+  <data name="ImportButton.Label" xml:space="preserve"><value>Import from TCP/IP Manager …</value></data>
+  <data name="ImportTitle" xml:space="preserve"><value>Import profiles from TCP/IP Manager</value></data>
+  <data name="ImportIntro" xml:space="preserve"><value>{0} profiles found. Choose the network adapter for the profiles of each connection. Profiles that already exist for the chosen adapter are skipped.</value></data>
+  <data name="ImportConnection" xml:space="preserve"><value>Connection “{0}” ({1} profiles)</value></data>
+  <data name="ImportNoConnection" xml:space="preserve"><value>not specified</value></data>
+  <data name="ImportSkip" xml:space="preserve"><value>(don't import)</value></data>
+  <data name="ImportConfirm" xml:space="preserve"><value>Import</value></data>
+  <data name="ImportDone" xml:space="preserve"><value>{0} profiles imported</value></data>
+  <data name="ImportExisting" xml:space="preserve"><value>Skipped, already present: {0}</value></data>
+  <data name="ImportUnassigned" xml:space="preserve"><value>Not imported (no adapter chosen): {0}</value></data>
+  <data name="ImportUnsupported" xml:space="preserve"><value>not taken over: {0}</value></data>
+  <data name="ImportNoteComputerName" xml:space="preserve"><value>computer name</value></data>
+  <data name="ImportNoteWorkgroup" xml:space="preserve"><value>workgroup</value></data>
+  <data name="ImportNoteMacSpoofing" xml:space="preserve"><value>MAC address</value></data>
+  <data name="ImportNoteHotkey" xml:space="preserve"><value>hotkey</value></data>
+  <data name="ImportNoteIncompleteIp" xml:space="preserve"><value>no IP address given, TCP/IP stays unchanged</value></data>
+  <data name="ImportError" xml:space="preserve"><value>The file couldn't be imported.</value></data>
+  <data name="ImportEmpty" xml:space="preserve"><value>The file contains no profiles.</value></data>
 </root>

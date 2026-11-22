@@ -14,6 +14,8 @@ A profile can contain:
  * Programs to be started on activation.
  * A wireless network (SSID) that activates the profile automatically when it is connected.
 
+Profiles of TCP/IP Manager can be imported (menu "...", file `netprfs.cfg` from its program folder).
+
 The user interface is available in English and German. The program can start with Windows (minimized).
 
 ## Usage
