@@ -70,10 +70,17 @@
                 <GroupStyle>
                     <GroupStyle.HeaderTemplate>
                         <DataTemplate x:DataType="local:ProfileGroupView">
-                            <StackPanel Orientation="Horizontal" Spacing="10">
-                                <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" />
-                                <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
-                            </StackPanel>
+                            <!-- A click collapses or expands the group -->
+                            <Button Click="GroupHeader_Click" Tag="{x:Bind Key}" Padding="6,4"
+                                    Background="Transparent" BorderBrush="Transparent"
+                                    AutomationProperties.Name="{x:Bind AutomationName}">
+                                <StackPanel Orientation="Horizontal" Spacing="10">
+                                    <FontIcon Glyph="{x:Bind ChevronGlyph}" FontSize="12" />
+                                    <FontIcon Glyph="{x:Bind Glyph}" FontSize="16" />
+                                    <TextBlock Text="{x:Bind Name}" Style="{StaticResource BodyStrongTextBlockStyle}" />
+                                    <TextBlock Text="{x:Bind CountText}" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
+                                </StackPanel>
+                            </Button>
                         </DataTemplate>
                     </GroupStyle.HeaderTemplate>
                 </GroupStyle>

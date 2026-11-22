@@ -29,20 +29,38 @@ public sealed class ProfileItem
     public override string ToString() => Name + ", " + Detail;
 }
 
-/// <summary>Group of the list: the favorites or the profiles of one network adapter.</summary>
+/// <summary>
+/// Group of the list: the favorites or the profiles of one network adapter. A collapsed group keeps its header (with
+/// the number of profiles) but contains no items.
+/// </summary>
 public sealed class ProfileGroupView : List<ProfileItem>
 {
-    public ProfileGroupView(string name, string glyph, IEnumerable<ProfileItem> items) : base(items)
+    public const string FavoritesKey = "favorites";
+
+    public ProfileGroupView(string key, string name, string glyph, IReadOnlyCollection<ProfileItem> items, bool isCollapsed)
+        : base(isCollapsed ? Array.Empty<ProfileItem>() : items)
     {
+        Key = key;
         Name = name;
         Glyph = glyph;
+        ProfileCount = items.Count;
+        IsCollapsed = isCollapsed;
     }
 
     // Segoe Fluent Icons: Wi-Fi, Ethernet
-    public static ProfileGroupView ForAdapter(ProfileGroup group, IEnumerable<ProfileItem> items)
-        => new(group.Adapter == null ? Loc.Format("AdapterNotPresent", group.Name) : group.Name,
-            group.Adapter?.IsWireless == true ? "\uE701" : "\uE839", items);
+    public static ProfileGroupView ForAdapter(ProfileGroup group, IReadOnlyCollection<ProfileItem> items, bool isCollapsed)
+        => new(group.Mac, group.Adapter == null ? Loc.Format("AdapterNotPresent", group.Name) : group.Name,
+            group.Adapter?.IsWireless == true ? "\uE701" : "\uE839", items, isCollapsed);
 
+    /// <summary>Identifies the group in the settings (<see cref="FavoritesKey"/> or the MAC address).</summary>
+    public string Key { get; }
     public string Name { get; }
     public string Glyph { get; }
+    // Not "Count": that is the number of items of the list, 0 while collapsed
+    public int ProfileCount { get; }
+    public bool IsCollapsed { get; }
+    public string CountText => "(" + ProfileCount + ")";
+    // Segoe Fluent Icons: chevron right (collapsed), chevron down (expanded)
+    public string ChevronGlyph => IsCollapsed ? "\uE76C" : "\uE70D";
+    public string AutomationName => Name + ", " + ProfileCount + ", " + Loc.Get(IsCollapsed ? "GroupCollapsed" : "GroupExpanded");
 }

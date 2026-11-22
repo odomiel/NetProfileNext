@@ -134,4 +134,6 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="TrayOpen" xml:space="preserve"><value>Open</value></data>
   <data name="TrayExit" xml:space="preserve"><value>Exit</value></data>
   <data name="TrayNoFavorites" xml:space="preserve"><value>No favorites</value></data>
+  <data name="GroupCollapsed" xml:space="preserve"><value>collapsed</value></data>
+  <data name="GroupExpanded" xml:space="preserve"><value>expanded</value></data>
 </root>

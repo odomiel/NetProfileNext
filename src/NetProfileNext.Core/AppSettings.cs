@@ -17,6 +17,14 @@ public static class AppSettings
 
     public static bool DoNotConfirmAutoActivate { get => Get("DoNotConfirmAutoActivate", false); set => Set("DoNotConfirmAutoActivate", value); }
     public static bool DoNotConfirmFirefoxRestart { get => Get("DoNotConfirmAutoRestartFirefox", false); set => Set("DoNotConfirmAutoRestartFirefox", value); }
+    /// <summary>Collapsed groups of the profile list: "favorites" or the MAC address of an adapter.</summary>
+    public static HashSet<string> CollapsedGroups
+    {
+        get => Ini.Read(File, "Program", "CollapsedGroups").Split('|', StringSplitOptions.RemoveEmptyEntries)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+        set { AppPaths.EnsureDataFolders(); Ini.Write(File, "Program", "CollapsedGroups", string.Join("|", value)); }
+    }
+
     /// <summary>Closing the window hides it, the program stays in the notification area (tray icon).</summary>
     public static bool CloseToTray { get => Get("CloseToTray", false); set => Set("CloseToTray", value); }
 

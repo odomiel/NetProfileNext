@@ -68,17 +68,19 @@ public sealed partial class MainPage : Page, IApplyInteraction
             groups = new();
         }
         bool IsActive(Profile p) => p.FilePath.Equals(active, StringComparison.OrdinalIgnoreCase);
+        var collapsed = AppSettings.CollapsedGroups;
         // Favorites first (with the name of their adapter), then the other profiles grouped by adapter
         var views = new List<ProfileGroupView>();
         var favorites = groups.SelectMany(g => g.Profiles.Where(p => p.IsFavorite).Select(p => new ProfileItem(p, IsActive(p), g.Name)))
             .OrderBy(i => i.Name, StringComparer.CurrentCultureIgnoreCase).ToList();
         if (favorites.Count > 0)
-            views.Add(new ProfileGroupView(Loc.Get("FavoritesGroup"), "\uE735", favorites));
+            views.Add(new ProfileGroupView(ProfileGroupView.FavoritesKey, Loc.Get("FavoritesGroup"), "\uE735", favorites,
+                collapsed.Contains(ProfileGroupView.FavoritesKey)));
         foreach (var group in groups)
         {
             var items = group.Profiles.Where(p => !p.IsFavorite).Select(p => new ProfileItem(p, IsActive(p))).ToList();
             if (items.Count > 0)
-                views.Add(ProfileGroupView.ForAdapter(group, items));
+                views.Add(ProfileGroupView.ForAdapter(group, items, collapsed.Contains(group.Mac)));
         }
         ProfilesSource.Source = views;
         EmptyState.Visibility = views.Count == 0 ? Visibility.Visible : Visibility.Collapsed;
@@ -168,6 +170,17 @@ public sealed partial class MainPage : Page, IApplyInteraction
     }
 
     private void Refresh_Click(object sender, RoutedEventArgs e) => LoadProfiles();
+
+    private void GroupHeader_Click(object sender, RoutedEventArgs e)
+    {
+        if ((sender as FrameworkElement)?.Tag is not string key)
+            return;
+        var collapsed = AppSettings.CollapsedGroups;
+        if (!collapsed.Remove(key))
+            collapsed.Add(key);
+        AppSettings.CollapsedGroups = collapsed;
+        LoadProfiles();
+    }
 
     private void Setting_Click(object sender, RoutedEventArgs e)
     {

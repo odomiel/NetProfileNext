@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+**Download:** `NetProfileNext-0.5.0.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Neu**
+- Die Gruppen der Profilliste (Favoriten und Netzwerkadapter) lassen sich per Klick auf die Überschrift ein- und ausklappen; die Überschrift zeigt die Anzahl der Profile. Der Zustand bleibt nach einem Neustart erhalten.
+
 ## 0.4.0
 
 **Download:** `NetProfileNext-0.4.0.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
