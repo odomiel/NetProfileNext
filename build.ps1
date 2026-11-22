@@ -3,7 +3,8 @@
 	Builds NetProfileNext as a single executable that runs without installation.
 .DESCRIPTION
 	Requires the .NET 10 SDK. The .NET runtime and the Windows App SDK are included in the executable.
-	Result: dist\NetProfileNext.exe (x64) and, with -Architecture arm64 or x64,arm64, dist\arm64\NetProfileNext.exe.
+	Result: dist\NetProfileNext-<version>.exe (x64) and, with -Architecture arm64 or x64,arm64,
+	dist\arm64\NetProfileNext-<version>.exe.
 	The files for a release (see release.sh, x64 only) are collected in dist\release: NetProfileNext-<version>-x64.exe
 	and SHA256SUMS.txt.
 #>
@@ -37,14 +38,17 @@ foreach ($Arch in ($Architecture -split ',' | ForEach-Object { $_.Trim().ToLower
 		-c Release -r "win-$Arch" "-p:Platform=$Arch" -o $Publish
 	if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
 	New-Item -ItemType Directory -Force -Path $Dist | Out-Null
-	Copy-Item -LiteralPath (Join-Path $Publish 'NetProfileNext.exe') -Destination $Dist -Force
-	Write-Host "Program: $(Join-Path $Dist 'NetProfileNext.exe')" -ForegroundColor Green
+	# Only the executable of this build stays in the folder, named with its version
+	Get-ChildItem -LiteralPath $Dist -Filter 'NetProfileNext*.exe' -File | Remove-Item -Force
+	$Program = Join-Path $Dist "NetProfileNext-$Version.exe"
+	Copy-Item -LiteralPath (Join-Path $Publish 'NetProfileNext.exe') -Destination $Program -Force
+	Write-Host "Program: $Program" -ForegroundColor Green
 
 	# Releases contain only the x64 version
 	if ($Arch -ne 'x64') { continue }
 	$Release = Join-Path $PSScriptRoot 'dist\release'
 	New-Item -ItemType Directory -Force -Path $Release | Out-Null
-	Copy-Item -LiteralPath (Join-Path $Dist 'NetProfileNext.exe') -Destination (Join-Path $Release "NetProfileNext-$Version-$Arch.exe") -Force
+	Copy-Item -LiteralPath $Program -Destination (Join-Path $Release "NetProfileNext-$Version-$Arch.exe") -Force
 }
 
 # Checksums of the release files of this version (LF line endings, format of sha256sum)

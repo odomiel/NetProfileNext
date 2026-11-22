@@ -25,7 +25,7 @@ The user interface is available in English and German. The program can start wit
 
 ## Usage
 
-NetProfileNext is a single executable, `NetProfileNext.exe`, that runs without installation (for example from a USB
+NetProfileNext is a single executable, `NetProfileNext-<version>.exe`, that runs without installation (for example from a USB
 stick); the .NET runtime and the Windows App SDK are included. Profiles and settings are stored in
 `C:\ProgramData\NetProfileNext` and are available to all users of the computer. On the first start, profiles and
 settings of Net Profiles mod (`C:\ProgramData\Net Profiles mod`) are copied.
@@ -44,8 +44,8 @@ Notes for Windows 11:
 
 ## Building
 
-Install the .NET 10 SDK and run `build.cmd`. The executable is created as `dist\NetProfileNext.exe`; with
-`build.cmd -Architecture x64,arm64` additionally `dist\arm64\NetProfileNext.exe`. The solution `NetProfileNext.slnx`
+Install the .NET 10 SDK and run `build.cmd`. The executable is created as `dist\NetProfileNext-<version>.exe`; with
+`build.cmd -Architecture x64,arm64` additionally `dist\arm64\NetProfileNext-<version>.exe`. The solution `NetProfileNext.slnx`
 can be opened in Visual Studio 2022 or newer (workload *WinUI application development*).
 
 ## Releasing
