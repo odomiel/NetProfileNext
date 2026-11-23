@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.1
+
+**Download:** `NetProfileNext-0.5.1.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Geändert**
+- Neues Programmsymbol: das bekannte Motiv (Globus mit zwei Profilen) neu gezeichnet und in allen Größen bis 256 × 256 Pixel enthalten. Es ist damit in Taskleiste, Titelleiste, Infobereich und Explorer auch bei hoher Bildschirmskalierung scharf statt pixelig.
+
 ## 0.5.0
 
 **Download:** `NetProfileNext-0.5.0.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
