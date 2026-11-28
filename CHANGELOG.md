@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.2
+
+**Download:** `NetProfileNext-0.5.2.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Geändert**
+- Lizenzangaben vervollständigt: Der Info-Dialog nennt das Copyright und die Autoren von Net Profiles mod, auf dem NetProfileNext beruht, und verweist auf die Projektseite auf GitHub. „Lizenzen“ öffnet die Lizenztexte von NetProfileNext (GPL-3.0-or-later mit Zusatzerlaubnis für die mitgelieferten Microsoft-Bibliotheken) und aller mitgelieferten Komponenten.
+
 ## 0.5.1
 
 **Download:** `NetProfileNext-0.5.1.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).

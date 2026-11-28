@@ -1,9 +1,9 @@
 # NetProfileNext
 
 NetProfileNext saves network settings in profiles and applies them with one click. It is the successor of
-Net Profiles <sup>mod</sup> (itself a fork of the abandoned project Net Profiles), rewritten with a Windows 11 user
-interface (WinUI 3). NetProfileNext is free software and is licensed under the
-[GNU General Public License (GPL) 3.0](COPYING.txt).
+[Net Profiles <sup>mod</sup>](https://github.com/netprofilesmod/netprofilesmod) (itself a fork of the abandoned
+project Net Profiles), rewritten with a Windows 11 user interface (WinUI 3). NetProfileNext is free software, see
+[License](#license).
 
 ## Features
 
@@ -57,3 +57,18 @@ contain only the x64 version), add a section `## <version>` to `CHANGELOG.md`, c
 tags the version, creates the Forgejo release with the changelog section as text, uploads the files and verifies them.
 It needs the Forgejo credentials (`FORGEJO_CRED` or `~/.git-credentials`) and the instance certificate (see
 `release.sh --help`); `--dry-run` only checks.
+
+## License
+
+NetProfileNext is free software: you can redistribute it and/or modify it under the terms of the
+[GNU General Public License](LICENSE) as published by the Free Software Foundation, either version 3 of the License,
+or (at your option) any later version, with an additional permission for the bundled Microsoft libraries
+([LICENSE-EXCEPTION.md](LICENSE-EXCEPTION.md)). It is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+Copyright (C) 2026 Mirik
+
+Based on Net Profiles mod, Copyright (C) 2004-2012 Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner (GPL-3.0-or-later).
+
+The released executable contains the .NET runtime, the Windows App SDK and further components under their own
+licenses, listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).

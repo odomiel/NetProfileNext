@@ -65,7 +65,10 @@
   <data name="DeleteError" xml:space="preserve"><value>The profile can&apos;t be deleted.</value></data>
   <data name="AboutText" xml:space="preserve"><value>Saves network settings in profiles and applies them with a click.
 
-Free software under the GNU General Public License 3.0.
+Copyright © 2026 Mirik
+Based on Net Profiles mod, Copyright © 2004–2012 Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner.
+
+Free software under the GNU General Public License, version 3 or later, with an additional permission for the included Microsoft libraries. There is NO WARRANTY. “Licenses” shows all license texts.
 https://github.com/odomiel/NetProfileNext</value></data>
   <data name="Activating" xml:space="preserve"><value>Activating &quot;{0}&quot;...</value></data>
   <data name="Activated" xml:space="preserve"><value>&quot;{0}&quot; has been activated.</value></data>
@@ -142,4 +145,6 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="AdapterDns" xml:space="preserve"><value>DNS {0}</value></data>
   <data name="AdapterDhcp" xml:space="preserve"><value>DHCP</value></data>
   <data name="AdapterStatic" xml:space="preserve"><value>static</value></data>
+  <data name="LicensesButton" xml:space="preserve"><value>Licenses</value></data>
+  <data name="LicensesError" xml:space="preserve"><value>The license texts couldn't be opened.</value></data>
 </root>

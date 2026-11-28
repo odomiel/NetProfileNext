@@ -1,4 +1,10 @@
-﻿# Renders the NetProfileNext icon from vector shapes (design grid 256 x 256) at every size Windows uses and writes
+﻿# NetProfileNext - network profiles for Windows
+# Copyright (C) 2026 Mirik
+# Based on Net Profiles mod, Copyright (C) 2004-2012 Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner
+# SPDX-License-Identifier: GPL-3.0-or-later
+# See LICENSE and LICENSE-EXCEPTION.md (additional permission under GPL-3.0 section 7).
+
+# Renders the NetProfileNext icon from vector shapes (design grid 256 x 256) at every size Windows uses and writes
 # src\NetProfileNext\Assets\NetProfileNext.ico (all entries PNG compressed, supported since Windows Vista).
 # The single PNGs and preview.png (all sizes on light and dark background) go to -Out, by default a temp folder.
 # Usage: powershell -ExecutionPolicy Bypass -File tools\render-icon.ps1

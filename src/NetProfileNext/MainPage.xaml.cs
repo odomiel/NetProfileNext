@@ -1,4 +1,10 @@
-﻿using System.Diagnostics;
+﻿// NetProfileNext - network profiles for Windows
+// Copyright (C) 2026 Mirik
+// Based on Net Profiles mod, Copyright (C) 2004-2012 Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner
+// SPDX-License-Identifier: GPL-3.0-or-later
+// See LICENSE and LICENSE-EXCEPTION.md (additional permission under GPL-3.0 section 7).
+
+using System.Diagnostics;
 using System.Net.NetworkInformation;
 using Microsoft.UI.Dispatching;
 using Microsoft.UI.Xaml;
@@ -386,8 +392,39 @@ public sealed partial class MainPage : Page, IApplyInteraction
     {
         string version = typeof(MainPage).Assembly.GetName().Version?.ToString(3) ?? "";
         var dialog = CreateDialog("NetProfileNext " + version, Loc.Get("AboutText"));
+        dialog.PrimaryButtonText = Loc.Get("LicensesButton");
         dialog.CloseButtonText = "OK";
-        await dialog.ShowAsync();
+        dialog.DefaultButton = ContentDialogButton.Close;
+        if (await dialog.ShowAsync() == ContentDialogResult.Primary)
+            ShowLicenses();
+    }
+
+    /// <summary>
+    /// Writes the license texts embedded in the program (LICENSE, LICENSE-EXCEPTION.md, THIRD_PARTY_LICENSES.md and the
+    /// texts of the bundled components) to a temporary folder and opens it in Explorer.
+    /// </summary>
+    private void ShowLicenses()
+    {
+        try
+        {
+            string folder = Path.Combine(Path.GetTempPath(), "NetProfileNext-licenses");
+            Directory.CreateDirectory(folder);
+            var assembly = typeof(MainPage).Assembly;
+            foreach (string name in assembly.GetManifestResourceNames().Where(n => n.StartsWith("licenses/", StringComparison.Ordinal)))
+            {
+                using var source = assembly.GetManifestResourceStream(name)!;
+                string file = Path.GetFileName(name);
+                if (!file.EndsWith(".txt", StringComparison.OrdinalIgnoreCase))
+                    file += ".txt";
+                using var target = File.Create(Path.Combine(folder, file));
+                source.CopyTo(target);
+            }
+            Process.Start(new ProcessStartInfo("explorer.exe", "\"" + folder + "\"") { UseShellExecute = true })?.Dispose();
+        }
+        catch (Exception ex)
+        {
+            ShowStatus(InfoBarSeverity.Error, Loc.Get("LicensesError"), Describe(ex));
+        }
     }
 
     private void LocationSettings_Click(object sender, RoutedEventArgs e)

@@ -65,7 +65,10 @@
   <data name="DeleteError" xml:space="preserve"><value>Das Profil kann nicht gelöscht werden.</value></data>
   <data name="AboutText" xml:space="preserve"><value>Speichert Netzwerkeinstellungen in Profilen und wendet sie mit einem Klick an.
 
-Freie Software unter der GNU General Public License 3.0.
+Copyright © 2026 Mirik
+Basiert auf Net Profiles mod, Copyright © 2004–2012 Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner.
+
+Freie Software unter der GNU General Public License, Version 3 oder später, mit einer Zusatzerlaubnis für die mitgelieferten Microsoft-Bibliotheken. Es gibt KEINERLEI GEWÄHRLEISTUNG. „Lizenzen“ zeigt alle Lizenztexte.
 https://github.com/odomiel/NetProfileNext</value></data>
   <data name="Activating" xml:space="preserve"><value>&quot;{0}&quot; wird aktiviert...</value></data>
   <data name="Activated" xml:space="preserve"><value>&quot;{0}&quot; wurde aktiviert.</value></data>
@@ -142,4 +145,6 @@ https://github.com/odomiel/NetProfileNext</value></data>
   <data name="AdapterDns" xml:space="preserve"><value>DNS {0}</value></data>
   <data name="AdapterDhcp" xml:space="preserve"><value>DHCP</value></data>
   <data name="AdapterStatic" xml:space="preserve"><value>statisch</value></data>
+  <data name="LicensesButton" xml:space="preserve"><value>Lizenzen</value></data>
+  <data name="LicensesError" xml:space="preserve"><value>Die Lizenztexte konnten nicht geöffnet werden.</value></data>
 </root>

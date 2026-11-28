@@ -1,4 +1,10 @@
-﻿namespace NetProfileNext.Core;
+﻿// NetProfileNext - network profiles for Windows
+// Copyright (C) 2026 Mirik
+// Based on Net Profiles mod, Copyright (C) 2004-2012 Hugo Anton Feldhammer, Urs Geissbühler, Daniel Milner
+// SPDX-License-Identifier: GPL-3.0-or-later
+// See LICENSE and LICENSE-EXCEPTION.md (additional permission under GPL-3.0 section 7).
+
+namespace NetProfileNext.Core;
 
 public enum ProgramWindowStyle { Normal, Minimized, Maximized, Hidden }
 

@@ -13,7 +13,7 @@
     <UseWinUI>true</UseWinUI>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.5.1</Version>
+    <Version>0.5.2</Version>
     <!-- A single executable that runs without installation: .NET and the Windows App SDK are included -->
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
@@ -58,6 +58,14 @@
 
   <ItemGroup>
     <Content Include="Assets\NetProfileNext.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!-- License texts shown by "Info > Licenses" (they have to accompany the executable) -->
+  <ItemGroup>
+    <EmbeddedResource Include="..\..\LICENSE" LogicalName="licenses/LICENSE" />
+    <EmbeddedResource Include="..\..\LICENSE-EXCEPTION.md" LogicalName="licenses/LICENSE-EXCEPTION.md" />
+    <EmbeddedResource Include="..\..\THIRD_PARTY_LICENSES.md" LogicalName="licenses/THIRD_PARTY_LICENSES.md" />
+    <EmbeddedResource Include="..\..\licenses\*.txt" LogicalName="licenses/%(Filename)%(Extension)" />
   </ItemGroup>
 
   <!-- MRT Core looks for "<executable name>.pri" or "resources.pri". The extra copy keeps the program working when the
