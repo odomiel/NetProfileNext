@@ -12,7 +12,7 @@ executable ("..." menu > "Info" > "Licenses").
 | Windows App SDK: WinUI 3, Foundation, Base, InteractiveExperiences | 2.7.0 | Microsoft Software License Terms (redistributable code) | `WindowsAppSDK-LICENSE.txt`, `WindowsAppSDK-NOTICE-Base.txt`, `WindowsAppSDK-NOTICE-WinUI.txt` |
 | Microsoft Edge WebView2 SDK (dependency of WinUI 3) | 1.0.3719.77 | BSD-style license of Microsoft | `WebView2-LICENSE.txt`, `WebView2-NOTICE.txt` |
 | C#/WinRT runtime (WinRT.Runtime) | 2.2.0 | MIT | `CsWinRT-LICENSE.txt` |
-| Windows SDK projection for .NET (Microsoft.Windows.SDK.NET) | 10.0.19041.55 | Microsoft Windows SDK license terms (redistributable) | https://aka.ms/WinSDKLicenseURL |
+| Windows SDK projection for .NET (Microsoft.Windows.SDK.NET) | 10.0.19041.57 | Microsoft Windows SDK license terms (redistributable) | https://aka.ms/WinSDKLicenseURL |
 
 Notes:
 

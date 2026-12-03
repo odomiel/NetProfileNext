@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.3
+
+**Download:** `NetProfileNext-0.5.3.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Geändert**
+- Mitgelieferte Bibliothek System.Management (Zugriff auf die Netzwerkeinstellungen) auf 10.0.15 aktualisiert.
+
 ## 0.5.2
 
 **Download:** `NetProfileNext-0.5.2.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
