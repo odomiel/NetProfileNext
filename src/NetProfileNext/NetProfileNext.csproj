@@ -13,7 +13,7 @@
     <UseWinUI>true</UseWinUI>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>0.5.3</Version>
+    <Version>0.5.4</Version>
     <!-- A single executable that runs without installation: .NET and the Windows App SDK are included -->
     <WindowsPackageType>None</WindowsPackageType>
     <WindowsAppSDKSelfContained>true</WindowsAppSDKSelfContained>
@@ -39,7 +39,7 @@
   <ItemGroup>
     <!-- Only WinUI (with Foundation, Base, InteractiveExperiences) instead of the metapackage Microsoft.WindowsAppSDK,
          which would add AI/ML, search and widget components (about 50 MB) to the executable -->
-    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.0" />
+    <PackageReference Include="Microsoft.WindowsAppSDK.WinUI" Version="2.7.2" />
     <PackageReference Include="Microsoft.Windows.SDK.BuildTools" Version="10.0.28000.3231" />
   </ItemGroup>
 

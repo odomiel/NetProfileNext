@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.5.4
+
+**Download:** `NetProfileNext-0.5.4.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Geändert**
+- Mitgelieferte .NET-Laufzeit auf 10.0.16 aktualisiert (Sicherheitsupdate von Microsoft vom 8. Dezember 2026), ebenso System.Management.
+- Windows App SDK (WinUI 3) auf 2.7.2 aktualisiert (Fehlerkorrekturen von Microsoft).
+
 ## 0.5.3
 
 **Download:** `NetProfileNext-0.5.3.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
