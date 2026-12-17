@@ -1,8 +1,8 @@
 # Changelog
 
-## 0.5.5
+## 0.5.6
 
-**Download:** `NetProfileNext-0.5.5.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+**Download:** `NetProfileNext-0.5.6.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
 
 **Behoben**
 - Beim Umschalten auf DHCP blieb die bisherige feste IP-Adresse aktiv, obwohl DHCP eingeschaltet war. Ohne DHCP-Server behielt der Adapter deshalb die alte Adresse statt einer automatischen (169.254.x.x). NetProfileNext entfernt die feste Adresse jetzt, wie es auch die Windows-Einstellungen tun.
