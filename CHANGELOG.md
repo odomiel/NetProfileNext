@@ -5,6 +5,7 @@
 **Download:** `NetProfileNext-0.5.5.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
 
 **Behoben**
+- Beim Umschalten auf DHCP blieb die bisherige feste IP-Adresse aktiv, obwohl DHCP eingeschaltet war. Ohne DHCP-Server behielt der Adapter deshalb die alte Adresse statt einer automatischen (169.254.x.x). NetProfileNext entfernt die feste Adresse jetzt, wie es auch die Windows-Einstellungen tun.
 - Ein Profil mit DHCP brauchte ohne erreichbaren DHCP-Server etwa eine Minute, bis es als aktiviert galt. NetProfileNext wartet jetzt höchstens 10 Sekunden auf den DHCP-Server und meldet dann, dass keiner geantwortet hat. DHCP bleibt eingeschaltet: Windows fragt im Hintergrund weiter und verwendet bis dahin eine automatische Adresse (169.254.x.x).
 
 ## 0.5.4

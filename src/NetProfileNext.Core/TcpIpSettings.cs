@@ -55,10 +55,14 @@ public static class TcpIpSettings
                 Invoke(adapter, "SetDNSServerSearchOrder", ("DNSServerSearchOrder", null));
                 Invoke(adapter, "SetDynamicDNSRegistration", ("FullDNSRegistrationEnabled", true));
                 Invoke(adapter, "EnableDHCP");
-                // EnableDHCP() keeps the default gateway of the previous static configuration as a manual route
-                // (SetGateways() can't remove it, it fails with error 71 while DHCP is enabled)
+                // EnableDHCP() keeps the address and the default gateway of the previous static configuration active
+                // (SetGateways() can't remove the gateway, it fails with error 71 while DHCP is enabled). Without a
+                // DHCP server the old address then stays and Windows never falls back to an automatic address.
                 if (adapter["InterfaceIndex"] is uint interfaceIndex)
+                {
+                    RemoveManualAddresses(interfaceIndex);
                     RemoveManualDefaultRoutes(interfaceIndex);
+                }
                 leaseObtained &= RenewDhcpLease(adapter.Path);
             }
             else
@@ -110,6 +114,62 @@ public static class TcpIpSettings
 
     [DllImport("iphlpapi.dll")]
     private static extern void FreeMibTable(IntPtr memory);
+
+    [DllImport("iphlpapi.dll")]
+    private static extern int GetUnicastIpAddressTable(ushort family, out IntPtr table);
+
+    [DllImport("iphlpapi.dll")]
+    private static extern int DeleteUnicastIpAddressEntry(IntPtr row);
+
+    private const int IpPrefixOriginManual = 1;
+    // Offsets in MIB_UNICASTIPADDRESS_ROW (netioapi.h); the address is a SOCKADDR_IN, its IPv4 address at offset 4
+    private const int AddressRowSize = 80, AddressRowIpv4 = 4, AddressRowInterfaceIndex = 40, AddressRowPrefixOrigin = 44,
+        AddressRowPrefixLength = 60;
+
+    /// <summary>The IPv4 addresses of all interfaces (for tests: compare with Get-NetIPAddress).</summary>
+    internal static List<(uint InterfaceIndex, int PrefixOrigin, string Address, int PrefixLength)> GetIPv4Addresses()
+    {
+        var result = new List<(uint, int, string, int)>();
+        ForEachIPv4Address(row => result.Add(((uint)Marshal.ReadInt32(row, AddressRowInterfaceIndex),
+            Marshal.ReadInt32(row, AddressRowPrefixOrigin),
+            new System.Net.IPAddress((uint)Marshal.ReadInt32(row, AddressRowIpv4)).ToString(),
+            Marshal.ReadByte(row, AddressRowPrefixLength))));
+        return result;
+    }
+
+    /// <summary>Deletes the manually configured IPv4 addresses (static IP addresses) of an interface.</summary>
+    internal static int RemoveManualAddresses(uint interfaceIndex, bool dryRun = false)
+    {
+        int found = 0;
+        ForEachIPv4Address(row =>
+        {
+            if ((uint)Marshal.ReadInt32(row, AddressRowInterfaceIndex) != interfaceIndex
+                || Marshal.ReadInt32(row, AddressRowPrefixOrigin) != IpPrefixOriginManual)
+                return;
+            found++;
+            int error;
+            if (!dryRun && (error = DeleteUnicastIpAddressEntry(row)) != 0)
+                throw new InvalidOperationException("The previous IP address couldn't be removed (error " + error + ").");
+        });
+        return found;
+    }
+
+    private static void ForEachIPv4Address(Action<IntPtr> action)
+    {
+        int error = GetUnicastIpAddressTable(AF_INET, out IntPtr table);
+        if (error != 0)
+            throw new InvalidOperationException("GetUnicastIpAddressTable failed with error " + error + ".");
+        try
+        {
+            int count = Marshal.ReadInt32(table);
+            for (int i = 0; i < count; i++)
+                action(table + 8 + i * AddressRowSize);
+        }
+        finally
+        {
+            FreeMibTable(table);
+        }
+    }
 
     /// <summary>Deletes the manually configured IPv4 default routes (static gateways) of an interface.</summary>
     internal static int RemoveManualDefaultRoutes(uint interfaceIndex, bool dryRun = false)
