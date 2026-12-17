@@ -16,17 +16,28 @@ public static class TcpIpSettings
     /// Applies a profile given relative to the profiles folder (like the service of Net Profiles mod). Only profiles
     /// stored in the protected profiles folder are applied.
     /// </summary>
-    public static void ApplyProfile(string relativeProfilePath, string mac)
+    /// <returns>False if the profile uses DHCP and no DHCP server answered in time (see <see cref="Apply"/>).</returns>
+    public static bool ApplyProfile(string relativeProfilePath, string mac)
     {
         if (relativeProfilePath.Split('\\', '/').Contains(".."))
             throw new ArgumentException("Invalid profile path.");
         string file = AppPaths.ProfilesFolder + relativeProfilePath;
         ProfileStore.CheckProfilePath(file);
         var profile = Profile.Load(file);
-        Apply(profile, string.IsNullOrEmpty(mac) ? profile.AdapterMac : mac);
+        return Apply(profile, string.IsNullOrEmpty(mac) ? profile.AdapterMac : mac);
     }
 
-    public static void Apply(Profile profile, string mac)
+    /// <summary>How long to wait for a DHCP server after switching to DHCP.</summary>
+    public static readonly TimeSpan DhcpLeaseTimeout = TimeSpan.FromSeconds(10);
+
+    // Win32_NetworkAdapterConfiguration.RenewDHCPLease: "Unable to renew DHCP lease"
+    private const uint ErrorRenewDhcpLease = 82;
+
+    /// <returns>
+    /// False if the profile uses DHCP and no DHCP server answered within <see cref="DhcpLeaseTimeout"/>. DHCP is enabled
+    /// anyway; Windows keeps asking in the background and meanwhile uses an automatic address (169.254.x.x).
+    /// </returns>
+    public static bool Apply(Profile profile, string mac)
     {
         using var searcher = new ManagementObjectSearcher("root\\CIMV2",
             "SELECT * FROM Win32_NetworkAdapterConfiguration WHERE IPEnabled = TRUE AND MACAddress = '" + mac.Replace('-', ':') + "'");
@@ -34,6 +45,7 @@ public static class TcpIpSettings
         if (adapters.Count == 0)
             throw new InvalidOperationException("The network adapter " + mac + " has not been found or isn't enabled.");
 
+        bool leaseObtained = true;
         foreach (var adapter in adapters)
         {
             if (profile.Dhcp)
@@ -47,7 +59,7 @@ public static class TcpIpSettings
                 // (SetGateways() can't remove it, it fails with error 71 while DHCP is enabled)
                 if (adapter["InterfaceIndex"] is uint interfaceIndex)
                     RemoveManualDefaultRoutes(interfaceIndex);
-                Invoke(adapter, "RenewDHCPLease", ignoreResult: true);
+                leaseObtained &= RenewDhcpLease(adapter.Path);
             }
             else
             {
@@ -62,6 +74,27 @@ public static class TcpIpSettings
                 Invoke(adapter, "SetWINSServer", ("WINSPrimaryServer", profile.WinsServer), ("WINSSecondaryServer", ""));
             }
         }
+        return leaseObtained;
+    }
+
+    /// <summary>
+    /// Asks for a new DHCP lease and waits at most <see cref="DhcpLeaseTimeout"/>. Without a DHCP server
+    /// RenewDHCPLease() only returns when the DHCP client gives up, after about a minute, and the activation of the
+    /// profile seemed to hang. The DHCP client goes on asking when we stop waiting.
+    /// </summary>
+    private static bool RenewDhcpLease(ManagementPath adapterPath)
+    {
+        // Own WMI object on a thread pool thread: the call may still be running when the elevated process exits
+        var renew = Task.Run(() =>
+        {
+            using var adapter = new ManagementObject(adapterPath);
+            using var output = adapter.InvokeMethod("RenewDHCPLease", null, null);
+            return Convert.ToUInt32(output?["ReturnValue"] ?? 0u);
+        });
+        if (!renew.Wait(DhcpLeaseTimeout))
+            return false;
+        // Other errors are ignored as before (for example 64 = method not supported on this adapter)
+        return renew.Result != ErrorRenewDhcpLease;
     }
 
     private const ushort AF_INET = 2;

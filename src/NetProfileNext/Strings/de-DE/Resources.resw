@@ -72,6 +72,7 @@ Freie Software unter der GNU General Public License, Version 3 oder später, mit
 https://github.com/odomiel/NetProfileNext</value></data>
   <data name="Activating" xml:space="preserve"><value>&quot;{0}&quot; wird aktiviert...</value></data>
   <data name="Activated" xml:space="preserve"><value>&quot;{0}&quot; wurde aktiviert.</value></data>
+  <data name="NoDhcpLease" xml:space="preserve"><value>DHCP ist eingeschaltet, aber kein DHCP-Server hat geantwortet. Windows fragt im Hintergrund weiter und verwendet bis dahin eine automatische Adresse (169.254.x.x).</value></data>
   <data name="ActivatedWithWarnings" xml:space="preserve"><value>&quot;{0}&quot; wurde mit Problemen aktiviert.</value></data>
   <data name="ActivationFailed" xml:space="preserve"><value>&quot;{0}&quot; konnte nicht aktiviert werden.</value></data>
   <data name="StepTcpIp" xml:space="preserve"><value>TCP/IP-Einstellungen:</value></data>

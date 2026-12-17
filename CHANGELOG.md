@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.5
+
+**Download:** `NetProfileNext-0.5.5.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Behoben**
+- Ein Profil mit DHCP brauchte ohne erreichbaren DHCP-Server etwa eine Minute, bis es als aktiviert galt. NetProfileNext wartet jetzt höchstens 10 Sekunden auf den DHCP-Server und meldet dann, dass keiner geantwortet hat. DHCP bleibt eingeschaltet: Windows fragt im Hintergrund weiter und verwendet bis dahin eine automatische Adresse (169.254.x.x).
+
 ## 0.5.4
 
 **Download:** `NetProfileNext-0.5.4.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).

@@ -467,8 +467,11 @@ public sealed partial class MainPage : Page, IApplyInteraction
     public void ReportStep(ApplyStep step)
         => dispatcher.TryEnqueue(() => StatusInfoBar.Message = Loc.Get("Step" + step));
 
-    public void ReportWarning(ApplyStep step, string message)
-        => dispatcher.TryEnqueue(() => warnings.Add(Loc.Get("Step" + step) + " " + message));
+    public void ReportWarning(ApplyStep step, Exception error)
+    {
+        string message = error is NoDhcpLeaseException ? Loc.Get("NoDhcpLease") : error.Message;
+        dispatcher.TryEnqueue(() => warnings.Add(Loc.Get("Step" + step) + " " + message));
+    }
 
     public Task<bool> ConfirmFirefoxRestartAsync()
         => ConfirmAsync(Loc.Get("FirefoxRestartTitle"), Loc.Get("FirefoxRestartMessage"), 10, true);

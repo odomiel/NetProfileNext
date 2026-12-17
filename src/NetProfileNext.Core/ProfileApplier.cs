@@ -12,7 +12,7 @@ public enum ApplyStep { TcpIp, Internet, Programs }
 public interface IApplyInteraction
 {
     void ReportStep(ApplyStep step);
-    void ReportWarning(ApplyStep step, string message);
+    void ReportWarning(ApplyStep step, Exception error);
     Task<bool> ConfirmFirefoxRestartAsync();
 
 }
@@ -73,7 +73,7 @@ public static class ProfileApplier
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
-            ui.ReportWarning(step, ex.Message);
+            ui.ReportWarning(step, ex);
         }
     }
 

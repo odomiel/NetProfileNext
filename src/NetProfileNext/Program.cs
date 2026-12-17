@@ -51,7 +51,8 @@ public static class Program
             switch (Arg(0))
             {
                 case "applyip":
-                    TcpIpSettings.ApplyProfile(Arg(1), Arg(2));
+                    if (!TcpIpSettings.ApplyProfile(Arg(1), Arg(2)))
+                        return ElevatedHelper.ExitNoDhcpLease;
                     break;
                 case "save":
                     ProfileStore.SaveFile(Arg(1), Arg(2), Arg(3));

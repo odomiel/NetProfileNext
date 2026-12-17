@@ -14,7 +14,13 @@ public static class ElevatedHelper
 {
     private const int ErrorCancelled = 1223;
 
-    /// <summary>Returns false if the user denied the UAC prompt, throws if the helper reports an error.</summary>
+    /// <summary>Exit code of "applyip" when the profile uses DHCP and no DHCP server answered in time.</summary>
+    public const int ExitNoDhcpLease = 2;
+
+    /// <summary>
+    /// Returns false if the user denied the UAC prompt, throws if the helper reports an error
+    /// (<see cref="NoDhcpLeaseException"/> for <see cref="ExitNoDhcpLease"/>).
+    /// </summary>
     public static async Task<bool> RunAsync(params string[] arguments)
     {
         string errorFile = Path.Combine(Path.GetTempPath(), "NetProfileNext-" + Guid.NewGuid() + ".txt");
@@ -42,6 +48,11 @@ public static class ElevatedHelper
         if (process == null)
             return false;
         await process.WaitForExitAsync();
+        if (process.ExitCode == ExitNoDhcpLease)
+        {
+            TryDelete(errorFile);
+            throw new NoDhcpLeaseException();
+        }
         if (process.ExitCode != 0)
         {
             string message = File.Exists(errorFile) ? await File.ReadAllTextAsync(errorFile) : "Exit code " + process.ExitCode;
@@ -57,3 +68,7 @@ public static class ElevatedHelper
         try { File.Delete(file); } catch (IOException) { } catch (UnauthorizedAccessException) { }
     }
 }
+
+/// <summary>DHCP has been enabled, but no DHCP server answered in time (the user interface shows its own text).</summary>
+public sealed class NoDhcpLeaseException()
+    : Exception("DHCP has been enabled, but no DHCP server has answered.");
