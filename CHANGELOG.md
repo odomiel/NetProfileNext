@@ -4,17 +4,13 @@
 
 **Download:** `NetProfileNext-0.6.1.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
 
-**Geändert**
-
-- Das Sprachmenü im Menü „...“ zeigt jetzt „Deutsch“ und „English“ zur Auswahl (mit Häkchen bei der aktiven Sprache) statt eines Ein/Aus-Schalters.
-
-## 0.6.0
-
-**Download:** `NetProfileNext-0.6.0.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
-
 **Neu**
 
-- Umschalter zwischen deutscher und englischer Sprache im Menü „...“. Die Texte werden jetzt über einen eigenen Ressourcen-Kontext mit gesetztem Sprach-Qualifier geladen (x:Uid folgt in ungepackten Apps nur der Windows-Sprache); der Umschalter startet das Programm neu. Der übernommene Legacy-Wert (z. B. `de-de.xml`) wird normalisiert.
+- Umschalter zwischen deutscher und englischer Sprache im Menü „...“. Das Sprachmenü bietet „Deutsch“ und „English“ zur Auswahl (mit Häkchen bei der aktiven Sprache); die Wahl wird gespeichert und nach einem Neustart übernommen. Die Texte werden über einen eigenen Ressourcen-Kontext mit gesetztem Sprach-Qualifier geladen, da x:Uid in ungepackten Apps nur der Windows-Sprache folgt. Der übernommene Legacy-Wert (z. B. `de-de.xml`) wird normalisiert.
+
+**Geändert**
+
+- Unit-Tests (`src/NetProfileNext.Tests`, xUnit) für Language-Normalisierung, INI-Zugriff, Obfuscation und Profil-Roundtrip.
 
 ## 0.5.6
 
