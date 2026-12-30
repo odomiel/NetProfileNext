@@ -54,9 +54,15 @@
                 <AppBarToggleButton x:Name="DarkThemeToggle" x:Uid="DarkThemeToggle" Click="DarkTheme_Click">
                     <AppBarToggleButton.Icon><FontIcon Glyph="&#xE793;" /></AppBarToggleButton.Icon>
                 </AppBarToggleButton>
-                <AppBarToggleButton x:Name="LanguageToggle" x:Uid="LanguageToggle" Click="Language_Click">
-                    <AppBarToggleButton.Icon><FontIcon Glyph="&#xE8C1;" /></AppBarToggleButton.Icon>
-                </AppBarToggleButton>
+                <AppBarButton x:Name="LanguageButton" x:Uid="LanguageButton">
+                    <AppBarButton.Icon><FontIcon Glyph="&#xE8C1;" /></AppBarButton.Icon>
+                    <AppBarButton.Flyout>
+                        <MenuFlyout>
+                            <RadioMenuFlyoutItem x:Name="GermanMenuItem" Text="Deutsch" Tag="de-DE" GroupName="Language" Click="LanguageMenu_Click" />
+                            <RadioMenuFlyoutItem x:Name="EnglishMenuItem" Text="English" Tag="en-US" GroupName="Language" Click="LanguageMenu_Click" />
+                        </MenuFlyout>
+                    </AppBarButton.Flyout>
+                </AppBarButton>
                 <AppBarSeparator />
                 <AppBarButton x:Name="AboutButton" x:Uid="AboutButton" Click="About_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE946;" /></AppBarButton.Icon>

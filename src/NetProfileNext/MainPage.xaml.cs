@@ -60,7 +60,9 @@ public sealed partial class MainPage : Page, IApplyInteraction
             var languages = Windows.Globalization.ApplicationLanguages.Languages;
             language = languages.Count > 0 ? languages[0] : "en-US";
         }
-        LanguageToggle.IsChecked = language.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+        bool english = language.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+        GermanMenuItem.IsChecked = !english;
+        EnglishMenuItem.IsChecked = english;
     }
 
     /// <summary>Assigns all UI texts through Loc (own resource context), because x:Uid follows only the OS language.</summary>
@@ -83,7 +85,7 @@ public sealed partial class MainPage : Page, IApplyInteraction
         StartWithWindowsToggle.Label = Loc.Get("StartWithWindowsToggle/Label");
         CloseToTrayToggle.Label = Loc.Get("CloseToTrayToggle/Label");
         DarkThemeToggle.Label = Loc.Get("DarkThemeToggle/Label");
-        LanguageToggle.Label = Loc.Get("LanguageToggle/Label");
+        LanguageButton.Label = Loc.Get("LanguageButton/Label");
         AboutButton.Label = Loc.Get("AboutButton/Label");
         EmptyStateText.Text = Loc.Get("EmptyStateText/Text");
         EmptyStateButton.Content = Loc.Get("EmptyStateButton/Content");
@@ -249,9 +251,11 @@ public sealed partial class MainPage : Page, IApplyInteraction
         App.Window?.ApplyTheme(theme);
     }
 
-    private void Language_Click(object sender, RoutedEventArgs e)
+    private void LanguageMenu_Click(object sender, RoutedEventArgs e)
     {
-        AppSettings.Language = LanguageToggle.IsChecked == true ? "en-US" : "de-DE";
+        if (sender is not RadioMenuFlyoutItem item || item.Tag is not string language)
+            return;
+        AppSettings.Language = language;
         // The resource context language is fixed per process, so the program restarts itself.
         if (Environment.ProcessPath is string exe)
             Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });

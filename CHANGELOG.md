@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.1
+
+**Download:** `NetProfileNext-0.6.1.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Geändert**
+
+- Das Sprachmenü im Menü „...“ zeigt jetzt „Deutsch“ und „English“ zur Auswahl (mit Häkchen bei der aktiven Sprache) statt eines Ein/Aus-Schalters.
+
 ## 0.6.0
 
 **Download:** `NetProfileNext-0.6.0.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
