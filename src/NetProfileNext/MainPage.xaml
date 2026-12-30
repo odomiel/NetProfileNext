@@ -18,13 +18,13 @@
             <RowDefinition Height="Auto" />
         </Grid.RowDefinitions>
 
-        <TextBlock x:Uid="ProfilesTitle" Style="{StaticResource TitleTextBlockStyle}" />
+        <TextBlock x:Name="ProfilesTitle" x:Uid="ProfilesTitle" Style="{StaticResource TitleTextBlockStyle}" />
 
         <CommandBar Grid.Row="1" HorizontalAlignment="Left" DefaultLabelPosition="Right" IsDynamicOverflowEnabled="True">
             <AppBarButton x:Name="ActivateButton" x:Uid="ActivateButton" Click="Activate_Click" IsEnabled="False">
                 <AppBarButton.Icon><FontIcon Glyph="&#xE768;" /></AppBarButton.Icon>
             </AppBarButton>
-            <AppBarButton x:Uid="NewButton" Icon="Add" Click="New_Click" />
+            <AppBarButton x:Name="NewButton" x:Uid="NewButton" Icon="Add" Click="New_Click" />
             <AppBarButton x:Name="EditButton" x:Uid="EditButton" Icon="Edit" Click="Edit_Click" IsEnabled="False" />
             <AppBarButton x:Name="CopyButton" x:Uid="CopyButton" Icon="Copy" Click="Copy_Click" IsEnabled="False" />
             <AppBarButton x:Name="DeleteButton" x:Uid="DeleteButton" Icon="Delete" Click="Delete_Click" IsEnabled="False" />
@@ -32,18 +32,18 @@
                 <AppBarToggleButton.Icon><FontIcon Glyph="&#xE734;" /></AppBarToggleButton.Icon>
             </AppBarToggleButton>
             <AppBarSeparator />
-            <AppBarButton x:Uid="RefreshButton" Icon="Refresh" Click="Refresh_Click" />
+            <AppBarButton x:Name="RefreshButton" x:Uid="RefreshButton" Icon="Refresh" Click="Refresh_Click" />
             <CommandBar.SecondaryCommands>
-                <AppBarButton x:Uid="ExportButton" Click="Export_Click">
+                <AppBarButton x:Name="ExportButton" x:Uid="ExportButton" Click="Export_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xEDE1;" /></AppBarButton.Icon>
                 </AppBarButton>
-                <AppBarButton x:Uid="ImportArchiveButton" Click="ImportArchive_Click">
+                <AppBarButton x:Name="ImportArchiveButton" x:Uid="ImportArchiveButton" Click="ImportArchive_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE8B5;" /></AppBarButton.Icon>
                 </AppBarButton>
-                <AppBarButton x:Uid="ImportButton" Click="Import_Click">
+                <AppBarButton x:Name="ImportButton" x:Uid="ImportButton" Click="Import_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE8B5;" /></AppBarButton.Icon>
                 </AppBarButton>
-                <AppBarButton x:Uid="ImportNetProfilesButton" Click="ImportNetProfiles_Click">
+                <AppBarButton x:Name="ImportNetProfilesButton" x:Uid="ImportNetProfilesButton" Click="ImportNetProfiles_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE8B5;" /></AppBarButton.Icon>
                 </AppBarButton>
                 <AppBarSeparator />
@@ -54,8 +54,11 @@
                 <AppBarToggleButton x:Name="DarkThemeToggle" x:Uid="DarkThemeToggle" Click="DarkTheme_Click">
                     <AppBarToggleButton.Icon><FontIcon Glyph="&#xE793;" /></AppBarToggleButton.Icon>
                 </AppBarToggleButton>
+                <AppBarToggleButton x:Name="LanguageToggle" x:Uid="LanguageToggle" Click="Language_Click">
+                    <AppBarToggleButton.Icon><FontIcon Glyph="&#xE8C1;" /></AppBarToggleButton.Icon>
+                </AppBarToggleButton>
                 <AppBarSeparator />
-                <AppBarButton x:Uid="AboutButton" Click="About_Click">
+                <AppBarButton x:Name="AboutButton" x:Uid="AboutButton" Click="About_Click">
                     <AppBarButton.Icon><FontIcon Glyph="&#xE946;" /></AppBarButton.Icon>
                 </AppBarButton>
             </CommandBar.SecondaryCommands>
@@ -118,14 +121,14 @@
 
         <StackPanel x:Name="EmptyState" Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center" Spacing="12" Visibility="Collapsed">
             <FontIcon Glyph="&#xE839;" FontSize="48" Foreground="{ThemeResource TextFillColorSecondaryBrush}" />
-            <TextBlock x:Uid="EmptyStateText" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="360" />
-            <Button x:Uid="EmptyStateButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Click="New_Click" />
+            <TextBlock x:Name="EmptyStateText" x:Uid="EmptyStateText" TextAlignment="Center" TextWrapping="Wrap" MaxWidth="360" />
+            <Button x:Name="EmptyStateButton" x:Uid="EmptyStateButton" Style="{StaticResource AccentButtonStyle}" HorizontalAlignment="Center" Click="New_Click" />
         </StackPanel>
 
         <StackPanel Grid.Row="3" Spacing="8">
             <InfoBar x:Name="LocationInfoBar" x:Uid="LocationInfoBar" Severity="Warning" IsClosable="True">
                 <InfoBar.ActionButton>
-                    <Button x:Uid="LocationSettingsButton" Click="LocationSettings_Click" />
+                    <Button x:Name="LocationSettingsButton" x:Uid="LocationSettingsButton" Click="LocationSettings_Click" />
                 </InfoBar.ActionButton>
             </InfoBar>
             <InfoBar x:Name="StatusInfoBar" IsClosable="True" />

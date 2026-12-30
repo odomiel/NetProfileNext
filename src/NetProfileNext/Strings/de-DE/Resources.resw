@@ -15,6 +15,7 @@
   <data name="FirefoxToggle.Label" xml:space="preserve"><value>Firefox ohne Nachfrage neu starten</value></data>
   <data name="StartWithWindowsToggle.Label" xml:space="preserve"><value>Mit Windows starten</value></data>
   <data name="DarkThemeToggle.Label" xml:space="preserve"><value>Dunkles Design</value></data>
+  <data name="LanguageToggle.Label" xml:space="preserve"><value>Englisch</value></data>
   <data name="AboutButton.Label" xml:space="preserve"><value>Info</value></data>
   <data name="EmptyStateText.Text" xml:space="preserve"><value>Es gibt noch keine Netzwerkprofile. Ein Profil speichert Netzwerkeinstellungen und wendet sie mit einem Klick an.</value></data>
   <data name="EmptyStateButton.Content" xml:space="preserve"><value>Profil erstellen</value></data>
@@ -22,6 +23,7 @@
   <data name="LocationInfoBar.Message" xml:space="preserve"><value>Windows gibt den Namen des verbundenen WLANs nur preis, wenn die Ortungsdienste und der Standortzugriff für Apps aktiviert sind. Sonst können Profile nicht automatisch aktiviert werden.</value></data>
   <data name="LocationSettingsButton.Content" xml:space="preserve"><value>Standorteinstellungen öffnen</value></data>
   <data name="BackButton.[using:Microsoft.UI.Xaml.Automation]AutomationProperties.Name" xml:space="preserve"><value>Zurück</value></data>
+  <data name="BackButtonName" xml:space="preserve"><value>Zurück</value></data>
   <data name="SectionGeneral.Text" xml:space="preserve"><value>Allgemein</value></data>
   <data name="NameBox.Header" xml:space="preserve"><value>Profilname</value></data>
   <data name="AdapterBox.Header" xml:space="preserve"><value>Netzwerkadapter</value></data>

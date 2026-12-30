@@ -53,6 +53,43 @@ public sealed partial class MainPage : Page, IApplyInteraction
         StartWithWindowsToggle.IsChecked = AppSettings.StartWithWindows;
         CloseToTrayToggle.IsChecked = AppSettings.CloseToTray;
         Loaded += (_, _) => DarkThemeToggle.IsChecked = App.Window?.ActualTheme == ElementTheme.Dark;
+        ApplyTexts();
+        string language = AppSettings.Language;
+        if (language.Length == 0)
+        {
+            var languages = Windows.Globalization.ApplicationLanguages.Languages;
+            language = languages.Count > 0 ? languages[0] : "en-US";
+        }
+        LanguageToggle.IsChecked = language.StartsWith("en", StringComparison.OrdinalIgnoreCase);
+    }
+
+    /// <summary>Assigns all UI texts through Loc (own resource context), because x:Uid follows only the OS language.</summary>
+    private void ApplyTexts()
+    {
+        ProfilesTitle.Text = Loc.Get("ProfilesTitle/Text");
+        ActivateButton.Label = Loc.Get("ActivateButton/Label");
+        NewButton.Label = Loc.Get("NewButton/Label");
+        EditButton.Label = Loc.Get("EditButton/Label");
+        CopyButton.Label = Loc.Get("CopyButton/Label");
+        DeleteButton.Label = Loc.Get("DeleteButton/Label");
+        FavoriteButton.Label = Loc.Get("FavoriteButton/Label");
+        RefreshButton.Label = Loc.Get("RefreshButton/Label");
+        ExportButton.Label = Loc.Get("ExportButton/Label");
+        ImportArchiveButton.Label = Loc.Get("ImportArchiveButton/Label");
+        ImportButton.Label = Loc.Get("ImportButton/Label");
+        ImportNetProfilesButton.Label = Loc.Get("ImportNetProfilesButton/Label");
+        AutoActivateToggle.Label = Loc.Get("AutoActivateToggle/Label");
+        FirefoxToggle.Label = Loc.Get("FirefoxToggle/Label");
+        StartWithWindowsToggle.Label = Loc.Get("StartWithWindowsToggle/Label");
+        CloseToTrayToggle.Label = Loc.Get("CloseToTrayToggle/Label");
+        DarkThemeToggle.Label = Loc.Get("DarkThemeToggle/Label");
+        LanguageToggle.Label = Loc.Get("LanguageToggle/Label");
+        AboutButton.Label = Loc.Get("AboutButton/Label");
+        EmptyStateText.Text = Loc.Get("EmptyStateText/Text");
+        EmptyStateButton.Content = Loc.Get("EmptyStateButton/Content");
+        LocationInfoBar.Title = Loc.Get("LocationInfoBar/Title");
+        LocationInfoBar.Message = Loc.Get("LocationInfoBar/Message");
+        LocationSettingsButton.Content = Loc.Get("LocationSettingsButton/Content");
     }
 
     private ProfileItem? Selected => ProfileList.SelectedItem as ProfileItem;
@@ -210,6 +247,15 @@ public sealed partial class MainPage : Page, IApplyInteraction
         var theme = DarkThemeToggle.IsChecked == true ? ElementTheme.Dark : ElementTheme.Light;
         AppSettings.Theme = theme.ToString();
         App.Window?.ApplyTheme(theme);
+    }
+
+    private void Language_Click(object sender, RoutedEventArgs e)
+    {
+        AppSettings.Language = LanguageToggle.IsChecked == true ? "en-US" : "de-DE";
+        // The resource context language is fixed per process, so the program restarts itself.
+        if (Environment.ProcessPath is string exe)
+            Process.Start(new ProcessStartInfo(exe) { UseShellExecute = true });
+        App.Window?.Exit();
     }
 
     private async void Export_Click(object sender, RoutedEventArgs e)

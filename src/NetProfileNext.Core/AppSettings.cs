@@ -61,6 +61,13 @@ public static class AppSettings
         set { AppPaths.EnsureDataFolders(); Ini.Write(File, "Program", "Theme", value); }
     }
 
+    /// <summary>Language of the user interface: "de-DE", "en-US" or empty to follow the Windows setting.</summary>
+    public static string Language
+    {
+        get => NormalizeLanguage(Ini.Read(File, "Program", "Language"));
+        set { AppPaths.EnsureDataFolders(); Ini.Write(File, "Program", "Language", value); }
+    }
+
     private const string RunKey = @"Software\Microsoft\Windows\CurrentVersion\Run";
     private const string RunValue = "NetProfileNext";
 

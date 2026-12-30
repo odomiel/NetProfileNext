@@ -7,6 +7,7 @@
 using System.Collections.ObjectModel;
 using System.Net;
 using Microsoft.UI.Xaml;
+using Microsoft.UI.Xaml.Automation;
 using Microsoft.UI.Xaml.Controls;
 using Microsoft.UI.Xaml.Navigation;
 using NetProfileNext.Core;
@@ -25,11 +26,49 @@ public sealed partial class ProfileEditorPage : Page
     public ProfileEditorPage()
     {
         InitializeComponent();
+        ApplyTexts();
         IpModeButtons.Items.Clear();
         IpModeButtons.Items.Add(Loc.Get("IpModeUnchanged"));
         IpModeButtons.Items.Add(Loc.Get("IpModeDhcp"));
         IpModeButtons.Items.Add(Loc.Get("IpModeStatic"));
         ProgramsList.ItemsSource = programs;
+    }
+
+    /// <summary>Assigns all UI texts through Loc (own resource context), because x:Uid follows only the OS language.</summary>
+    private void ApplyTexts()
+    {
+        AutomationProperties.SetName(BackButton, Loc.Get("BackButtonName"));
+        SectionGeneral.Text = Loc.Get("SectionGeneral/Text");
+        SectionTcpIp.Text = Loc.Get("SectionTcpIp/Text");
+        SectionInternet.Text = Loc.Get("SectionInternet/Text");
+        SectionPrograms.Text = Loc.Get("SectionPrograms/Text");
+        NameBox.Header = Loc.Get("NameBox/Header");
+        AdapterBox.Header = Loc.Get("AdapterBox/Header");
+        SsidBox.Header = Loc.Get("SsidBox/Header");
+        SsidBox.PlaceholderText = Loc.Get("SsidBox/PlaceholderText");
+        CurrentSsidButton.Content = Loc.Get("CurrentSsidButton/Content");
+        IpBox.Header = Loc.Get("IpBox/Header");
+        MaskBox.Header = Loc.Get("MaskBox/Header");
+        GatewayBox.Header = Loc.Get("GatewayBox/Header");
+        WinsBox.Header = Loc.Get("WinsBox/Header");
+        DnsBox.Header = Loc.Get("DnsBox/Header");
+        AltDnsBox.Header = Loc.Get("AltDnsBox/Header");
+        SuffixBox.Header = Loc.Get("SuffixBox/Header");
+        CurrentIpButton.Content = Loc.Get("CurrentIpButton/Content");
+        WindowsProxyBox.Content = Loc.Get("WindowsProxyBox/Content");
+        FirefoxProxyBox.Content = Loc.Get("FirefoxProxyBox/Content");
+        UseProxySwitch.Header = Loc.Get("UseProxySwitch/Header");
+        ProxyServerBox.Header = Loc.Get("ProxyServerBox/Header");
+        ProxyServerBox.PlaceholderText = Loc.Get("ProxyServerBox/PlaceholderText");
+        ProxyExceptionsBox.Header = Loc.Get("ProxyExceptionsBox/Header");
+        ProxyExceptionsBox.PlaceholderText = Loc.Get("ProxyExceptionsBox/PlaceholderText");
+        BypassLocalBox.Content = Loc.Get("BypassLocalBox/Content");
+        AutoConfigBox.Header = Loc.Get("AutoConfigBox/Header");
+        HomepageBox.Header = Loc.Get("HomepageBox/Header");
+        AddProgramButton.Content = Loc.Get("AddProgramButton/Content");
+        RemoveButton.Content = Loc.Get("RemoveButton/Content");
+        SaveButton.Content = Loc.Get("SaveButton/Content");
+        CancelButton.Content = Loc.Get("CancelButton/Content");
     }
 
     protected override void OnNavigatedTo(NavigationEventArgs e)

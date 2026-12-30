@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0
+
+**Download:** `NetProfileNext-0.6.0.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).
+
+**Neu**
+
+- Umschalter zwischen deutscher und englischer Sprache im Menü „...“. Die Texte werden jetzt über einen eigenen Ressourcen-Kontext mit gesetztem Sprach-Qualifier geladen (x:Uid folgt in ungepackten Apps nur der Windows-Sprache); der Umschalter startet das Programm neu. Der übernommene Legacy-Wert (z. B. `de-de.xml`) wird normalisiert.
+
 ## 0.5.6
 
 **Download:** `NetProfileNext-0.5.6.exe` – eine einzelne Datei ohne Installation (Windows 10/11, 64 Bit).

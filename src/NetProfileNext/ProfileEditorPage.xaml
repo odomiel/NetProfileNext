@@ -19,7 +19,7 @@
         </Grid.RowDefinitions>
 
         <StackPanel Orientation="Horizontal" Spacing="8" Padding="16,16,24,8">
-            <Button Style="{StaticResource NavigationBackButtonNormalStyle}" Click="Cancel_Click" x:Uid="BackButton" />
+            <Button x:Name="BackButton" Style="{StaticResource NavigationBackButtonNormalStyle}" Click="Cancel_Click" x:Uid="BackButton" />
             <TextBlock x:Name="PageTitle" Style="{StaticResource TitleTextBlockStyle}" VerticalAlignment="Center" />
         </StackPanel>
 
@@ -32,7 +32,7 @@
             <StackPanel Spacing="4">
 
                 <!-- General -->
-                <TextBlock x:Uid="SectionGeneral" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock x:Name="SectionGeneral" x:Uid="SectionGeneral" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource SectionBorderStyle}">
                     <StackPanel Spacing="12">
                         <TextBox x:Name="NameBox" x:Uid="NameBox" />
@@ -50,13 +50,13 @@
                                 <ColumnDefinition Width="Auto" />
                             </Grid.ColumnDefinitions>
                             <TextBox x:Name="SsidBox" x:Uid="SsidBox" />
-                            <Button Grid.Column="1" x:Uid="CurrentSsidButton" VerticalAlignment="Bottom" Click="CurrentSsid_Click" />
+                            <Button x:Name="CurrentSsidButton" Grid.Column="1" x:Uid="CurrentSsidButton" VerticalAlignment="Bottom" Click="CurrentSsid_Click" />
                         </Grid>
                     </StackPanel>
                 </Border>
 
                 <!-- TCP/IP -->
-                <TextBlock x:Uid="SectionTcpIp" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock x:Name="SectionTcpIp" x:Uid="SectionTcpIp" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource SectionBorderStyle}">
                     <StackPanel Spacing="12">
                         <RadioButtons x:Name="IpModeButtons" SelectionChanged="IpMode_Changed" MaxColumns="3">
@@ -80,12 +80,12 @@
                             <TextBox x:Name="AltDnsBox" x:Uid="AltDnsBox" Grid.Row="2" Grid.Column="1" />
                             <TextBox x:Name="SuffixBox" x:Uid="SuffixBox" Grid.Row="3" />
                         </Grid>
-                        <Button x:Uid="CurrentIpButton" Click="CurrentIp_Click" />
+                        <Button x:Name="CurrentIpButton" x:Uid="CurrentIpButton" Click="CurrentIp_Click" />
                     </StackPanel>
                 </Border>
 
                 <!-- Internet -->
-                <TextBlock x:Uid="SectionInternet" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock x:Name="SectionInternet" x:Uid="SectionInternet" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource SectionBorderStyle}">
                     <StackPanel Spacing="12">
                         <StackPanel Orientation="Horizontal" Spacing="24">
@@ -104,7 +104,7 @@
                 </Border>
 
                 <!-- Programs -->
-                <TextBlock x:Uid="SectionPrograms" Style="{StaticResource SectionHeaderStyle}" />
+                <TextBlock x:Name="SectionPrograms" x:Uid="SectionPrograms" Style="{StaticResource SectionHeaderStyle}" />
                 <Border Style="{StaticResource SectionBorderStyle}">
                     <StackPanel Spacing="8">
                         <ListView x:Name="ProgramsList" SelectionMode="Single" MaxHeight="220">
@@ -118,8 +118,8 @@
                             </ListView.ItemTemplate>
                         </ListView>
                         <StackPanel Orientation="Horizontal" Spacing="8">
-                            <Button x:Uid="AddProgramButton" Click="AddProgram_Click" />
-                            <Button x:Uid="RemoveButton" Click="RemoveProgram_Click" />
+                            <Button x:Name="AddProgramButton" x:Uid="AddProgramButton" Click="AddProgram_Click" />
+                            <Button x:Name="RemoveButton" x:Uid="RemoveButton" Click="RemoveProgram_Click" />
                         </StackPanel>
                     </StackPanel>
                 </Border>
@@ -136,7 +136,7 @@
             </Grid.ColumnDefinitions>
             <TextBlock x:Name="ValidationText" Foreground="{ThemeResource SystemFillColorCriticalBrush}" VerticalAlignment="Center" TextWrapping="Wrap" />
             <Button x:Name="SaveButton" Grid.Column="1" x:Uid="SaveButton" Style="{StaticResource AccentButtonStyle}" MinWidth="120" Click="Save_Click" />
-            <Button Grid.Column="2" x:Uid="CancelButton" MinWidth="120" Click="Cancel_Click" />
+            <Button x:Name="CancelButton" Grid.Column="2" x:Uid="CancelButton" MinWidth="120" Click="Cancel_Click" />
         </Grid>
     </Grid>
 </Page>
