@@ -13,6 +13,20 @@ public static class AppSettings
 {
     private static string File => AppPaths.SettingsFile;
 
+    /// <summary>Normalizes a stored Language value to "de-DE"/"en-US" or "" (follow the Windows setting).
+    /// The key is inherited from Net Profiles mod and can contain a file name like "de-de.xml".</summary>
+    public static string NormalizeLanguage(string? value)
+    {
+        if (value != null)
+        {
+            if (value.StartsWith("de", StringComparison.OrdinalIgnoreCase))
+                return "de-DE";
+            if (value.StartsWith("en", StringComparison.OrdinalIgnoreCase))
+                return "en-US";
+        }
+        return "";
+    }
+
     private static bool Get(string key, bool defaultValue) => Ini.ReadBool(File, "Program", key, defaultValue);
 
     private static void Set(string key, bool value)

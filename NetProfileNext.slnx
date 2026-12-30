@@ -2,5 +2,6 @@
   <Folder Name="/src/">
     <Project Path="src/NetProfileNext/NetProfileNext.csproj" />
     <Project Path="src/NetProfileNext.Core/NetProfileNext.Core.csproj" />
+    <Project Path="src/NetProfileNext.Tests/NetProfileNext.Tests.csproj" />
   </Folder>
 </Solution>
